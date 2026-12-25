@@ -372,9 +372,9 @@ function words() {
     $("#latest").textContent = u.latest(release.version);
     $$("[data-file]").forEach(a => {
       const f = release.files[a.dataset.file];
-      if (f) { a.href = f.browser_download_url; a.removeAttribute("aria-disabled");
+      if (f) { a.href = `https://github.com/${REPO}/releases/download/v${release.version}/${a.dataset.file}`; a.removeAttribute("aria-disabled");
         let s = $(".size", a); if (!s) { s = document.createElement("span"); s.className = "size"; a.append(s); }
-        s.textContent = (a.matches(".btn") ? "" : " · ") + Math.round(f.size / 1e6) + " MB"; }
+        s.textContent = (a.matches(".btn") ? "" : " · ") + Math.round(f / 1e6) + " MB"; }
       else if (a.matches(".btn")) { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); $("span", a).textContent = u.none; }
     });
   }
@@ -383,8 +383,9 @@ function words() {
 $$("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch {} words(); });
 const ua = navigator.userAgent, os = /android/i.test(ua) ? "android" : /iphone|ipad/i.test(ua) ? null : /mac/i.test(ua) ? "mac" : /windows/i.test(ua) ? "win" : null;
 $$(".file").forEach(f => f.classList.toggle("yours", f.dataset.os === (os || "mac")));
-fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(r => {
-  release = { version: r.tag_name.replace(/^v/, ""), files: Object.fromEntries(r.assets.map(a => [a.name, a])) }; words();
+// Written with each release. The API of GitHub would answer only 60 times an hour for everybody behind one address.
+fetch("latest.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(r => {
+  release = r; words();
 }).catch(() => {}); // the buttons already lead to the page of releases
 
 /* ----------------------------------------------- scroll position = playhead */
@@ -635,7 +636,7 @@ function scene() {
       gl.useProgram(film.p); u = film.u; const r = mix(2.75, 3.3, g);
       gl.uniformMatrix4fv(u.VP, false, VP); gl.uniform3fv(u.eye, eye); gl.uniform1i(u.film, 0);
       const lean = mul(turnZ(mix(-.2, -.12, g)), mul(turnX(.12 + s.my * .05), turnY(s.mx * .12 + Math.PI)));
-      gl.uniformMatrix4fv(u.M, false, mul(move(X, Y - e * 3 + big * mix(.3, .42, g), 0), mul(lean, size(big * mix(1, .86, g) * (1 + e)))));
+      gl.uniformMatrix4fv(u.M, false, mul(move(X, Y - e * 3 + big * mix(.3, .1, g), 0), mul(lean, size(big * mix(1, .86, g) * (1 + e)))));
       gl.uniform1f(u.radius, r); gl.uniform1f(u.pitch, narrow ? 3.4 : 3.05); gl.uniform1f(u.width, 1.12); gl.uniform1f(u.turns, 1.55); gl.uniform1f(u.run, clock * .32); gl.uniform1f(u.alpha, near); gl.uniform1f(u.ready, ready);
       gl.bindVertexArray(coil); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2);
     }
