@@ -4,8 +4,8 @@
 
 # Stream Player
 
-**One player for web links, live streams, YouTube, torrents and your own files.**<br>
-It translates subtitles into Vietnamese on your computer, without a cloud service.
+**Streams videos and makes subtitles by itself, on your own device.**<br>
+Web links, live streams, YouTube, torrents and your own files. It also translates subtitles into Vietnamese, without a cloud service.
 
 [**Website**](https://rusty-media.github.io/stream-player-app/) · [**Download**](https://github.com/rusty-media/stream-player-app/releases/latest) · [Tiếng Việt](https://rusty-media.github.io/stream-player-app/?lang=vi)
 
@@ -34,12 +34,12 @@ xattr -dr com.apple.quarantine "/Applications/Stream Player.app"
 | Browse films that are free to watch | Go on where you stopped |
 | --- | --- |
 | ![Open movies on PeerTube](images/browse.jpg) | ![Start page](images/home.png) |
-| **Street cameras of Vietnam** ¹ | **Android** |
-| ![Pictures of street cameras](images/cameras.jpg) | ![Playing on an Android phone](images/android-player.jpg) |
+| **Automatic subtitles** | **Android** |
+| ![Settings with the models for subtitles](images/ai-models.jpg) | ![Playing on an Android phone](images/android-player.jpg) |
 
 - **Plays what you paste:** links to videos, HLS streams, YouTube, magnet links and `.torrent` files. Or drop a file on the window.
 - **Subtitles in Vietnamese:** translates English and Chinese subtitles offline, alone or together with the original. Japanese and Thai, too. ¹
-- **Subtitles from the sound:** writes them while the video plays, for English, Chinese, Japanese, Korean and Cantonese. On macOS.
+- **Subtitles from the sound:** writes them while the video plays, for English, Chinese, Japanese, Korean and Cantonese. On macOS, and on Android from version 0.4.0.
 - **Platforms:** YouTube, PeerTube, the Internet Archive, media.ccc.de and Academic Torrents are built in. Add your own M3U list or JSON source.
 - **Torrents:** choose the file first, only that one is downloaded.
 - **Playback:** 0.5× to 2× at the same pitch, chapters, HDR tone mapping, picture-in-picture, audio and subtitle tracks.
@@ -71,4 +71,4 @@ It has the website (`index.html`, one file, the 3D scene is plain WebGL) and the
 The build of the app puts each release here by itself.
 
 Only play what you have the right to watch. This project is not affiliated with YouTube.
-Pictures from [*Sintel*](https://durian.blender.org) and other open movies, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Films in the pictures: [*Sintel*](https://durian.blender.org), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); other [open movies of Blender](https://studio.blender.org/films/), CC BY; *Moria's Race* by Blender Dumbass, CC BY-SA.

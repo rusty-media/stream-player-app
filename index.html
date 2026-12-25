@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stream Player: one player for links, live streams, torrents and files</title>
-<meta name="description" content="A video player for macOS and Android, written in Rust. Plays web links, live streams, YouTube, torrents and files, and translates subtitles offline.">
+<title>Stream Player: stream videos with automatic subtitles</title>
+<meta name="description" content="Streams videos on macOS and Android and makes subtitles by itself, on your own device. Plays web links, live streams, YouTube, torrents and files.">
 <meta name="theme-color" content="#07080C">
 <meta property="og:title" content="Stream Player">
-<meta property="og:description" content="Web links, live streams, YouTube, torrents and files in one player, with subtitles translated offline.">
+<meta property="og:description" content="Streams videos and makes subtitles by itself, on your own device. Web links, live streams, YouTube, torrents and files.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rusty-media.github.io/stream-player-app/">
 <meta property="og:image" content="https://rusty-media.github.io/stream-player-app/images/player.jpg">
@@ -186,7 +186,7 @@ footer nav a { padding: 6px 0; }
   <section class="hero" data-chapter="open" id="open">
     <div>
       <h1 data-t="h1">Paste a link. It plays.</h1>
-      <p data-t="lead">Web videos, live streams, YouTube, torrents and your own files in one player for macOS and Android. It can translate the subtitles too, without sending them anywhere.</p>
+      <p data-t="lead">Streams web videos, live streams, YouTube, torrents and your own files, and makes the subtitles by itself. It can translate them too, all on your own device.</p>
       <div class="row">
         <a class="btn" id="main-get" href="#get" data-t="get">Download</a>
         <a class="btn quiet" href="#engine" data-t="inside">Look inside</a>
@@ -235,7 +235,7 @@ footer nav a { padding: 6px 0; }
       </div>
       <div class="screen"><img src="images/player.jpg" width="1600" height="1003" alt="Sintel playing in Stream Player, with a line in Vietnamese and the English original" data-alt="shot1"></div>
       <div class="facts">
-        <div><h3 data-t="f1h">No subtitles at all?</h3><p data-t="f1p">On macOS the app listens to the video and writes them while it plays: English, Chinese, Japanese, Korean and Cantonese.</p></div>
+        <div><h3 data-t="f1h">No subtitles at all?</h3><p data-t="f1p">The app listens to the video and writes them while it plays: English, Chinese, Japanese, Korean and Cantonese. On macOS, and on Android from version 0.4.0.</p></div>
         <div><h3 data-t="f2h">Offline</h3><p data-t="f2p">The models are downloaded once, 317 MB for English. After that nothing leaves your computer.</p></div>
         <div><h3><span data-t="f3h">Japanese and Thai</span><span class="next" data-since="0.4.0"></span></h3><p data-t="f3p">Both go through English, because no small model translates them into Vietnamese well.</p></div>
       </div>
@@ -249,9 +249,9 @@ footer nav a { padding: 6px 0; }
         <figure><img loading="lazy" src="images/home.png" width="1400" height="878" alt="Start page with a field for links, the platforms and the videos to continue" data-alt="shot3">
           <figcaption><b data-t="r2h">Goes on where you stopped</b><span data-t="r2p">Paste, drop a file, or pick up an earlier video at the same second.</span></figcaption></figure>
         <figure class="phone"><img loading="lazy" src="images/android-home.png" width="540" height="1200" alt="Start page on an Android phone" data-alt="shot4">
-          <figcaption><b data-t="r3h">The same player on Android</b><span data-t="r3p">Android 7 or newer, upright and sideways. AI subtitles are only on the computer so far.</span></figcaption></figure>
-        <figure><img loading="lazy" src="images/cameras.jpg" width="1400" height="878" alt="Pictures of street cameras in Ho Chi Minh City" data-alt="shot5">
-          <figcaption><b><span data-t="r4h">Street cameras of Vietnam</span><span class="next" data-since="0.4.0"></span></b><span data-t="r4p">About 780 traffic cameras in and around Ho Chi Minh City, and live video from Da Nang, Hanoi and Nha Trang. Look before you leave.</span></figcaption></figure>
+          <figcaption><b data-t="r3h">The same player on Android</b><span data-t="r3p">Android 7 or newer, upright and sideways. AI subtitles come to Android with version 0.4.0.</span></figcaption></figure>
+        <figure><img loading="lazy" src="images/ai-models.jpg" width="1200" height="792" alt="Settings with the models for subtitles and translation" data-alt="shot5">
+          <figcaption><b data-t="r4h">Automatic subtitles</b><span data-t="r4p">Download the models you need once. Then the app writes and translates subtitles without a cloud service.</span></figcaption></figure>
       </div>
     </section>
 
@@ -300,7 +300,7 @@ footer nav a { padding: 6px 0; }
     <a href="https://github.com/rusty-media/av1-pure" data-t="fa">The AV1 decoder, open source</a>
   </nav>
   <p data-t="fl">Only play what you have the right to watch. Stream Player does not get around copy protection and is not affiliated with YouTube.</p>
-  <p><span data-t="fc">Pictures from</span> <a href="https://durian.blender.org">Sintel</a> <span data-t="fd">and other open movies</span>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+  <p><span data-t="fc">Films in the pictures:</span> <a href="https://durian.blender.org">Sintel</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; <a href="https://studio.blender.org/films/" data-t="fd">other open movies of Blender</a>, CC BY; Moria’s Race, Blender Dumbass, CC BY-SA.</p>
 </footer>
 
 <div class="hud" id="hud">
@@ -315,7 +315,7 @@ footer nav a { padding: 6px 0; }
 const REPO = "rusty-media/stream-player-app";
 const VI = {
   skip: "Đến nội dung", h1: "Dán link. Xem ngay.",
-  lead: "Video trên web, truyền hình trực tiếp, YouTube, torrent và file của bạn trong một trình phát cho macOS và Android. App còn dịch được phụ đề mà không gửi chúng đi đâu.",
+  lead: "Stream video trên web, truyền hình trực tiếp, YouTube, torrent và file của bạn, và tạo phụ đề tự động. App còn dịch được phụ đề, tất cả ngay trên máy bạn.",
   get: "Tải về", inside: "Xem bên trong",
   e0h: "Tháo ra, bên trong toàn là Rust.",
   e0p: "Phần lớn trình phát giao video cho FFmpeg. App này tự đọc file, tự giải mã hình và tự giữ tiếng khớp hình, bằng mã an toàn bộ nhớ. Cuộn xuống để đi từ lớp sau ra lớp trước.",
@@ -325,25 +325,25 @@ const VI = {
   e4l: "Tam giác: phát", e4h: "Hình đến muộn thì bỏ, đến sớm thì chờ", e4p: "Tốc độ từ 0,5× đến 2× mà giọng không đổi, và chuyển không bị ngắt quãng.",
   e5l: "Sóng: tiếng", e5h: "Âm thanh giữ nhịp", e5p: "Mỗi khung hình được canh theo đúng lượng âm thanh mà loa đã phát. Nhờ vậy khẩu hình luôn khớp với lời nói.",
   sh: "Phụ đề tiếng Việt, dịch ngay trên máy bạn", sp: "Mở phim có phụ đề tiếng Anh hoặc tiếng Trung và đọc bằng tiếng Việt, một mình hoặc kèm bản gốc. Các câu ở đoạn đang xem được dịch trước, nên bạn không phải chờ cả phim.",
-  f1h: "Phim không có phụ đề?", f1p: "Trên macOS, app nghe tiếng của video và viết phụ đề trong lúc phát: tiếng Anh, Trung, Nhật, Hàn và Quảng Đông.",
+  f1h: "Phim không có phụ đề?", f1p: "App nghe tiếng của video và viết phụ đề trong lúc phát: tiếng Anh, Trung, Nhật, Hàn và Quảng Đông. Có trên macOS, và trên Android từ bản 0.4.0.",
   f2h: "Không cần mạng", f2p: "Mô hình chỉ tải một lần, 317 MB cho tiếng Anh. Sau đó không có gì rời khỏi máy bạn.",
   f3h: "Tiếng Nhật và tiếng Thái", f3p: "Cả hai được dịch qua tiếng Anh, vì chưa có mô hình nhỏ nào dịch thẳng sang tiếng Việt đủ tốt.",
   th: "Tối nay xem gì?", tp: "Bắt đầu bằng một link, hoặc dạo xem. YouTube, PeerTube, Internet Archive và các bài nói của CCC có sẵn, và bạn có thể thêm danh sách M3U hoặc nguồn JSON của mình.",
   r1h: "Phim được xem tự do", r1p: "Phim mở trên PeerTube, phim thuộc phạm vi công cộng của Internet Archive, bài giảng và hội thảo.",
   r2h: "Xem tiếp từ chỗ đã dừng", r2p: "Dán link, thả file vào, hoặc mở lại video cũ ở đúng giây đó.",
-  r3h: "Cùng trình phát đó trên Android", r3p: "Android 7 trở lên, cầm dọc hay ngang đều được. Phụ đề AI hiện chỉ có trên máy tính.",
-  r4h: "Camera đường phố Việt Nam", r4p: "Khoảng 780 camera giao thông ở TP.HCM và vùng ven, cùng video trực tiếp từ Đà Nẵng, Hà Nội và Nha Trang. Xem đường trước khi đi.",
+  r3h: "Cùng trình phát đó trên Android", r3p: "Android 7 trở lên, cầm dọc hay ngang đều được. Phụ đề AI có trên Android từ bản 0.4.0.",
+  r4h: "Phụ đề tự động", r4p: "Tải các mô hình bạn cần một lần. Sau đó app tự viết và dịch phụ đề, không cần dịch vụ đám mây.",
   ph: "Phát được gì, và không phát được gì", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp và xem lại, YouTube, link magnet, file .torrent, file trên máy", p2: "Định dạng file", p3: "Hình", p3v: "H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG", p4: "Tiếng", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ chữ), chữ trong MP4, PGS của Blu-ray", p6: "Không hỗ trợ", p6v: "Mọi thứ có DRM, tiếng DTS và TrueHD, AVI, WMV, MPEG-2, DivX, RTSP",
   gh: "Tải Stream Player", gp: "Miễn phí, không cần tài khoản, không quảng cáo.",
   macp: "Cho máy Mac chip Apple. Mở file rồi kéo app vào Applications.", macq: "macOS báo không kiểm tra được app?", maca: "App chưa được Apple chứng thực. Chạy lệnh này một lần trong Terminal rồi mở lại:", dmac: "Tải cho macOS",
   andp: "Bản thử cho Android 7 trở lên. Android sẽ hỏi bạn có cho phép cài từ trình duyệt không.", andq: "File nhỏ hơn cho từng loại chip", a64: "64-bit, hầu hết điện thoại hiện nay", a32: "32-bit, điện thoại cũ, không có AV1", ax: "Chromebook và máy ảo", dand: "Tải cho Android",
   winp: "64-bit, chưa ai chạy thử. Chỉ một file, không cần cài.", dwin: "Tải cho Windows", all: "Mọi phiên bản và mã kiểm tra",
-  fi: "Báo lỗi", fe: "Tiện ích Chrome tìm link video", fa: "Bộ giải mã AV1, mã nguồn mở", fl: "Chỉ phát những gì bạn có quyền xem. Stream Player không vượt qua khoá bản quyền và không liên kết với YouTube.", fc: "Hình từ phim", fd: "và các phim mở khác",
-  shot1: "Phim Sintel đang phát trong Stream Player, có dòng tiếng Việt và bản gốc tiếng Anh", shot2: "Các phim mở của Blender trên PeerTube, xếp thành lưới", shot3: "Trang chủ với ô dán link, các nền tảng và video đang xem dở", shot4: "Trang chủ trên điện thoại Android", shot5: "Hình từ camera đường phố ở TP.HCM",
+  fi: "Báo lỗi", fe: "Tiện ích Chrome tìm link video", fa: "Bộ giải mã AV1, mã nguồn mở", fl: "Chỉ phát những gì bạn có quyền xem. Stream Player không vượt qua khoá bản quyền và không liên kết với YouTube.", fc: "Phim trong hình:", fd: "các phim mở khác của Blender",
+  shot1: "Phim Sintel đang phát trong Stream Player, có dòng tiếng Việt và bản gốc tiếng Anh", shot2: "Các phim mở của Blender trên PeerTube, xếp thành lưới", shot3: "Trang chủ với ô dán link, các nền tảng và video đang xem dở", shot4: "Trang chủ trên điện thoại Android", shot5: "Phần cài đặt với các mô hình cho phụ đề và dịch",
 };
 const UI = {
   en: { chapters: { open: "Start", engine: "Inside", subs: "Subtitles", tour: "Tour", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", title: document.title },
-  vi: { chapters: { open: "Mở đầu", engine: "Bên trong", subs: "Phụ đề", tour: "Dạo xem", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hoạt hình", play: "Phát hoạt hình", seek: "Vị trí trên trang", next: "Bản kế tiếp", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Chưa có trong bản này", title: "Stream Player: một trình phát cho link, truyền hình, torrent và file" },
+  vi: { chapters: { open: "Mở đầu", engine: "Bên trong", subs: "Phụ đề", tour: "Dạo xem", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hoạt hình", play: "Phát hoạt hình", seek: "Vị trí trên trang", next: "Bản kế tiếp", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Chưa có trong bản này", title: "Stream Player: stream video và tạo phụ đề tự động" },
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const EN = {};
@@ -580,7 +580,7 @@ function scene() {
   // --- pictures of the app on the film: six in one texture
   const W = 768, H = 482, sheet = document.createElement("canvas"); sheet.width = W * 3; sheet.height = H * 2;
   const tex = gl.createTexture(); let ready = 0; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([19, 23, 34, 255]));
-  Promise.all(["player.jpg", "browse.jpg", "home.png", "bilingual.jpg", "cameras.jpg", "android-player.jpg"].map((f, i) => new Promise(done => {
+  Promise.all(["player.jpg", "browse.jpg", "home.png", "bilingual.jpg", "ai-models.jpg", "android-player.jpg"].map((f, i) => new Promise(done => {
     const im = new Image(); im.onerror = done; im.onload = () => {
       const s = Math.max(W / im.width, H / im.height), w = W / s, h = H / s;
       sheet.getContext("2d").drawImage(im, (im.width - w) / 2, (im.height - h) / 2, w, h, i % 3 * W, (i / 3 | 0) * H, W, H); done(); }; im.src = "images/" + f;
