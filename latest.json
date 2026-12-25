@@ -1,0 +1,10 @@
+{
+ "version": "0.3.0",
+ "files": {
+  "stream-player-android-arm64-v8a.apk": 18248112,
+  "stream-player-android-armeabi-v7a.apk": 15741002,
+  "stream-player-android-x86_64.apk": 20099941,
+  "stream-player-android.apk": 46732729,
+  "stream-player-macos-arm64.dmg": 13859608
+ }
+}
