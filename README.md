@@ -7,7 +7,7 @@
 **One player for web links, live streams, YouTube, torrents and your own files.**<br>
 It translates subtitles into Vietnamese on your computer, without a cloud service.
 
-[**Website**](https://thanhngochoang.github.io/stream-player-app/) · [**Download**](https://github.com/thanhngochoang/stream-player-app/releases/latest) · [Tiếng Việt](https://thanhngochoang.github.io/stream-player-app/?lang=vi)
+[**Website**](https://rusty-media.github.io/stream-player-app/) · [**Download**](https://github.com/rusty-media/stream-player-app/releases/latest) · [Tiếng Việt](https://rusty-media.github.io/stream-player-app/?lang=vi)
 
 ![Sintel playing with a Vietnamese subtitle and the English original](images/player.jpg)
 
@@ -21,7 +21,7 @@ It translates subtitles into Vietnamese on your computer, without a cloud servic
 | Android 7 or newer | `stream-player-android.apk` | Test version. Works on every phone; the other `.apk` files are smaller, for one type of processor |
 | Windows, 64-bit | `stream-player-windows-x64.exe` | Untested, and not in every release |
 
-All are on the page of the [latest release](https://github.com/thanhngochoang/stream-player-app/releases/latest), with their checksums in `SHA256SUMS.txt`.
+All are on the page of the [latest release](https://github.com/rusty-media/stream-player-app/releases/latest), with their checksums in `SHA256SUMS.txt`.
 
 The Mac app is not notarized by Apple. If macOS refuses to open it, run this once:
 
@@ -57,13 +57,13 @@ xattr -dr com.apple.quarantine "/Applications/Stream Player.app"
 | Subtitles | SRT, WebVTT, ASS (text only), MP4 text, Blu-ray PGS |
 | **Not supported** | DRM, DTS and TrueHD, AVI, WMV, MPEG-2, DivX, RTSP |
 
-The decoders are written in Rust; there is no FFmpeg inside. The one for AV1 is open source: [av1-pure](https://github.com/thanhngochoang/av1-pure).
+The decoders are written in Rust; there is no FFmpeg inside. The one for AV1 is open source: [av1-pure](https://github.com/rusty-media/av1-pure).
 
 ## Questions and problems
 
-Write an [issue](https://github.com/thanhngochoang/stream-player-app/issues). For a video that does not play, add what **Media information** (key `I`) says about it, and leave out private links.
+Write an [issue](https://github.com/rusty-media/stream-player-app/issues). For a video that does not play, add what **Media information** (key `I`) says about it, and leave out private links.
 
-The Chrome extension [Stream Player Link Finder](https://github.com/thanhngochoang/stream-player-extension) finds the video link of a page and opens it in the app.
+The Chrome extension [Stream Player Link Finder](https://github.com/rusty-media/stream-player-extension) finds the video link of a page and opens it in the app.
 
 ## About this repository
 
