@@ -614,7 +614,7 @@ function scene() {
     // place of the logo: right of the words, or above them on a phone; in the middle at the end
     const e = s.eng, g = s.get, big = narrow ? Math.min(.62, halfW * .36) : clamp(halfW * .2, .72, 1.1);
     let X = narrow ? 0 : halfW * .46, Y = narrow ? 1.5 : .05;
-    X = mix(X, narrow ? 0 : halfW * .36, e); X = mix(X, 0, g); Y = mix(Y, narrow ? 1.35 : .1, e); Y = mix(Y, 1.42, g) + view.lift * 6.47;
+    X = mix(X, narrow ? 0 : halfW * .36, e); X = mix(X, 0, g); Y = mix(Y, narrow ? 1.35 : .1, e); Y = mix(Y, 1.78, g) + view.lift * 6.47;
     const scale = big * mix(mix(1, narrow ? .84 : 1.16, e), narrow ? .85 : .68, g);
     const turn = clock * Math.PI * 2 / 9, yaw = mix(-.24 + .21 * Math.sin(turn), -.86 + .05 * Math.sin(turn), e) + s.mx * .16, pitch = mix(.1 + .06 * (1 - Math.cos(turn)), .34, e) + s.my * .1;
     const M = mul(move(X, Y + .05 * Math.sin(turn * .7), 0), mul(turnX(pitch), mul(turnY(yaw), size(scale))));
