@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream Player: one player for links, live streams, torrents and files</title>
+<meta name="description" content="A video player for macOS and Android, written in Rust. Plays web links, live streams, YouTube, torrents and files, and translates subtitles offline.">
+<meta name="theme-color" content="#07080C">
+<meta property="og:title" content="Stream Player">
+<meta property="og:description" content="Web links, live streams, YouTube, torrents and files in one player, with subtitles translated offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thanhngochoang.github.io/stream-player-app/">
+<meta property="og:image" content="https://thanhngochoang.github.io/stream-player-app/images/player.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@300..800&family=Ubuntu+Sans+Mono:wght@400..600&display=swap">
+<style>
+/* The colours of the app: src/ui/theme.rs, dark. */
+:root {
+  --bg: #07080C; --panel: #0E1118; --surface: #131722; --card: #161A26; --card-hover: #1F2536;
+  --line: #252C3D; --line-strong: #364158;
+  --accent: #F97316; --accent-hover: #FB923C; --blue: #3B82F6; --sky: #60A5FA;
+  --text: #F8FAFC; --text-2: #CBD5E1; --muted: #8B95A8;
+  --sans: "Ubuntu Sans", Ubuntu, system-ui, sans-serif;
+  --mono: "Ubuntu Sans Mono", "Ubuntu Mono", ui-monospace, monospace;
+  --hud: 84px;
+  --gutter: clamp(20px, 5vw, 72px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--bg); color: var(--text); color-scheme: dark; scroll-padding-top: 72px; }
+body { font: 400 17px/1.65 var(--sans); overflow-x: clip; padding-bottom: var(--hud); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--sky); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-weight: 300; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(34px, 4.6vw, 60px); }
+h3 { font-size: 21px; font-weight: 500; letter-spacing: 0; line-height: 1.3; }
+p { text-wrap: pretty; color: var(--text-2); max-width: 62ch; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 50; background: var(--accent); color: var(--bg); padding: 10px 16px; border-radius: 10px; }
+.skip:focus { top: 12px; color: var(--bg); }
+
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main, footer { position: relative; z-index: 1; }
+
+header { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 18px var(--gutter) 40px; background: linear-gradient(#07080CF2 40%, transparent); }
+header img { width: 40px; height: 40px; }
+header b { font-weight: 500; font-size: 18px; margin-right: auto; }
+header .ext { color: var(--text-2); text-decoration: none; padding: 10px 8px; }
+header .ext:hover { color: var(--text); }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+.lang button { all: unset; cursor: pointer; padding: 9px 14px; font-size: 14px; color: var(--muted); min-width: 24px; text-align: center; }
+.lang button[aria-pressed=true] { background: var(--card-hover); color: var(--text); }
+.lang button:focus-visible { outline: 2px solid var(--sky); outline-offset: -3px; border-radius: 11px; }
+
+/* ---- opening ---- */
+.hero { min-height: 100svh; display: grid; align-items: center; padding: 100px var(--gutter) calc(var(--hud) + 30px); }
+.hero > div { max-width: 560px; }
+h1 { font-size: clamp(46px, 6.6vw, 92px); letter-spacing: -.035em; line-height: 1; }
+.hero p { font-size: 19px; margin: 24px 0 32px; max-width: 46ch; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 14px; font-weight: 600; text-decoration: none; background: var(--accent); color: var(--bg); transition: background .15s, transform .15s; }
+.btn:hover { background: var(--accent-hover); color: var(--bg); }
+.btn:active { transform: scale(.98); }
+.btn.quiet { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); font-weight: 500; }
+.btn.quiet:hover { background: var(--card-hover); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.small { font-size: 14.5px; color: var(--muted); margin-top: 16px !important; }
+
+/* ---- inside the player: one layer per screen ---- */
+.engine { position: relative; padding: 0 var(--gutter); }
+.engine .step { min-height: 92svh; display: flex; flex-direction: column; justify-content: center; max-width: 440px; }
+.engine .step:first-child { min-height: 100svh; }
+.engine .step p { margin-top: 16px; }
+.engine .step h3 { font-size: clamp(27px, 3vw, 38px); font-weight: 300; letter-spacing: -.015em; }
+.layer { font: 500 14px var(--mono); color: var(--accent-hover); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.layer::before { content: ""; width: 26px; height: 16px; border: 1.5px solid currentColor; border-radius: 4px; transform: skewY(-14deg); }
+
+/* ---- solid part of the page ---- */
+.solid { background: linear-gradient(transparent, var(--bg) 160px); }
+section.wide { padding: 130px var(--gutter) 40px; }
+.head { display: grid; gap: 18px; margin-bottom: 52px; }
+.head p { font-size: 18px; }
+.screen { perspective: 1500px; }
+.screen img { width: 100%; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 50px 120px -30px #000; transform: rotateX(var(--tilt, 0deg)) scale(var(--grow, 1)); transform-origin: 50% 0; }
+.facts { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 44px; margin-top: 48px; }
+.facts p { font-size: 16px; margin-top: 8px; }
+
+.reel { display: grid; grid-template-columns: repeat(12, 1fr); gap: 64px 32px; }
+.reel figure { grid-column: span 7; }
+.reel figure:nth-child(even) { grid-column: span 5; align-self: end; }
+.reel figure:nth-child(4n+3) { grid-column: span 5; align-self: start; }
+.reel figure:nth-child(4n+4) { grid-column: span 7; }
+.reel .phone { display: grid; justify-items: center; }
+.reel img { width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
+.reel .phone img { width: min(270px, 70%); border-radius: 26px; }
+.reel .phone figcaption { width: 100%; }
+figcaption { margin-top: 18px; color: var(--text-2); font-size: 16px; max-width: 54ch; }
+figcaption b { display: block; color: var(--text); font-weight: 500; font-size: 19px; margin-bottom: 2px; }
+.next { display: inline-block; font: 500 13px var(--sans); color: var(--sky); border: 1px solid #60A5FA66; border-radius: 7px; padding: 1px 8px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+
+.plays { border-collapse: collapse; width: 100%; }
+.plays th, .plays td { text-align: left; vertical-align: top; padding: 20px 0; border-top: 1px solid var(--line); }
+.plays th { font-weight: 500; width: 190px; padding-right: 24px; }
+.plays td { color: var(--text-2); }
+.plays tr:last-child > * { border-bottom: 1px solid var(--line); }
+.plays .no { color: var(--muted); }
+
+/* ---- download ---- */
+.get { min-height: 112svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 46svh var(--gutter) 90px; }
+.get .head { background: radial-gradient(closest-side, #07080CE6, transparent); padding: 30px 0; margin-top: -30px; text-align: center; justify-items: center; margin-bottom: 40px; }
+.files { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.file { background: #161A26F2; border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+.file.yours { border-color: var(--accent); }
+.file p { font-size: 15.5px; }
+.file .btn { margin-top: auto; justify-content: center; }
+.file:not(.yours) .btn { background: var(--card-hover); color: var(--text); }
+.file:not(.yours) .btn:hover { background: var(--line-strong); }
+.file .btn[aria-disabled=true] { color: var(--muted); background: transparent !important; box-shadow: inset 0 0 0 1px var(--line); }
+.file details { font-size: 15px; color: var(--text-2); }
+.file summary { cursor: pointer; color: var(--sky); padding: 4px 0; }
+.file code { display: block; font: 13.5px/1.5 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-top: 8px; overflow-wrap: anywhere; user-select: all; }
+.file ul { padding-left: 18px; margin-top: 6px; }
+.get > .small { text-align: center; margin-inline: auto; }
+
+footer { background: var(--bg); border-top: 1px solid var(--line); padding: 40px var(--gutter) 60px; display: grid; gap: 14px; }
+footer p { font-size: 14.5px; color: var(--muted); max-width: 90ch; }
+footer nav { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+footer nav a { padding: 6px 0; }
+
+/* ---- the controls of the player move the page ---- */
+.hud { position: fixed; z-index: 20; left: 50%; bottom: 14px; translate: -50% 0; width: min(780px, calc(100% - 24px)); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 8px 20px 8px 10px; background: #0E1118F5; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 16px 40px #000A; }
+.hud button { all: unset; cursor: pointer; width: 46px; height: 46px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
+.hud button:hover { background: var(--accent-hover); }
+.hud button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+.hud svg { width: 20px; height: 20px; fill: var(--bg); }
+.hud .pause, .hud.stopped .play { display: block; } .hud .play, .hud.stopped .pause { display: none; }
+.hud output { font-size: 15px; color: var(--text-2); min-width: 128px; text-align: right; }
+.hud input { appearance: none; -webkit-appearance: none; width: 100%; height: 32px; background: transparent; cursor: pointer; margin: 0; --p: 0%; }
+.hud input::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--accent) var(--p), var(--line-strong) var(--p)); }
+.hud input::-moz-range-track { height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--accent) var(--p), var(--line-strong) var(--p)); }
+.hud input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5.5px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+.hud input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+
+.flat #stage { display: none; }
+.flat .hero { background: radial-gradient(circle at 78% 45%, #F9731626, transparent 40%), url(images/icon.png) 82% 45%/300px no-repeat; }
+.flat .get { min-height: 0; padding-top: 120px; }
+
+@media (max-width: 860px) {
+  .hero { align-items: end; }
+  .hero > div { margin: 0 calc(var(--gutter) * -1); padding: 56px var(--gutter) 0; background: linear-gradient(transparent, #07080CE0 70px, #07080CE0 85%, transparent); }
+  .file.yours { order: -1; }
+  .hero p { font-size: 17.5px; margin: 16px 0 22px; }
+  .flat .hero { background-position: center, 50% 110px; background-size: auto, 200px; }
+  .engine .step { justify-content: flex-end; padding-bottom: calc(var(--hud) + 6svh); max-width: none; }
+  .engine .step p { font-size: 16px; }
+  section.wide { padding-top: 90px; }
+  .facts, .files { grid-template-columns: 1fr; gap: 28px; }
+  .files { gap: 14px; }
+  .reel { gap: 52px 0; }
+  .reel figure { grid-column: 1 / -1 !important; }
+  .plays, .plays tbody, .plays tr, .plays th, .plays td { display: block; width: 100%; }
+  .plays th { padding: 18px 0 2px; } .plays td { border: 0 !important; padding: 0 0 18px; }
+  .hud { gap: 12px; padding-right: 16px; } .hud output { min-width: 0; font-size: 14px; }
+  header .ext { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .screen img { transform: none; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header>
+  <img src="images/icon.png" alt="" width="40" height="40">
+  <b>Stream Player</b>
+  <a class="ext" href="https://github.com/thanhngochoang/stream-player-app">GitHub</a>
+  <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" data-chapter="open" id="open">
+    <div>
+      <h1 data-t="h1">Paste a link. It plays.</h1>
+      <p data-t="lead">Web videos, live streams, YouTube, torrents and your own files in one player for macOS and Android. It can translate the subtitles too, without sending them anywhere.</p>
+      <div class="row">
+        <a class="btn" id="main-get" href="#get" data-t="get">Download</a>
+        <a class="btn quiet" href="#engine" data-t="inside">Look inside</a>
+      </div>
+      <p class="small" id="latest"></p>
+    </div>
+  </section>
+
+  <section class="engine" data-chapter="engine" id="engine">
+    <div class="step" data-layer="-1">
+      <h2 data-t="e0h">Taken apart, it is Rust all the way.</h2>
+      <p data-t="e0p">Most players hand your video to FFmpeg. This one reads the file, decodes the picture and keeps the sound in time by itself, in memory-safe code. Scroll to go through it from back to front.</p>
+    </div>
+    <div class="step" data-layer="0">
+      <span class="layer" data-t="e1l">Back plate: source</span>
+      <h3 data-t="e1h">Everything arrives as blocks</h3>
+      <p data-t="e1p">A web server, a swarm of torrent peers or your disk: all are read through one cache of 256 KB blocks. A seek only fetches what is missing.</p>
+    </div>
+    <div class="step" data-layer="1">
+      <span class="layer" data-t="e2l">Film: container</span>
+      <h3 data-t="e2h">One strip, sorted into tracks</h3>
+      <p data-t="e2p">MP4, MKV, WebM, MPEG-TS and HLS are taken apart into picture, sound and subtitles. A waiting picture can never starve the sound, or the other way round.</p>
+    </div>
+    <div class="step" data-layer="2">
+      <span class="layer" data-t="e3l">Glass: picture</span>
+      <h3 data-t="e3h">H.264, HEVC, VP9 and AV1</h3>
+      <p data-t="e3p">8 and 10 bit, with HDR brought down to what your screen can show. On Android the video chip does the work where it can, and these decoders take over if it fails.</p>
+    </div>
+    <div class="step" data-layer="3">
+      <span class="layer" data-t="e4l">Triangle: playback</span>
+      <h3 data-t="e4h">Late pictures are dropped, early ones wait</h3>
+      <p data-t="e4p">Speed goes from 0.5× to 2× at the same pitch, and changes without a gap.</p>
+    </div>
+    <div class="step" data-layer="4">
+      <span class="layer" data-t="e5l">Waves: sound</span>
+      <h3 data-t="e5h">The sound sets the clock</h3>
+      <p data-t="e5p">Every picture is timed against the samples that your speakers really played. That is what keeps lips and voices together.</p>
+    </div>
+  </section>
+
+  <div class="solid">
+    <section class="wide" data-chapter="subs" id="subtitles">
+      <div class="head">
+        <h2 data-t="sh">Vietnamese subtitles, made on your computer</h2>
+        <p data-t="sp">Open a film with English or Chinese subtitles and read it in Vietnamese, alone or together with the original. The lines at your position are translated first, so you do not wait for the whole film.</p>
+      </div>
+      <div class="screen"><img src="images/player.jpg" width="1600" height="1003" alt="Sintel playing in Stream Player, with a line in Vietnamese and the English original" data-alt="shot1"></div>
+      <div class="facts">
+        <div><h3 data-t="f1h">No subtitles at all?</h3><p data-t="f1p">On macOS the app listens to the video and writes them while it plays: English, Chinese, Japanese, Korean and Cantonese.</p></div>
+        <div><h3 data-t="f2h">Offline</h3><p data-t="f2p">The models are downloaded once, 317 MB for English. After that nothing leaves your computer.</p></div>
+        <div><h3><span data-t="f3h">Japanese and Thai</span><span class="next" data-since="0.4.0"></span></h3><p data-t="f3p">Both go through English, because no small model translates them into Vietnamese well.</p></div>
+      </div>
+    </section>
+
+    <section class="wide" data-chapter="tour" id="tour">
+      <div class="head"><h2 data-t="th">What is on tonight?</h2><p data-t="tp">Start with a link, or browse. YouTube, PeerTube, the Internet Archive and recordings of the CCC are built in, and you can add your own M3U list or JSON source.</p></div>
+      <div class="reel">
+        <figure><img loading="lazy" src="images/browse.jpg" width="1400" height="878" alt="Open films by Blender on PeerTube, in a grid" data-alt="shot2">
+          <figcaption><b data-t="r1h">Films that are free to watch</b><span data-t="r1p">Open movies on PeerTube, public-domain films of the Internet Archive, lectures and talks.</span></figcaption></figure>
+        <figure><img loading="lazy" src="images/home.png" width="1400" height="878" alt="Start page with a field for links, the platforms and the videos to continue" data-alt="shot3">
+          <figcaption><b data-t="r2h">Goes on where you stopped</b><span data-t="r2p">Paste, drop a file, or pick up an earlier video at the same second.</span></figcaption></figure>
+        <figure class="phone"><img loading="lazy" src="images/android-home.png" width="540" height="1200" alt="Start page on an Android phone" data-alt="shot4">
+          <figcaption><b data-t="r3h">The same player on Android</b><span data-t="r3p">Android 7 or newer, upright and sideways. AI subtitles are only on the computer so far.</span></figcaption></figure>
+        <figure><img loading="lazy" src="images/cameras.jpg" width="1400" height="878" alt="Pictures of street cameras in Ho Chi Minh City" data-alt="shot5">
+          <figcaption><b><span data-t="r4h">Street cameras of Vietnam</span><span class="next" data-since="0.4.0"></span></b><span data-t="r4p">About 780 traffic cameras in and around Ho Chi Minh City, and live video from Da Nang, Hanoi and Nha Trang. Look before you leave.</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wide" data-chapter="plays" id="plays">
+      <div class="head"><h2 data-t="ph">What it plays, and what it does not</h2></div>
+      <table class="plays"><tbody>
+        <tr><th scope="row" data-t="p1">Sources</th><td data-t="p1v">HTTP(S) links, HLS live and on demand, YouTube, magnet links, .torrent files, local files</td></tr>
+        <tr><th scope="row" data-t="p2">Containers</th><td>MP4, MOV, MKV, WebM, MPEG-TS, M2TS, MP3, AAC, FLAC, Ogg, WAV</td></tr>
+        <tr><th scope="row" data-t="p3">Picture</th><td data-t="p3v">H.264, H.265/HEVC, VP9, AV1, in 8 and 10 bit, HDR10 and HLG</td></tr>
+        <tr><th scope="row" data-t="p4">Sound</th><td>AAC, AC-3, E-AC-3, MP3, Opus, Vorbis, FLAC, ALAC, PCM</td></tr>
+        <tr><th scope="row" data-t="p5">Subtitles</th><td data-t="p5v">SRT, WebVTT, ASS (text only), MP4 text, Blu-ray PGS</td></tr>
+        <tr class="no"><th scope="row" data-t="p6">Not supported</th><td data-t="p6v">Anything with DRM, DTS and TrueHD sound, AVI, WMV, MPEG-2, DivX, RTSP</td></tr>
+      </tbody></table>
+    </section>
+  </div>
+
+  <section class="get" data-chapter="get" id="get">
+    <div class="head"><h2 data-t="gh">Get Stream Player</h2><p data-t="gp">Free, without an account and without ads.</p></div>
+    <div class="files">
+      <div class="file" data-os="mac">
+        <h3>macOS</h3><p data-t="macp">For Macs with Apple silicon. Open the file and drag the app onto Applications.</p>
+        <details><summary data-t="macq">macOS says it cannot check the app?</summary><span data-t="maca">It is not notarized by Apple. Run this once in Terminal, then open it:</span><code>xattr -dr com.apple.quarantine "/Applications/Stream Player.app"</code></details>
+        <a class="btn" data-file="stream-player-macos-arm64.dmg" href="https://github.com/thanhngochoang/stream-player-app/releases/latest"><span data-t="dmac">Download for macOS</span></a>
+      </div>
+      <div class="file" data-os="android">
+        <h3>Android</h3><p data-t="andp">A test version for Android 7 or newer. Android asks you to allow installing from your browser.</p>
+        <details><summary data-t="andq">Smaller files for one processor</summary><ul>
+          <li><a data-file="stream-player-android-arm64-v8a.apk" href="https://github.com/thanhngochoang/stream-player-app/releases/latest" data-t="a64">64-bit, nearly all phones of today</a></li>
+          <li><a data-file="stream-player-android-armeabi-v7a.apk" href="https://github.com/thanhngochoang/stream-player-app/releases/latest" data-t="a32">32-bit, older phones, without AV1</a></li>
+          <li><a data-file="stream-player-android-x86_64.apk" href="https://github.com/thanhngochoang/stream-player-app/releases/latest" data-t="ax">Chromebooks and emulators</a></li></ul></details>
+        <a class="btn" data-file="stream-player-android.apk" href="https://github.com/thanhngochoang/stream-player-app/releases/latest"><span data-t="dand">Download for Android</span></a>
+      </div>
+      <div class="file" data-os="win">
+        <h3>Windows</h3><p data-t="winp">64-bit, and nobody has tested it yet. One program, nothing to install.</p>
+        <a class="btn" data-file="stream-player-windows-x64.exe" href="https://github.com/thanhngochoang/stream-player-app/releases/latest"><span data-t="dwin">Download for Windows</span></a>
+      </div>
+    </div>
+    <p class="small"><a href="https://github.com/thanhngochoang/stream-player-app/releases" data-t="all">All versions and checksums</a></p>
+  </section>
+</main>
+
+<footer>
+  <nav aria-label="Links">
+    <a href="https://github.com/thanhngochoang/stream-player-app/issues" data-t="fi">Report a problem</a>
+    <a href="https://github.com/thanhngochoang/stream-player-extension" data-t="fe">Chrome extension that finds video links</a>
+    <a href="https://github.com/thanhngochoang/av1-pure" data-t="fa">The AV1 decoder, open source</a>
+  </nav>
+  <p data-t="fl">Only play what you have the right to watch. Stream Player does not get around copy protection and is not affiliated with YouTube.</p>
+  <p><span data-t="fc">Pictures from</span> <a href="https://durian.blender.org">Sintel</a> <span data-t="fd">and other open movies</span>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+</footer>
+
+<div class="hud" id="hud">
+  <button type="button" id="toggle"><svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg><svg class="play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l13 8-13 8z"/></svg></button>
+  <input type="range" id="seek" min="0" max="1000" value="0" step="1">
+  <output id="chapter" for="seek"></output>
+</div>
+
+<script>
+"use strict";
+/* ------------------------------------------------------------------ words */
+const REPO = "thanhngochoang/stream-player-app";
+const VI = {
+  skip: "Đến nội dung", h1: "Dán link. Xem ngay.",
+  lead: "Video trên web, truyền hình trực tiếp, YouTube, torrent và file của bạn trong một trình phát cho macOS và Android. App còn dịch được phụ đề mà không gửi chúng đi đâu.",
+  get: "Tải về", inside: "Xem bên trong",
+  e0h: "Tháo ra, bên trong toàn là Rust.",
+  e0p: "Phần lớn trình phát giao video cho FFmpeg. App này tự đọc file, tự giải mã hình và tự giữ tiếng khớp hình, bằng mã an toàn bộ nhớ. Cuộn xuống để đi từ lớp sau ra lớp trước.",
+  e1l: "Tấm nền: nguồn", e1h: "Mọi thứ đến theo từng khối", e1p: "Máy chủ web, các máy chia sẻ torrent hay ổ đĩa của bạn đều được đọc qua một bộ đệm gồm các khối 256 KB. Khi tua, app chỉ tải phần còn thiếu.",
+  e2l: "Cuộn phim: định dạng", e2h: "Một cuộn phim, tách thành các track", e2p: "MP4, MKV, WebM, MPEG-TS và HLS được tách thành hình, tiếng và phụ đề. Hình đang chờ không bao giờ làm tiếng bị đói dữ liệu, và ngược lại.",
+  e3l: "Mặt kính: hình", e3h: "H.264, HEVC, VP9 và AV1", e3p: "8 và 10 bit, HDR được đưa về mức màn hình của bạn hiển thị được. Trên Android, chip video xử lý khi có thể, và các bộ giải mã này thay thế nếu chip lỗi.",
+  e4l: "Tam giác: phát", e4h: "Hình đến muộn thì bỏ, đến sớm thì chờ", e4p: "Tốc độ từ 0,5× đến 2× mà giọng không đổi, và chuyển không bị ngắt quãng.",
+  e5l: "Sóng: tiếng", e5h: "Âm thanh giữ nhịp", e5p: "Mỗi khung hình được canh theo đúng lượng âm thanh mà loa đã phát. Nhờ vậy khẩu hình luôn khớp với lời nói.",
+  sh: "Phụ đề tiếng Việt, dịch ngay trên máy bạn", sp: "Mở phim có phụ đề tiếng Anh hoặc tiếng Trung và đọc bằng tiếng Việt, một mình hoặc kèm bản gốc. Các câu ở đoạn đang xem được dịch trước, nên bạn không phải chờ cả phim.",
+  f1h: "Phim không có phụ đề?", f1p: "Trên macOS, app nghe tiếng của video và viết phụ đề trong lúc phát: tiếng Anh, Trung, Nhật, Hàn và Quảng Đông.",
+  f2h: "Không cần mạng", f2p: "Mô hình chỉ tải một lần, 317 MB cho tiếng Anh. Sau đó không có gì rời khỏi máy bạn.",
+  f3h: "Tiếng Nhật và tiếng Thái", f3p: "Cả hai được dịch qua tiếng Anh, vì chưa có mô hình nhỏ nào dịch thẳng sang tiếng Việt đủ tốt.",
+  th: "Tối nay xem gì?", tp: "Bắt đầu bằng một link, hoặc dạo xem. YouTube, PeerTube, Internet Archive và các bài nói của CCC có sẵn, và bạn có thể thêm danh sách M3U hoặc nguồn JSON của mình.",
+  r1h: "Phim được xem tự do", r1p: "Phim mở trên PeerTube, phim thuộc phạm vi công cộng của Internet Archive, bài giảng và hội thảo.",
+  r2h: "Xem tiếp từ chỗ đã dừng", r2p: "Dán link, thả file vào, hoặc mở lại video cũ ở đúng giây đó.",
+  r3h: "Cùng trình phát đó trên Android", r3p: "Android 7 trở lên, cầm dọc hay ngang đều được. Phụ đề AI hiện chỉ có trên máy tính.",
+  r4h: "Camera đường phố Việt Nam", r4p: "Khoảng 780 camera giao thông ở TP.HCM và vùng ven, cùng video trực tiếp từ Đà Nẵng, Hà Nội và Nha Trang. Xem đường trước khi đi.",
+  ph: "Phát được gì, và không phát được gì", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp và xem lại, YouTube, link magnet, file .torrent, file trên máy", p2: "Định dạng file", p3: "Hình", p3v: "H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG", p4: "Tiếng", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ chữ), chữ trong MP4, PGS của Blu-ray", p6: "Không hỗ trợ", p6v: "Mọi thứ có DRM, tiếng DTS và TrueHD, AVI, WMV, MPEG-2, DivX, RTSP",
+  gh: "Tải Stream Player", gp: "Miễn phí, không cần tài khoản, không quảng cáo.",
+  macp: "Cho máy Mac chip Apple. Mở file rồi kéo app vào Applications.", macq: "macOS báo không kiểm tra được app?", maca: "App chưa được Apple chứng thực. Chạy lệnh này một lần trong Terminal rồi mở lại:", dmac: "Tải cho macOS",
+  andp: "Bản thử cho Android 7 trở lên. Android sẽ hỏi bạn có cho phép cài từ trình duyệt không.", andq: "File nhỏ hơn cho từng loại chip", a64: "64-bit, hầu hết điện thoại hiện nay", a32: "32-bit, điện thoại cũ, không có AV1", ax: "Chromebook và máy ảo", dand: "Tải cho Android",
+  winp: "64-bit, chưa ai chạy thử. Chỉ một file, không cần cài.", dwin: "Tải cho Windows", all: "Mọi phiên bản và mã kiểm tra",
+  fi: "Báo lỗi", fe: "Tiện ích Chrome tìm link video", fa: "Bộ giải mã AV1, mã nguồn mở", fl: "Chỉ phát những gì bạn có quyền xem. Stream Player không vượt qua khoá bản quyền và không liên kết với YouTube.", fc: "Hình từ phim", fd: "và các phim mở khác",
+  shot1: "Phim Sintel đang phát trong Stream Player, có dòng tiếng Việt và bản gốc tiếng Anh", shot2: "Các phim mở của Blender trên PeerTube, xếp thành lưới", shot3: "Trang chủ với ô dán link, các nền tảng và video đang xem dở", shot4: "Trang chủ trên điện thoại Android", shot5: "Hình từ camera đường phố ở TP.HCM",
+};
+const UI = {
+  en: { chapters: { open: "Start", engine: "Inside", subs: "Subtitles", tour: "Tour", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", title: document.title },
+  vi: { chapters: { open: "Mở đầu", engine: "Bên trong", subs: "Phụ đề", tour: "Dạo xem", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hoạt hình", play: "Phát hoạt hình", seek: "Vị trí trên trang", next: "Bản kế tiếp", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Chưa có trong bản này", title: "Stream Player: một trình phát cho link, truyền hình, torrent và file" },
+};
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const EN = {};
+$$("[data-t]").forEach(e => EN[e.dataset.t] = e.textContent);
+$$("[data-alt]").forEach(e => EN[e.dataset.alt] = e.alt);
+const saved = k => { try { return localStorage.getItem(k); } catch { return null; } };
+let lang = new URLSearchParams(location.search).get("lang") || saved("lang") || (/^vi/i.test(navigator.language) ? "vi" : "en");
+if (!UI[lang]) lang = "en";
+let release = null, running = true;
+
+function newer(a, b) { // is version a at least b?
+  const x = a.split(".").map(Number), y = b.split(".").map(Number);
+  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return true;
+}
+function words() {
+  const d = lang === "vi" ? VI : EN, u = UI[lang];
+  document.documentElement.lang = lang; document.title = u.title;
+  $$("[data-t]").forEach(e => e.textContent = d[e.dataset.t] ?? EN[e.dataset.t]);
+  $$("[data-alt]").forEach(e => e.alt = d[e.dataset.alt]);
+  $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $$("[data-since]").forEach(e => { e.textContent = u.next; e.hidden = !!release && newer(release.version, e.dataset.since); if (e.hidden) e.style.display = "none"; });
+  $("#seek").setAttribute("aria-label", u.seek);
+  $("#toggle").setAttribute("aria-label", running ? u.pause : u.play);
+  if (release) {
+    $("#latest").textContent = u.latest(release.version);
+    $$("[data-file]").forEach(a => {
+      const f = release.files[a.dataset.file];
+      if (f) { a.href = f.browser_download_url; a.removeAttribute("aria-disabled");
+        let s = $(".size", a); if (!s) { s = document.createElement("span"); s.className = "size"; a.append(s); }
+        s.textContent = (a.matches(".btn") ? "" : " · ") + Math.round(f.size / 1e6) + " MB"; }
+      else if (a.matches(".btn")) { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); $("span", a).textContent = u.none; }
+    });
+  }
+  scrolled();
+}
+$$("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch {} words(); });
+const ua = navigator.userAgent, os = /android/i.test(ua) ? "android" : /iphone|ipad/i.test(ua) ? null : /mac/i.test(ua) ? "mac" : /windows/i.test(ua) ? "win" : null;
+$$(".file").forEach(f => f.classList.toggle("yours", f.dataset.os === (os || "mac")));
+fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(r => {
+  release = { version: r.tag_name.replace(/^v/, ""), files: Object.fromEntries(r.assets.map(a => [a.name, a])) }; words();
+}).catch(() => {}); // the buttons already lead to the page of releases
+
+/* ----------------------------------------------- scroll position = playhead */
+const chapters = $$("[data-chapter]"), steps = $$(".step"), seek = $("#seek"), screenImg = $(".screen img");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let view = { engine: 0, layer: -1, hero: 0, get: 0, shown: 1, lift: 0 }, seeking = false;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => (x = clamp(x), x * x * (3 - 2 * x));
+function scrolled() {
+  const y = scrollY, h = innerHeight, max = document.documentElement.scrollHeight - h, p = max > 0 ? y / max : 0;
+  if (!seeking) seek.value = p * 1000;
+  seek.style.setProperty("--p", p * 100 + "%");
+  let now = chapters[0]; for (const c of chapters) if (c.getBoundingClientRect().top < h * .5) now = c;
+  if (max > 0 && p > .995) now = chapters.at(-1);
+  const name = UI[lang].chapters[now.dataset.chapter];
+  if ($("#chapter").textContent !== name) $("#chapter").textContent = name;
+  seek.setAttribute("aria-valuetext", name);
+  const top = s => $(s).getBoundingClientRect().top;
+  view.engine = smooth(1 - top(".engine") / h);
+  view.layer = -1;
+  for (const s of steps) if (s.getBoundingClientRect().top < h * .55) view.layer = +s.dataset.layer;
+  const solid = top(".solid"); view.get = smooth(1 - (top(".get") - h * .1) / (h * .7));
+  view.lift = Math.max(0, -top(".get")) / h; // at the end the scene scrolls away with its words
+  view.shown = Math.max(clamp((solid - h * .1) / (h * .6)), view.get);
+  const r = screenImg.getBoundingClientRect(), t = calm.matches ? 0 : clamp((r.top - h * .12) / (h * .8));
+  screenImg.style.setProperty("--tilt", (t * 34).toFixed(2) + "deg"); screenImg.style.setProperty("--grow", (1 - t * .08).toFixed(3));
+  wake();
+}
+addEventListener("scroll", scrolled, { passive: true }); addEventListener("resize", scrolled); addEventListener("load", scrolled);
+seek.addEventListener("input", () => { seeking = true; scrollTo({ top: seek.value / 1000 * (document.documentElement.scrollHeight - innerHeight), behavior: "instant" }); });
+addEventListener("pointerup", () => seeking = false); seek.addEventListener("change", () => seeking = false);
+function setRunning(on) { running = on; $("#hud").classList.toggle("stopped", !on); $("#toggle").setAttribute("aria-label", on ? UI[lang].pause : UI[lang].play); wake(); }
+$("#toggle").onclick = () => setRunning(!running);
+
+/* ================================================================ the scene */
+const canvas = $("#stage");
+const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: "low-power" });
+let frame = 0, draw = null;
+function wake() { if (draw && !frame) frame = requestAnimationFrame(draw); }
+
+// --- small matrices, column by column
+const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+const move = (x, y, z) => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]);
+const size = s => new Float32Array([s,0,0,0, 0,s,0,0, 0,0,s,0, 0,0,0,1]);
+const turnY = a => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]); };
+const turnX = a => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]); };
+const turnZ = a => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]); };
+const lens = (fov, aspect, near, far) => { const f = 1 / Math.tan(fov / 2); return new Float32Array([f / aspect,0,0,0, 0,f,0,0, 0,0,(far + near) / (near - far),-1, 0,0,2 * far * near / (near - far),0]); };
+
+// --- shapes: closed outlines of points [x, y, nx, ny], pushed out with rounded edges
+function rounded(corners, r, n = 14) { // convex polygon, counter-clockwise
+  const out = [], m = corners.length;
+  for (let i = 0; i < m; i++) {
+    const p = corners[(i + m - 1) % m], c = corners[i], q = corners[(i + 1) % m];
+    const unit = (a, b) => { const x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y); return [x / l, y / l]; };
+    const d1 = unit(p, c), d2 = unit(c, q), n1 = [d1[1], -d1[0]], n2 = [d2[1], -d2[0]];
+    const cos = n1[0] * n2[0] + n1[1] * n2[1], k = r / (1 + cos); // centre of the corner's circle
+    const cx = c[0] - (n1[0] + n2[0]) * k, cy = c[1] - (n1[1] + n2[1]) * k;
+    const a1 = Math.atan2(n1[1], n1[0]); let a2 = Math.atan2(n2[1], n2[0]); if (a2 < a1) a2 += 2 * Math.PI;
+    for (let j = 0; j <= n; j++) { const a = a1 + (a2 - a1) * j / n; out.push([cx + r * Math.cos(a), cy + r * Math.sin(a), Math.cos(a), Math.sin(a)]); }
+  }
+  return out;
+}
+const box = (w, h, r, n) => rounded([[-w, -h], [w, -h], [w, h], [-w, h]], r, n);
+function wave(cx, cy, r, half, w, n = 26) { // a bent bar with round ends
+  const out = [];
+  for (let i = 0; i <= n; i++) { const a = -half + 2 * half * i / n; out.push([cx + (r + w) * Math.cos(a), cy + (r + w) * Math.sin(a), Math.cos(a), Math.sin(a)]); }
+  for (let i = 1; i < 10; i++) { const a = half + Math.PI * i / 10; out.push([cx + r * Math.cos(half) + w * Math.cos(a), cy + r * Math.sin(half) + w * Math.sin(a), Math.cos(a), Math.sin(a)]); }
+  for (let i = n; i >= 0; i--) { const a = -half + 2 * half * i / n; out.push([cx + (r - w) * Math.cos(a), cy + (r - w) * Math.sin(a), -Math.cos(a), -Math.sin(a)]); }
+  for (let i = 1; i < 10; i++) { const a = -half + Math.PI + Math.PI * i / 10; out.push([cx + r * Math.cos(half) + w * Math.cos(a), cy - r * Math.sin(half) + w * Math.sin(a), Math.cos(a), Math.sin(a)]); }
+  return out;
+}
+/* depth: half of the thickness. bevel: radius of the edge. inner: outline of a hole with as many points. */
+function solid(outline, depth, bevel, { inner, pairs } = {}) {
+  const v = [], ix = [], R = 6, N = outline.length;
+  const side = (line, sign) => {
+    const first = v.length / 6;
+    for (let k = 0; k <= 2 * R + 1; k++) {
+      const front = k > R, a = (front ? k - R - 1 : R - k) / R * Math.PI / 2, inset = bevel * (1 - Math.cos(a)), z = (depth - bevel + bevel * Math.sin(a)) * (front ? 1 : -1);
+      for (const [x, y, nx, ny] of line) { const s = sign, ox = nx * s, oy = ny * s; v.push(x - ox * inset, y - oy * inset, z, ox * Math.cos(a), oy * Math.cos(a), Math.sin(a) * (front ? 1 : -1)); }
+    }
+    for (let k = 0; k < 2 * R + 1; k++) for (let i = 0; i < N; i++) { const j = (i + 1) % N, a = first + k * N, b = a + N; ix.push(a + i, a + j, b + i, b + i, a + j, b + j); }
+    return first;
+  };
+  const cap = (line, z) => { const s = v.length / 6; for (const [x, y, nx, ny, sg = 1] of line) v.push(x - nx * sg * bevel, y - ny * sg * bevel, z, 0, 0, Math.sign(z)); return s; };
+  side(outline, 1);
+  if (inner) side(inner, -1);
+  for (const z of [depth, -depth]) {
+    const o = cap(outline, z);
+    if (inner) { const h = cap(inner.map(p => [p[0], p[1], p[2], p[3], -1]), z); for (let i = 0; i < N; i++) { const j = (i + 1) % N; ix.push(o + i, o + j, h + i, h + i, o + j, h + j); } }
+    else for (let i = 0; i < N / 2; i++) { const a = o + i, b = o + i + 1, c = o + (N - 1 - i), d = o + (N - 2 - i + N) % N; ix.push(a, b, c, c, b, d); }
+  }
+  return { v: new Float32Array(v), ix: new Uint16Array(ix) };
+}
+
+function scene() {
+  const program = (vs, fs) => {
+    const p = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const s = gl.createShader(type); gl.shaderSource(s, "#version 300 es\nprecision highp float;\n" + src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); }
+    return { p, u };
+  };
+  // The logo: satin material, a warm light from the left, a cool one from the right, and edges that glow like in the logo.
+  const matter = program(`
+    layout(location=0) in vec3 pos; layout(location=1) in vec3 nor; uniform mat4 VP, M; out vec3 n, w, l; out float edge;
+    void main() { vec4 p = M * vec4(pos, 1.); w = p.xyz; l = pos; n = mat3(M) * nor; edge = 1. - abs(nor.z); gl_Position = VP * p; }`, `
+    in vec3 n, w, l; in float edge; out vec4 o;
+    uniform vec3 A, B, eye; uniform float glow, rim, alpha, light, sweep, picture; uniform sampler2D film; uniform vec2 cell;
+    void main() {
+      vec3 N = normalize(n), V = normalize(eye - w); if (dot(N, V) < 0.) N = -N;
+      float g = smoothstep(-1.1, 1.1, l.x);
+      vec3 base = mix(A, B, picture < 0. ? smoothstep(-.55, .55, l.y) : g);
+      if (picture > 0.) { vec2 q = vec2(l.x / 2.0 + .5, .5 - l.y / 1.14); vec2 c = clamp(q, .004, .996); base = mix(base, texture(film, (cell + c) / vec2(3., 2.)).rgb, picture * step(edge, .3)); }
+      vec3 warm = vec3(1., .72, .5), cool = vec3(.45, .65, 1.);
+      vec3 L1 = normalize(vec3(-.55, .75, .8)), L2 = normalize(vec3(.9, -.1, .45));
+      float d1 = max(dot(N, L1), 0.), d2 = max(dot(N, L2), 0.);
+      float s1 = pow(max(dot(N, normalize(L1 + V)), 0.), 46.), s2 = pow(max(dot(N, normalize(L2 + V)), 0.), 30.);
+      vec3 c = base * (.34 + .75 * d1 * warm + .45 * d2 * cool) + .34 * s1 * warm + .28 * s2 * cool;
+      c = mix(c, base * 1.12 + .16 * s1, glow);
+      vec3 line = mix(vec3(1., .5, .16), vec3(.36, .62, 1.), g);
+      c += line * rim * smoothstep(.1, .95, edge);
+      c += vec3(1., .93, .85) * .34 * exp(-pow((l.x * .93 - l.y * .37 - sweep) / .16, 2.)) * (.4 + .6 * abs(N.z));
+      o = vec4(c * light, 1.) * alpha;
+    }`);
+  // The film: a strip bent into a coil around the logo. Holes and pictures are cut out here.
+  const film = program(`
+    layout(location=0) in vec2 at; uniform mat4 VP, M; uniform float radius, pitch, width, turns; out vec2 q; out vec3 w; out float end;
+    void main() {
+      float a = at.x * turns * 6.2831853; float s = at.y - .5;
+      vec3 p = vec3(sin(a) * radius, a / 6.2831853 * pitch + s * width, cos(a) * radius);
+      p.xz *= 1. + .05 * sin(a * 1.7 + 1.);
+      q = vec2(a * radius, at.y); end = 1. - smoothstep(.72, 1., abs(at.x)); vec4 r = M * vec4(p, 1.); w = r.xyz; gl_Position = VP * r;
+    }`, `
+    in vec2 q; in vec3 w; in float end; out vec4 o; uniform sampler2D film; uniform float width, run, alpha, ready; uniform vec3 eye;
+    float rr(vec2 p, vec2 b, float r) { p = abs(p) - b + r; return length(max(p, 0.)) + min(max(p.x, p.y), 0.) - r; }
+    void main() {
+      float h = width * .70, len = h * 1.594 + .07;            // height and length of one frame
+      float along = q.x + run; float k = floor(along / len); vec2 p = vec2((fract(along / len) - .5) * len, (q.y - .5) * width);
+      float hole = rr(vec2((fract(along / (len / 6.)) - .5) * len / 6., abs(p.y) - width * .432), vec2(.055, .034), .016);
+      float px = fwidth(along) + .0015; if (hole < 0.) discard;
+      float pic = rr(p, vec2(h * .797, h * .5), .03);
+      vec2 uv = vec2(p.x / (h * 1.594) + .5, .5 - p.y / h); bool front = !gl_FrontFacing;
+      if (!front) uv.x = 1. - uv.x;
+      float id = mod(k * 5. + 1., 6.); vec2 cell = vec2(mod(id, 3.), floor(id / 3.));
+      vec3 shot = textureGrad(film, (cell + clamp(uv, .004, .996)) / vec2(3., 2.), dFdx(vec2(along / (h * 1.594), -p.y / h)) / vec2(3., 2.), dFdy(vec2(along / (h * 1.594), -p.y / h)) / vec2(3., 2.)).rgb;
+      vec3 base = vec3(.075, .09, .14);
+      vec3 c = mix(base, shot * ready + base * (1. - ready), 1. - smoothstep(-px, px, pic));
+      float side = abs(q.y - .5) * 2.; vec3 line = mix(vec3(1., .48, .13), vec3(.32, .58, 1.), smoothstep(-2.6, 2.6, w.x));
+      c += line * smoothstep(.965, .985, side) * .95 + line * .28 * (1. - smoothstep(0., px * 1.5, abs(pic)));
+      float far = smoothstep(4., 13., distance(eye, w)); c *= (front ? 1. : .62) * mix(1., .22, far);
+      o = vec4(c, 1.) * end * alpha;
+    }`);
+  // Light: soft round spots that are added, for the glow and for the data running through the layers.
+  const spots = program(`
+    layout(location=0) in vec4 p; layout(location=1) in vec4 c; uniform mat4 VP, M; uniform float px; out vec4 col;
+    void main() { vec4 q = VP * M * vec4(p.xyz, 1.); gl_Position = q; gl_PointSize = min(p.w * px / q.w, 900.); col = c; }`, `
+    in vec4 col; out vec4 o; void main() { float d = length(gl_PointCoord - .5) * 2.; float a = pow(max(1. - d, 0.), 2.2); o = vec4(col.rgb * col.a * a, 0.); }`);
+
+  const mesh = g => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, g.v, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, g.ix, gl.STATIC_DRAW); return { a, n: g.ix.length }; };
+
+  // Measures come from the logo: 512 px wide, 2.66 units here.
+  const col = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 1));
+  const holes = []; for (const y of [.665, -.665]) for (let i = 0; i < 6; i++) holes.push([-.835 + i * .334, y]);
+  const plate = mesh(solid(box(1.33, 1.33, .4), .11, .07)), strip = mesh(solid(box(1.06, .8, .15), .055, .035, { inner: box(.955, .535, .06) }));
+  const glass = mesh(solid(box(.95, .53, .06), .022, .015)), hole = mesh(solid(box(.088, .05, .02), .03, .012));
+  const tri = mesh(solid(rounded([[-.70, -.55], [.22, 0], [-.70, .55]], .085), .1, .06));
+  const w1 = mesh(solid(wave(.02, 0, .33, .66, .044), .06, .04)), w2 = mesh(solid(wave(.02, 0, .5, .74, .044), .06, .04));
+  const PARTS = [ // layer, mesh, place, colours, glow, edge
+    { l: 0, m: plate, z: -.22, A: col("#1A1F30"), B: col("#121A2E"), glow: 0, rim: .42 },
+    { l: 1, m: strip, z: -.04, A: col("#23273A"), B: col("#1B2236"), glow: 0, rim: .95 },
+    ...holes.map(([x, y]) => ({ l: 1, m: hole, x, y, z: -.01, A: col("#05070C"), B: col("#05070C"), glow: .7, rim: 0 })),
+    { l: 2, m: glass, z: -.03, A: col("#2A2320"), B: col("#10294A"), glow: .25, rim: .3, glass: 1 },
+    { l: 3, m: tri, z: .14, A: col("#EA580C"), B: col("#FFA04D"), glow: .55, rim: .1, vertical: 1 },
+    { l: 4, m: w1, z: .14, x: .22, A: col("#4F8DF7"), B: col("#7DB4FF"), glow: .6, rim: 0 },
+    { l: 4, m: w2, z: .14, x: .22, A: col("#3B78E7"), B: col("#69A6FF"), glow: .6, rim: 0 },
+  ];
+
+  // --- the strip
+  const SEG = 420, sv = new Float32Array((SEG + 1) * 4); for (let i = 0; i <= SEG; i++) sv.set([i / SEG * 2 - 1, 0, i / SEG * 2 - 1, 1], i * 4);
+  const coil = gl.createVertexArray(); gl.bindVertexArray(coil); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, sv, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  // --- the spots
+  const COUNT = 170, sd = new Float32Array((COUNT + 3) * 8), seeds = Array.from({ length: COUNT }, (_, i) => [Math.sin(i * 127.1) * 43758.5 % 1, Math.sin(i * 311.7) * 24634.6 % 1, Math.abs(Math.sin(i * 74.7) * 9631.3 % 1), Math.abs(Math.sin(i * 19.3) * 7841.1 % 1)]);
+  const dots = gl.createVertexArray(), dotData = gl.createBuffer(); gl.bindVertexArray(dots); gl.bindBuffer(gl.ARRAY_BUFFER, dotData); gl.bufferData(gl.ARRAY_BUFFER, sd.byteLength, gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 32, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 16);
+
+  // --- pictures of the app on the film: six in one texture
+  const W = 768, H = 482, sheet = document.createElement("canvas"); sheet.width = W * 3; sheet.height = H * 2;
+  const tex = gl.createTexture(); let ready = 0; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([19, 23, 34, 255]));
+  Promise.all(["player.jpg", "browse.jpg", "home.png", "bilingual.jpg", "cameras.jpg", "android-player.jpg"].map((f, i) => new Promise(done => {
+    const im = new Image(); im.onerror = done; im.onload = () => {
+      const s = Math.max(W / im.width, H / im.height), w = W / s, h = H / s;
+      sheet.getContext("2d").drawImage(im, (im.width - w) / 2, (im.height - h) / 2, w, h, i % 3 * W, (i / 3 | 0) * H, W, H); done(); }; im.src = "images/" + f;
+  }))).then(() => {
+    try { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const e = gl.getExtension("EXT_texture_filter_anisotropic"); if (e) gl.texParameterf(gl.TEXTURE_2D, e.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+      ready = 1; wake(); } catch {} // opened from the disk, a browser keeps pictures out of a texture
+  });
+
+  // --- state that follows its target softly
+  const s = { e: 0, shown: 1, get: 0, eng: 0, mx: 0, my: 0, light: [1, 1, 1, 1, 1] }; let mx = 0, my = 0, clock = 0, last = 0, first = true;
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !calm.matches) { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; if (running) wake(); } }, { passive: true });
+  const GAP = .96, mix = (a, b, t) => a + (b - a) * t;
+
+  draw = t => {
+    frame = 0; const dt = Math.min((t - last) / 1000, .05); last = t;
+    const moving = running && !calm.matches && !document.hidden; if (moving) clock += dt;
+    const k = first || calm.matches ? 1 : 1 - Math.exp(-dt * 7); first = false; let rest = 0;
+    const follow = (key, to) => { const d = to - s[key]; rest = Math.max(rest, Math.abs(d)); s[key] += d * k; };
+    const apart = view.engine * (1 - view.get);
+    follow("eng", apart); follow("get", view.get); follow("shown", view.shown); follow("mx", mx); follow("my", my);
+    s.light.forEach((v, i) => { const to = apart > .5 && view.layer >= 0 ? (view.layer === i ? [1.6, 1.2, 1.25, 1.1, 1.1][i] : .42) : 1; rest = Math.max(rest, Math.abs(to - v)); s.light[i] += (to - v) * k; });
+
+    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 860 ? 1.75 : 2), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (s.shown < .004 && view.shown < .004) return; // hidden behind the text: nothing to draw until the next scroll
+    const aspect = w / h, narrow = aspect < 1, eye = [0, 0, 8.6], fade = s.shown;
+    const VP = mul(lens(.72, aspect, .1, 60), move(-eye[0], -eye[1], -eye[2])), halfW = Math.tan(.36) * 8.6 * aspect;
+
+    // place of the logo: right of the words, or above them on a phone; in the middle at the end
+    const e = s.eng, g = s.get, big = narrow ? Math.min(.62, halfW * .36) : clamp(halfW * .2, .72, 1.1);
+    let X = narrow ? 0 : halfW * .46, Y = narrow ? 1.5 : .05;
+    X = mix(X, narrow ? 0 : halfW * .36, e); X = mix(X, 0, g); Y = mix(Y, narrow ? 1.35 : .1, e); Y = mix(Y, 1.42, g) + view.lift * 6.47;
+    const scale = big * mix(mix(1, narrow ? .84 : 1.16, e), narrow ? .85 : .68, g);
+    const turn = clock * Math.PI * 2 / 9, yaw = mix(-.24 + .21 * Math.sin(turn), -.86 + .05 * Math.sin(turn), e) + s.mx * .16, pitch = mix(.1 + .06 * (1 - Math.cos(turn)), .34, e) + s.my * .1;
+    const M = mul(move(X, Y + .05 * Math.sin(turn * .7), 0), mul(turnX(pitch), mul(turnY(yaw), size(scale))));
+
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.useProgram(matter.p); let u = matter.u; gl.uniformMatrix4fv(u.VP, false, VP); gl.uniform3fv(u.eye, eye); gl.uniform1i(u.film, 0); gl.uniform2f(u.cell, 0, 1);
+    gl.uniform1f(u.sweep, -3 + 6 * ((clock / 5.5) % 1));
+    const depthOf = l => (l - 2) * GAP * e;
+    const part = p => {
+      gl.uniformMatrix4fv(u.M, false, mul(M, move(p.x || 0, p.y || 0, p.z + depthOf(p.l)))); gl.uniform3fv(u.A, p.A); gl.uniform3fv(u.B, p.B);
+      gl.uniform1f(u.glow, p.glow); gl.uniform1f(u.rim, p.rim); gl.uniform1f(u.light, p.glow > .4 ? Math.min(s.light[p.l], 1.1) : s.light[p.l]); gl.uniform1f(u.alpha, fade * (p.glass ? mix(.86, .94, e) : 1));
+      gl.uniform1f(u.picture, p.vertical ? -1 : p.glass ? e * ready : 0); gl.bindVertexArray(p.m.a); gl.drawElements(gl.TRIANGLES, p.m.n, gl.UNSIGNED_SHORT, 0);
+    };
+    PARTS.forEach(part);
+
+    // the film runs around the logo at the start and at the end, and leaves while it is taken apart
+    const near = fade * (1 - smooth(e * 1.5));
+    if (near > .01) {
+      gl.useProgram(film.p); u = film.u; const r = mix(2.75, 3.3, g);
+      gl.uniformMatrix4fv(u.VP, false, VP); gl.uniform3fv(u.eye, eye); gl.uniform1i(u.film, 0);
+      const lean = mul(turnZ(mix(-.2, -.12, g)), mul(turnX(.12 + s.my * .05), turnY(s.mx * .12 + Math.PI)));
+      gl.uniformMatrix4fv(u.M, false, mul(move(X, Y - e * 3 + big * mix(.3, .42, g), 0), mul(lean, size(big * mix(1, .86, g) * (1 + e)))));
+      gl.uniform1f(u.radius, r); gl.uniform1f(u.pitch, narrow ? 3.4 : 3.05); gl.uniform1f(u.width, 1.12); gl.uniform1f(u.turns, 1.55); gl.uniform1f(u.run, clock * .32); gl.uniform1f(u.alpha, near); gl.uniform1f(u.ready, ready);
+      gl.bindVertexArray(coil); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2);
+    }
+
+    // light
+    let n = 0; const spot = (x, y, z, r, c, a) => sd.set([x, y, z, r, c[0], c[1], c[2], a], 8 * n++);
+    const orange = [1, .42, .08], blue = [.2, .48, 1];
+    spot(-.4, 0, .3 + depthOf(3), 2.5, orange, .34 * s.light[3] * fade); spot(.62, 0, .3 + depthOf(4), 1.7, blue, .3 * s.light[4] * fade);
+    if (e > .02) for (const [a, b, c, d] of seeds) { // packets from the back plate to the front
+      const z = ((c + clock * (.05 + d * .07)) % 1); const spread = 1 - .35 * z;
+      spot(a * .9 * spread, b * .5 * spread, mix(-2.3, 2.6, z) * GAP * e, .03 + d * .05, a < .1 ? orange : blue, Math.sin(z * Math.PI) * .95 * e * fade);
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, dotData); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sd, 0, n * 8);
+    gl.useProgram(spots.p); u = spots.u; gl.uniformMatrix4fv(u.VP, false, VP); gl.uniformMatrix4fv(u.M, false, M); gl.uniform1f(u.px, h / (2 * Math.tan(.36)) * scale);
+    gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.bindVertexArray(dots); gl.drawArrays(gl.POINTS, 2, n - 2); gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.POINTS, 0, 2); gl.depthMask(true);
+
+    if (moving || rest > .002) wake();
+  };
+  document.addEventListener("visibilitychange", wake); calm.addEventListener?.("change", scrolled);
+}
+const flat = () => { draw = null; document.documentElement.classList.add("flat"); };
+if (gl) {
+  try { scene(); } catch (e) { console.error(e); flat(); }
+  canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); flat(); });
+} else flat();
+if (calm.matches) setRunning(false);
+words();
+</script>
+</body>
+</html>
