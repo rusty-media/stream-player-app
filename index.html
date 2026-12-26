@@ -76,20 +76,20 @@ h1 { font-size: clamp(46px, 6.6vw, 92px); letter-spacing: -.035em; line-height: 
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .small { font-size: 14.5px; color: var(--muted); margin-top: 16px !important; }
 
-/* ---- inside the player: the scene stays, and the words beside it change ---- */
+/* ---- what it can do: the scene stays, and the words beside it change ---- */
 .engine { position: relative; padding: 60px var(--gutter); }
 .pin { display: grid; gap: 56px; }
-.engine .step { max-width: 440px; }
-.pinned .engine { height: 360svh; margin-top: -20svh; padding-block: 0; pointer-events: none; }
+.engine .step { max-width: 470px; }
+.pinned .engine { height: 320svh; margin-top: -20svh; padding-block: 0; pointer-events: none; }
 .pinned .pin { position: sticky; top: 0; height: 100svh; align-items: center; }
 .pinned .step { grid-area: 1 / 1; opacity: 0; transform: translateY(28px); transition: opacity .22s, transform .35s; }
 .pinned .step.past { transform: translateY(-28px); }
 .pinned .step.on { opacity: 1; transform: none; transition-delay: .12s; }
 .pinned .solid { margin-top: -20svh; }
 .engine .step p { margin-top: 16px; }
-.engine .step h3 { font-size: clamp(27px, 3vw, 38px); font-weight: 300; letter-spacing: -.015em; }
-.layer { font: 500 14px var(--mono); color: var(--accent-hover); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
-.layer::before { content: ""; width: 26px; height: 16px; border: 1.5px solid currentColor; border-radius: 4px; transform: skewY(-14deg); }
+.engine .step :is(h2, h3) { font-size: clamp(32px, 3.9vw, 54px); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
+.layer { font-weight: 500; font-size: 16px; color: var(--accent-hover); margin-bottom: 12px; display: block; }
+
 
 /* ---- solid part of the page ---- */
 .solid { background: linear-gradient(transparent, var(--bg) 160px); }
@@ -116,6 +116,7 @@ figcaption b { display: block; color: var(--text); font-weight: 500; font-size: 
 .plays td { color: var(--text-2); }
 .plays tr:last-child > * { border-bottom: 1px solid var(--line); }
 .plays .no { color: var(--muted); }
+.codecs { margin-top: 20px; font-size: 16px; } .codecs summary { cursor: pointer; color: var(--sky); padding: 6px 0; } .codecs p { margin-top: 6px; }
 
 /* ---- the extension ---- */
 .demo { width: min(1100px, 100%); margin-inline: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 50px 120px -30px #000; }
@@ -212,11 +213,11 @@ footer nav a { padding: 6px 0; }
 <main id="main">
   <section class="hero" data-chapter="open" id="open">
     <div>
-      <h1 data-t="h1">Paste a link. It plays.</h1>
-      <p data-t="lead">Plays HLS and MP4 links, live streams, torrents and your own files, and writes AI subtitles for them. It can translate subtitles too, all on your own device.</p>
+      <h1 data-t="h1">Watch the whole world</h1>
+      <p data-t="lead">Paste a link and it plays: films, live channels, torrents or your own files. If there are no subtitles, AI writes them, and it translates those that there are. All on your own device.</p>
       <div class="row">
         <a class="btn" id="main-get" href="#get" data-t="get">Download</a>
-        <a class="btn quiet" href="#engine" data-t="inside">Look inside</a>
+        <a class="btn quiet" href="#engine" data-t="inside">What it can do</a>
       </div>
       <p class="small" id="latest"></p>
     </div>
@@ -224,34 +225,30 @@ footer nav a { padding: 6px 0; }
 
   <section class="engine" data-chapter="engine" id="engine">
     <div class="pin">
-    <div class="step" data-layer="-1">
-      <h2 data-t="e0h">Taken apart, it is Rust all the way.</h2>
-      <p data-t="e0p">Most players hand your video to FFmpeg. This one reads the file, decodes the picture and keeps the sound in time by itself, in memory-safe code. Scroll to go through it from back to front.</p>
+    <div class="step">
+      <span class="layer" data-t="e1l">Open</span>
+      <h2 data-t="e1h">Paste a link, and it plays</h2>
+      <p data-t="e1p">The same goes for files, torrents and live channels. There is nothing else to install.</p>
     </div>
-    <div class="step" data-layer="0">
-      <span class="layer" data-t="e1l">Back plate: source</span>
-      <h3 data-t="e1h">Everything arrives as blocks</h3>
-      <p data-t="e1p">A web server, a swarm of torrent peers or your disk: all are read through one cache of 256 KB blocks. A seek only fetches what is missing.</p>
+    <div class="step">
+      <span class="layer" data-t="e2l">AI subtitles</span>
+      <h3 data-t="e2h">No subtitles? It writes them</h3>
+      <p data-t="e2p">The app listens to the film and writes the subtitles while you watch.</p>
     </div>
-    <div class="step" data-layer="1">
-      <span class="layer" data-t="e2l">Film: container</span>
-      <h3 data-t="e2h">One strip, sorted into tracks</h3>
-      <p data-t="e2p">MP4, MKV, WebM, MPEG-TS and HLS are taken apart into picture, sound and subtitles. A waiting picture can never starve the sound, or the other way round.</p>
+    <div class="step">
+      <span class="layer" data-t="e3l">Translation</span>
+      <h3 data-t="e3h">Foreign films, in your language</h3>
+      <p data-t="e3p">It translates the subtitles for you. Read only the translation, or keep the original beside it to learn the language. For now into Vietnamese.</p>
     </div>
-    <div class="step" data-layer="2">
-      <span class="layer" data-t="e3l">Glass: picture</span>
-      <h3 data-t="e3h">H.264, HEVC, VP9 and AV1</h3>
-      <p data-t="e3p">8 and 10 bit, with HDR brought down to what your screen can show. On Android the video chip does the work where it can, and these decoders take over if it fails.</p>
+    <div class="step">
+      <span class="layer" data-t="e4l">All your devices</span>
+      <h3 data-t="e4h">Start on the Mac, finish on the phone</h3>
+      <p data-t="e4p">The app remembers where you stopped. Sign in with Google if you want your other devices to know it, too.</p>
     </div>
-    <div class="step" data-layer="3">
-      <span class="layer" data-t="e4l">Triangle: playback</span>
-      <h3 data-t="e4h">Late pictures are dropped, early ones wait</h3>
-      <p data-t="e4p">Speed goes from 0.5× to 2× at the same pitch, and changes without a gap.</p>
-    </div>
-    <div class="step" data-layer="4">
-      <span class="layer" data-t="e5l">Waves: sound</span>
-      <h3 data-t="e5h">The sound sets the clock</h3>
-      <p data-t="e5p">Every picture is timed against the samples that your speakers really played. That is what keeps lips and voices together.</p>
+    <div class="step">
+      <span class="layer" data-t="e5l">Your way</span>
+      <h3 data-t="e5h">Watch while you do something else</h3>
+      <p data-t="e5p">Shrink the film into a small window in the corner. Slow it down or speed it up, and voices still sound natural.</p>
     </div>
     </div>
   </section>
@@ -287,7 +284,7 @@ footer nav a { padding: 6px 0; }
 
     <section class="wide" data-chapter="ext" id="extension">
       <div class="head"><h2 data-t="xh">Found a video on a website? Bring it over.</h2><p data-t="xp">Stream Player Link Finder is our extension for Chrome, Edge and other browsers based on Chromium. It notices which videos a page plays and hands them to the app.</p></div>
-      <img class="demo" loading="lazy" src="images/extension.png" data-moving="images/extension.gif" width="960" height="600" alt="Demo: a web page plays Sintel, the list of the extension opens, and Open in app starts the film in Stream Player with Vietnamese subtitles" data-alt="shot6">
+      <img class="demo" loading="lazy" src="images/extension.png" data-moving="images/extension.webp" width="960" height="600" alt="Demo: a web page plays Sintel, the list of the extension opens, and Open in app starts the film in Stream Player with Vietnamese subtitles" data-alt="shot6">
       <div class="finder">
         <div class="facts">
           <div><h3 data-t="x1h">A button on the video</h3><p data-t="x1p">Open in app starts it in Stream Player on a Mac. On other systems, copy the link and paste it into the app.</p></div>
@@ -309,12 +306,13 @@ footer nav a { padding: 6px 0; }
       <div class="head"><h2 data-t="ph">What it plays, and what it does not</h2></div>
       <table class="plays"><tbody>
         <tr><th scope="row" data-t="p1">Sources</th><td data-t="p1v">HTTP(S) links, HLS live and on demand, magnet links, .torrent files, local files</td></tr>
-        <tr><th scope="row" data-t="p2">Containers</th><td>MP4, MOV, MKV, WebM, MPEG-TS, M2TS, MP3, AAC, FLAC, Ogg, WAV</td></tr>
-        <tr><th scope="row" data-t="p3">Picture</th><td data-t="p3v">H.264, H.265/HEVC, VP9, AV1, in 8 and 10 bit, HDR10 and HLG</td></tr>
-        <tr><th scope="row" data-t="p4">Sound</th><td>AAC, AC-3, E-AC-3, MP3, Opus, Vorbis, FLAC, ALAC, PCM, <span style="white-space: nowrap">TrueHD, DTS<span class="next" data-since="0.4.1"></span></span></td></tr>
+        <tr><th scope="row" data-t="p2">Files</th><td>MP4, MOV, MKV, WebM, MPEG-TS, M2TS, MP3, AAC, FLAC, Ogg, WAV</td></tr>
         <tr><th scope="row" data-t="p5">Subtitles</th><td data-t="p5v">SRT, WebVTT, ASS (text only), MP4 text, Blu-ray PGS</td></tr>
         <tr class="no"><th scope="row" data-t="p6">Not supported</th><td data-t="p6v">Anything with DRM, AVI, WMV, MPEG-2, DivX, RTSP</td></tr>
       </tbody></table>
+      <details class="codecs"><summary data-t="p3">All picture and sound formats</summary>
+        <p data-t="p3v">Picture: H.264, H.265/HEVC, VP9, AV1, in 8 and 10 bit, HDR10 and HLG.</p>
+        <p><span data-t="p4">Sound:</span> AAC, AC-3, E-AC-3, MP3, Opus, Vorbis, FLAC, ALAC, PCM, <span style="white-space: nowrap">TrueHD, DTS<span class="next" data-since="0.4.1"></span></span></p></details>
     </section>
   </div>
 
@@ -376,16 +374,14 @@ footer nav a { padding: 6px 0; }
 /* ------------------------------------------------------------------ words */
 const REPO = "rusty-media/stream-player-app";
 const VI = {
-  skip: "Đi thẳng tới nội dung", h1: "Dán link vào là xem.",
-  lead: "Xem link HLS, MP4, kênh trực tiếp, torrent hay phim có sẵn trong máy. Phim không có phụ đề thì AI nghe rồi viết cho bạn, có rồi thì dịch. Tất cả chạy ngay trên máy, không phải gửi đi đâu.",
-  get: "Tải về", inside: "Xem bên trong có gì",
-  e0h: "Tháo ra xem, bên trong toàn Rust.",
-  e0p: "Đa số trình phát nhờ FFmpeg lo phần khó. App này tự làm hết: đọc file, giải mã hình, giữ cho tiếng khớp với hình, tất cả viết bằng Rust. Cuộn xuống để xem từng lớp, từ sau ra trước.",
-  e1l: "Tấm lưng: nguồn", e1h: "Phim về tới đâu, đọc tới đó", e1p: "Dù phim nằm trên web, trên torrent hay trong ổ cứng, app đều đọc theo từng khối 256 KB và nhớ lại những khối đã đọc. Bạn tua đi đâu, app chỉ tải thêm đoạn còn thiếu.",
-  e2l: "Cuộn phim: định dạng", e2h: "Một file, tách ra hình, tiếng và chữ", e2p: "MP4, MKV, WebM, MPEG-TS hay HLS đều được tách riêng hình, tiếng và phụ đề. Hình có phải chờ thì tiếng vẫn chạy, và ngược lại.",
-  e3l: "Mặt kính: hình", e3h: "H.264, HEVC, VP9 và AV1", e3p: "Xem được cả 8 bit lẫn 10 bit. Phim HDR được chỉnh lại cho vừa với màn hình của bạn. Trên Android, app dùng chip video của máy, chip không chạy được thì app tự giải mã.",
-  e4l: "Nút phát: nhịp phim", e4h: "Hình tới trễ thì bỏ qua, tới sớm thì đợi", e4p: "Xem chậm 0,5× hay nhanh 2× thì giọng nói vẫn tự nhiên, đổi tốc độ giữa chừng cũng không bị khựng.",
-  e5l: "Sóng âm: tiếng", e5h: "Hình chạy theo tiếng", e5p: "Loa phát tới đâu, hình hiện tới đó. Nhờ vậy lời nói luôn khớp với khẩu hình.",
+  skip: "Đi thẳng tới nội dung", h1: "Xem cả thế giới",
+  lead: "Dán link vào là xem: phim, kênh trực tiếp, torrent hay file có sẵn trong máy. Phim không có phụ đề thì AI nghe rồi viết cho bạn, có rồi thì dịch. Tất cả chạy ngay trên máy, không phải gửi đi đâu.",
+  get: "Tải về", inside: "App làm được gì",
+  e1l: "Mở phim", e1h: "Dán link là xem ngay", e1p: "Kéo file vào, mở torrent hay kênh trực tiếp cũng vậy. Không phải cài thêm gì.",
+  e2l: "Phụ đề AI", e2h: "Phim không có phụ đề? App tự viết", e2p: "App nghe lời thoại rồi viết phụ đề ngay trong lúc bạn xem.",
+  e3l: "Dịch", e3h: "Phim nước ngoài, đọc tiếng Việt", e3p: "App dịch phụ đề sang tiếng Việt cho bạn. Muốn học ngoại ngữ thì để cả câu gốc lẫn câu dịch.",
+  e4l: "Nhiều máy", e4h: "Xem dở trên máy tính, mở điện thoại xem tiếp", e4p: "App nhớ chỗ bạn đang xem. Muốn các máy khác cũng nhớ thì đăng nhập Google, không thì thôi.",
+  e5l: "Theo ý bạn", e5h: "Vừa xem vừa làm việc khác", e5p: "Thu phim thành cửa sổ nhỏ ở góc màn hình. Xem chậm lại hay xem nhanh hơn, giọng nói vẫn tự nhiên.",
   sh: "Phụ đề AI, làm ngay trên máy bạn", sp: "App nghe phim rồi tự viết phụ đề, hoặc dịch phụ đề có sẵn, không cần gửi lên mạng. Bạn có thể chỉ xem bản dịch, hoặc để cả câu gốc bên trên. Đoạn đang xem được làm trước, nên không phải đợi xong cả phim.",
   f1h: "Phim không có phụ đề?", f1p: "App vừa phát vừa nghe và viết phụ đề cho bạn. Nghe được tiếng Anh, Trung, Nhật, Hàn và Quảng Đông, trên macOS và Android.",
   f2h: "Không cần mạng", f2p: "Chỉ cần tải model một lần, tiếng Anh nặng 317 MB. Từ đó app nghe và dịch ngay trên máy, lời thoại không gửi cho ai.",
@@ -395,7 +391,7 @@ const VI = {
   r2h: "Đang xem dở, mở lại xem tiếp", r2p: "Dán link hoặc kéo file vào là xem. Phim xem dở thì mở lại đúng giây đã dừng.",
   r3h: "Trên điện thoại Android cũng vậy", r3p: "Chạy từ Android 7 trở lên, cầm dọc hay xoay ngang đều được, và cũng có phụ đề AI.",
   r4h: "Phụ đề tự động", r4p: "Chọn model bạn cần và tải một lần. Sau đó app tự viết, tự dịch ngay trên máy.",
-  ph: "Phát được gì, chưa phát được gì", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp hoặc xem lại, link magnet, file .torrent, file trong máy", p2: "Định dạng file", p3: "Hình", p3v: "H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG", p4: "Tiếng", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ phần chữ), phụ đề chữ trong MP4, PGS của Blu-ray", p6: "Không phát được", p6v: "Video có khoá DRM, AVI, WMV, MPEG-2, DivX, RTSP",
+  ph: "Phát được gì, chưa phát được gì", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp hoặc xem lại, link magnet, file .torrent, file trong máy", p2: "File", p3: "Xem đủ các định dạng hình và tiếng", p3v: "Hình: H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG.", p4: "Tiếng:", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ phần chữ), phụ đề chữ trong MP4, PGS của Blu-ray", p6: "Không phát được", p6v: "Video có khoá DRM, AVI, WMV, MPEG-2, DivX, RTSP",
   xh: "Thấy video hay trên web? Mở luôn trong app.", xp: "Stream Player Link Finder là tiện ích cho Chrome, Edge và các trình duyệt cùng nhân Chromium. Trang đang phát video nào, tiện ích tìm ra link và chuyển sang app cho bạn.",
   x1h: "Có nút ngay trên video", x1p: "Dùng Mac thì bấm Mở trong app là xem được ngay. Máy khác thì chép link rồi dán vào app.",
   x2h: "Mang theo cả phụ đề", x2p: "Tên phim và phụ đề mà trang đã tải được gửi kèm trong link, sang app là dịch được luôn.",
@@ -412,8 +408,8 @@ const VI = {
   shot1: "Phim Sintel đang phát trong Stream Player, phụ đề tiếng Việt đi cùng câu gốc tiếng Anh", shot2: "Danh sách phim mở của Blender trên PeerTube", shot3: "Phim Sintel dừng ở 2:03, phụ đề có cả tiếng Anh và tiếng Việt", shot4: "Phim đang phát trên điện thoại Android xoay ngang", shot5: "Trang cài đặt, chỗ chọn model viết và dịch phụ đề",
 };
 const UI = {
-  en: { chapters: { open: "Start", engine: "Inside", subs: "Subtitles", tour: "Tour", ext: "Extension", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", title: document.title },
-  vi: { chapters: { open: "Mở đầu", engine: "Bên trong", subs: "Phụ đề", tour: "Có gì xem", ext: "Tiện ích", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hình động", play: "Chạy hình động", seek: "Vị trí trên trang", next: "Có ở bản sau", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Bản này chưa có", title: "Stream Player: trình phát video có phụ đề AI ngay trên máy" },
+  en: { chapters: { open: "Start", engine: "Features", subs: "Subtitles", tour: "Tour", ext: "Extension", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", title: document.title },
+  vi: { chapters: { open: "Mở đầu", engine: "Làm được gì", subs: "Phụ đề", tour: "Có gì xem", ext: "Tiện ích", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hình động", play: "Chạy hình động", seek: "Vị trí trên trang", next: "Có ở bản sau", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Bản này chưa có", title: "Stream Player: trình phát video có phụ đề AI ngay trên máy" },
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const EN = {};
@@ -477,7 +473,7 @@ function scrolled() {
   const inside = $(".engine").getBoundingClientRect(), room = inside.height - h * 1.2;
   view.engine = smooth(1 - inside.top / $(".engine").offsetTop);
   const at = Math.floor(clamp(-inside.top / room, 0, .999) * steps.length);
-  view.layer = at - 1;
+  view.layer = at;
   steps.forEach((s, i) => { s.classList.toggle("on", i === at); s.classList.toggle("past", i < at); });
   const solid = top(".solid"); view.get = smooth(1 - (top(".get") - h * .4) / (h * .55));
   view.lift = Math.max(0, -top(".get")) / h; // at the end the scene scrolls away with its words
@@ -517,7 +513,8 @@ const turnZ = a => { const c = Math.cos(a), s = Math.sin(a); return new Float32A
 const lens = (fov, aspect, near, far) => { const f = 1 / Math.tan(fov / 2); return new Float32Array([f / aspect,0,0,0, 0,f,0,0, 0,0,(far + near) / (near - far),-1, 0,0,2 * far * near / (near - far),0]); };
 
 // --- shapes: closed outlines of points [x, y, nx, ny], pushed out with rounded edges
-function rounded(corners, r, n = 14) { // convex polygon, counter-clockwise
+const lite = matchMedia("(pointer: coarse)").matches || innerWidth < 860; // phones: fewer corners, points and frames
+function rounded(corners, r, n = lite ? 5 : 14) { // convex polygon, counter-clockwise
   const out = [], m = corners.length;
   for (let i = 0; i < m; i++) {
     const p = corners[(i + m - 1) % m], c = corners[i], q = corners[(i + 1) % m];
@@ -531,7 +528,7 @@ function rounded(corners, r, n = 14) { // convex polygon, counter-clockwise
   return out;
 }
 const box = (w, h, r, n) => rounded([[-w, -h], [w, -h], [w, h], [-w, h]], r, n);
-function wave(cx, cy, r, half, w, n = 26) { // a bent bar with round ends
+function wave(cx, cy, r, half, w, n = lite ? 14 : 26) { // a bent bar with round ends
   const out = [];
   for (let i = 0; i <= n; i++) { const a = -half + 2 * half * i / n; out.push([cx + (r + w) * Math.cos(a), cy + (r + w) * Math.sin(a), Math.cos(a), Math.sin(a)]); }
   for (let i = 1; i < 10; i++) { const a = half + Math.PI * i / 10; out.push([cx + r * Math.cos(half) + w * Math.cos(a), cy + r * Math.sin(half) + w * Math.sin(a), Math.cos(a), Math.sin(a)]); }
@@ -540,8 +537,8 @@ function wave(cx, cy, r, half, w, n = 26) { // a bent bar with round ends
   return out;
 }
 /* depth: half of the thickness. bevel: radius of the edge. inner: outline of a hole with as many points. */
-function solid(outline, depth, bevel, { inner, pairs } = {}) {
-  const v = [], ix = [], R = 6, N = outline.length;
+function solid(outline, depth, bevel, { inner } = {}) {
+  const v = [], ix = [], R = lite ? 2 : 6, N = outline.length;
   const side = (line, sign) => {
     const first = v.length / 6;
     for (let k = 0; k <= 2 * R + 1; k++) {
@@ -642,74 +639,75 @@ function scene() {
   const tri = mesh(solid(rounded([[-.70, -.55], [.22, 0], [-.70, .55]], .085), .1, .06));
   const w1 = mesh(solid(wave(.02, 0, .33, .66, .044), .06, .04)), w2 = mesh(solid(wave(.02, 0, .5, .74, .044), .06, .04));
   const PARTS = [ // layer, mesh, place, colours, glow, edge
-    { l: 0, m: plate, z: -.22, A: col("#1A1F30"), B: col("#121A2E"), glow: 0, rim: .42 },
-    { l: 1, m: strip, z: -.04, A: col("#23273A"), B: col("#1B2236"), glow: 0, rim: .95 },
-    ...holes.map(([x, y]) => ({ l: 1, m: hole, x, y, z: -.01, A: col("#05070C"), B: col("#05070C"), glow: .7, rim: 0 })),
-    { l: 2, m: glass, z: -.03, A: col("#2A2320"), B: col("#10294A"), glow: .25, rim: .3, glass: 1 },
-    { l: 3, m: tri, z: .14, A: col("#EA580C"), B: col("#FFA04D"), glow: .55, rim: .1, vertical: 1 },
-    { l: 4, m: w1, z: .14, x: .22, A: col("#4F8DF7"), B: col("#7DB4FF"), glow: .6, rim: 0 },
-    { l: 4, m: w2, z: .14, x: .22, A: col("#3B78E7"), B: col("#69A6FF"), glow: .6, rim: 0 },
+    { m: plate, z: -.22, A: col("#1A1F30"), B: col("#121A2E"), glow: 0, rim: .42 },
+    { m: strip, z: -.04, A: col("#23273A"), B: col("#1B2236"), glow: 0, rim: .95 },
+    ...holes.map(([x, y]) => ({ m: hole, x, y, z: -.01, A: col("#05070C"), B: col("#05070C"), glow: .7, rim: 0 })),
+    { m: glass, z: -.03, A: col("#2A2320"), B: col("#10294A"), glow: .25, rim: .3, glass: 1 },
+    { m: tri, z: .14, A: col("#EA580C"), B: col("#FFA04D"), glow: .55, rim: .1, vertical: 1 },
+    { m: w1, z: .14, x: .22, A: col("#4F8DF7"), B: col("#7DB4FF"), glow: .6, rim: 0 },
+    { m: w2, z: .14, x: .22, A: col("#3B78E7"), B: col("#69A6FF"), glow: .6, rim: 0 },
   ];
 
-  // Under the logo, each layer shows what it does. The room for it is 2.7 wide and 1.1 high.
-  const cube = mesh(solid(box(.085, .085, .025), .06, .025)), chip = mesh(solid(box(.055, .1, .02), .03, .015)), tile = mesh(solid(box(.077, .086, .006), .02, .006));
-  const C = { orange: col("#FB7A1E"), blue: col("#4F8DF7"), white: col("#CBD5E1"), dark: col("#1B2236") }, some = i => Math.abs(Math.sin(i * 127.1 + 3.7) * 43758.5 % 1);
-  // The layer of the sound plays music: bars that jump to a beat, and rings that leave the waves.
-  const BARS = 15, bar = mesh(solid(box(.052, .5, .05), .05, .03)), tint = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-  const bars = Array.from({ length: BARS }, (_, i) => { const c = tint(col("#FB7A1E"), col("#4F8DF7"), i / (BARS - 1)); return { l: 4, m: bar, x: (i - (BARS - 1) / 2) * .18, z: 0, A: c, B: c, glow: .75, rim: 0 }; });
-  const rings = [0, 1, 2].map(i => ({ l: 4, m: w2, x: .22, z: .14, i, A: col("#4F8DF7"), B: col("#7DB4FF"), glow: .8, rim: 0 }));
-  const kick = t => Math.exp(-(t * 1.8 % 1) * 4.5); // 108 beats a minute
-  const level = (i, t) => { const low = 1 - i / (BARS - 1), sing = .5 + .5 * Math.sin(t * (3.1 + i * .37) + i * 1.9) * Math.sin(t * 1.3 + i * .8); return .16 + .95 * (low * low * kick(t) * .75 + (.35 + .5 * (1 - low * .6)) * sing * (.7 + .3 * kick(t + .28))); };
-
+  // What the app can do, acted out by a small screen. The room for it is 2.8 wide and 2 high, around 0.
+  const C = { orange: col("#FB7A1E"), blue: col("#4F8DF7"), white: col("#CBD5E1"), dim: col("#5B667C"), dark: col("#1B2236") };
+  const frame3 = mesh(solid(box(1, .58, .07), .035, .025)), phone = mesh(solid(box(.27, .56, .07), .035, .025)), card = mesh(solid(box(.33, .11, .05), .025, .015));
+  const cube = mesh(solid(box(.05, .05, .015), .035, .015)), pill = mesh(solid(box(.1, .034, .033), .022, .014)), bar = mesh(solid(box(.036, .5, .035), .036, .02));
+  const tint = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), line = (show, x, y, z, w, A, a = 1, h = 1) => show({ m: pill, x: x + w / 2, y, z, sx: w * 5, sy: h, A, a });
+  const screen = (show, x, y, size, lit = 1, z = 0) => { show({ m: frame3, x, y, z: z - .03 * size, sx: size, A: C.dark, glow: .1, rim: .5 }); show({ m: glass, x, y, z: z + .03 * size, sx: size, pic: lit, A: C.dark }); };
+  const kick = t => Math.exp(-(t * 1.8 % 1) * 4.5), WORDS = [[.3, .17, .42, .24, .33], [.22, .36, .2, .3, .4]];
+  const words = (row, each) => { let x = -(WORDS[row].reduce((a, b) => a + b) + .24) / 2; WORDS[row].forEach((w, i) => { each(x, w, i); x += w + .06; }); };
   const ART = [
-    show => { // source: blocks arrive in any order and stay in the cache
-      const t = (clock / 7 + .62) % 1, leave = 1 - smooth((t - .93) / .07);
-      for (let i = 0; i < 48; i++) {
-        const x = (i % 12 - 5.5) * .225, y = .16 + (i / 12 | 0) * .25, at = some(i) * .78, got = smooth((t - at) / .07), far = 1 - got;
-        show({ m: cube, x, y, z: -.1, sx: .5, A: C.dark, a: .8 });
-        if (got > 0) show({ m: cube, x: x + far * 1.1, y: y + far * .7, z: far * .8, A: tint(C.orange, C.blue, smooth((t - at - .06) / .16)), a: got * leave });
-      }
+    show => { // a link, a file and a torrent go into the screen, and it plays
+      const t = (clock / 6 + .3) % 1, end = smooth((t - .93) / .07), lit = smooth((t - .3) / .12) * (1 - end);
+      screen(show, .42, 0, .95 + .03 * lit, .12 + .88 * lit);
+      [C.orange, C.blue, C.white].forEach((A, i) => {
+        const go = smooth((t - .12 - i * .13) / .16), a = (1 - smooth((go - .7) / .3)) * smooth(t / .08), k = 1 - .55 * go, x = mix(-1.05, .3, go), y = (1 - i) * .52 * (1 - go), z = .28;
+        if (a <= 0) return;
+        show({ m: card, x, y, z, sx: k, A: C.dark, glow: .15, rim: .8, a }); show({ m: cube, x: x - .22 * k, y, z: z + .02, sx: k, A, a }); line(show, x - .12 * k, y, z + .02, .36 * k, C.dim, a, .7 * k);
+      });
     },
-    show => { // container: one line of mixed packets becomes three tracks
-      for (let i = 0; i < 24; i++) {
-        const u = (i / 24 + clock * .05) % 1, lane = i % 3, split = smooth((u - .32) / .24);
-        show({ m: chip, x: (u - .5) * 2.8, y: .55 + (1 - lane) * .38 * split, sx: 1 + split * [1.9, .1, 1.5][lane], sy: 1 + split * [.35, .1, -.55][lane], A: [C.orange, C.blue, C.white][lane], a: smooth(u / .08) * smooth((1 - u) / .08) });
-      }
+    show => { // the sound of the film turns into a line of words
+      const t = (clock / 5 + .55) % 1, gone = smooth((t - .92) / .08); screen(show, 0, .3, 1.08);
+      for (let i = 0; i < 17; i++) { const near = 1 - Math.abs(i - 8) / 11, sy = near * (.1 + .3 * Math.abs(Math.sin(clock * (3.1 + i * .31) + i * 1.9)) + .1 * kick(clock)); show({ m: bar, x: (i - 8) * .115, y: -.6, sx: .8, sy, A: tint(C.orange, C.blue, i / 16) }); }
+      words(0, (x, w, i) => { const got = smooth((t - .08 - i * .13) / .1); if (got > 0) line(show, x, -.92 + .16 * (1 - got), .05, w, C.white, got * (1 - gone), 1.25); });
     },
-    show => { // picture: decoded block by block
-      const t = (clock / 6 + .6) % 1, leave = 1 - smooth((t - .92) / .08);
-      for (let i = 0; i < 72; i++) {
-        const cx = (i % 12 - 5.5) * .158, cy = ((i / 12 | 0) - 2.5) * .176, at = (5 - (i / 12 | 0)) * .055 + some(i) * .34, got = smooth((t - at) / .09);
-        show({ m: tile, x: cx * 1.12, y: .56 + cy * 1.02, z: -.05, sx: .35, A: C.dark, a: .9 * (1 - got * leave) });
-        if (got > 0) show({ m: tile, x: cx * 1.12, y: .56 + cy * 1.02, z: (1 - got) * .7, sx: 1.1 * (.4 + .6 * got), sy: 1.01 * (.4 + .6 * got), px: cx, py: cy, pic: 1, A: C.dark, a: got * leave });
-      }
+    show => { // each word turns over into another language
+      const t = (clock / 5 + .6) % 1, gone = smooth((t - .92) / .08); screen(show, 0, .3, 1.08);
+      words(0, (x, w) => line(show, x, -.56, .05, w, C.dim, 1, 1.25));
+      words(1, (x, w, i) => { const got = smooth((t - .08 - i * .13) / .13); if (got > 0) show({ m: pill, x: x + w / 2, y: mix(-.56, -.86, got), z: .05 + .3 * Math.sin(got * Math.PI), rx: (1 - got) * Math.PI, sx: w * 5, sy: 1.5, A: tint(C.dim, C.orange, got), a: got * (1 - gone) }); });
     },
-    show => { // playback: pictures wait for their moment at the line, one that is late falls out
-      const t = clock * 1.1, go = Math.floor(t) + smooth((t % 1) * 2.2), wrap = v => ((v % 5) + 5) % 5;
-      show({ m: bar, x: 0, y: .55, z: -.12, sx: .45, sy: 1.1, A: C.orange });
-      for (let i = 0; i < 5; i++) {
-        const x = (wrap(i - go + 2.5) - 2.5) * .56, near = smooth(1 - Math.abs(x) / .56), edge = smooth((1.45 - Math.abs(x)) / .3);
-        show({ m: glass, x, y: .68, z: near * .25, sx: .24 + near * .1, sy: .24 + near * .1, pic: 1, A: C.blue, a: edge * (x < -.1 ? .45 : 1) });
-      }
-      const x = (wrap(1.5 - go + 2.5) - 2.5) * .56, fall = smooth((.75 - x) / .7);
-      if (x > 0) show({ m: glass, x, y: .26 - fall * .35, z: .1, sx: .17, sy: .17, pic: 1, A: C.orange, a: (1 - fall) * smooth((1.45 - x) / .3) });
+    show => { // the place in the film travels from the computer to the phone
+      const t = (clock / 5.5 + .72) % 1, at = .3 + .25 * smooth(t / .4), there = smooth((t - .62) / .1) * (1 - smooth((t - .95) / .05));
+      const place = (x, y, w, a) => { line(show, x - w / 2, y, .1, w, C.dim, a, .5); line(show, x - w / 2, y, .115, w * at, C.orange, a, .6); };
+      screen(show, -.38, .2, .92, 1 - .7 * there); show({ m: card, x: -.38, y: -.42, z: .1, sx: 3.1, sy: .45, A: C.dark, glow: .1, rim: .6 }); place(-.38, -.68, 1.5, 1);
+      show({ m: phone, x: 1.02, y: -.08, z: .25, sx: 1.05, A: C.dark, glow: .1, rim: .8 }); show({ m: glass, x: 1.02, y: .12, z: .29, sx: .265, pic: .12 + .88 * there, A: C.dark });
+      line(show, .82, -.14, .29, .4, C.dim, 1, .5); if (there > 0) line(show, .82, -.14, .3, .4 * at, C.orange, there, .6);
+      for (let i = 0; i < 6; i++) { const u = clamp((t - .4 - i * .02) / .22); if (u > 0 && u < 1) show({ m: cube, x: mix(-.38 - .75 + 1.5 * at, .82 + .4 * at, u), y: mix(-.68, -.14, u) + .5 * Math.sin(u * Math.PI), z: .35, sx: .9 - i * .12, A: C.orange, a: 1 - i * .15 }); }
     },
-    show => bars.forEach((p, i) => { const sy = level(i, clock); show({ m: bar, x: p.x, y: sy / 2, sy, A: p.A }); }),
+    show => { // the film moves into a corner and leaves the room for work
+      const t = (clock / 7 + .5) % 1, small = smooth((t - .12) / .14) * (1 - smooth((t - .86) / .14)), size = mix(1.12, .42, small);
+      show({ m: frame3, z: -.12, sx: 1.32, A: C.dark, glow: .1, rim: .6 });
+      [.9, 1.5, 1.2, 1.4, .7].forEach((w, i) => line(show, -1.1, .5 - i * .2, -.04, w * smooth(small * 2 - i * .2), i ? C.dim : C.blue, small, .8));
+      screen(show, mix(0, .78, small), mix(0, -.42, small), size, 1, .12);
+    },
   ];
 
   // --- the strip
-  const SEG = 420, sv = new Float32Array((SEG + 1) * 4); for (let i = 0; i <= SEG; i++) sv.set([i / SEG * 2 - 1, 0, i / SEG * 2 - 1, 1], i * 4);
+  const SEG = lite ? 200 : 420, sv = new Float32Array((SEG + 1) * 4); for (let i = 0; i <= SEG; i++) sv.set([i / SEG * 2 - 1, 0, i / SEG * 2 - 1, 1], i * 4);
   const coil = gl.createVertexArray(); gl.bindVertexArray(coil); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, sv, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   // --- the spots
-  const COUNT = 170, sd = new Float32Array((COUNT + 3) * 8), seeds = Array.from({ length: COUNT }, (_, i) => [Math.sin(i * 127.1) * 43758.5 % 1, Math.sin(i * 311.7) * 24634.6 % 1, Math.abs(Math.sin(i * 74.7) * 9631.3 % 1), Math.abs(Math.sin(i * 19.3) * 7841.1 % 1)]);
+  const sd = new Float32Array(2 * 8);
   const dots = gl.createVertexArray(), dotData = gl.createBuffer(); gl.bindVertexArray(dots); gl.bindBuffer(gl.ARRAY_BUFFER, dotData); gl.bufferData(gl.ARRAY_BUFFER, sd.byteLength, gl.DYNAMIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 32, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 16);
 
   // --- pictures of the app on the film: six in one texture
   const W = 768, H = 482, sheet = document.createElement("canvas"); sheet.width = W * 3; sheet.height = H * 2;
   const tex = gl.createTexture(); let ready = 0; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([19, 23, 34, 255]));
-  Promise.all(["player.jpg", "browse.jpg", "extension.png", "bilingual.jpg", "ai-models.jpg", "android-player.jpg"].map((f, i) => new Promise(done => {
+  // film.jpg is these six in a small sheet, 384 x 241 each: make it anew when one of them changes.
+  const sheetFile = lite ? ["film.jpg"] : ["player.jpg", "browse.jpg", "extension.png", "bilingual.jpg", "ai-models.jpg", "android-player.jpg"];
+  Promise.all(sheetFile.map((f, i) => new Promise(done => {
     const im = new Image(); im.onerror = done; im.onload = () => {
+      if (lite) { sheet.width = im.width; sheet.height = im.height; sheet.getContext("2d").drawImage(im, 0, 0); return done(); }
       const s = Math.max(W / im.width, H / im.height), w = W / s, h = H / s;
       sheet.getContext("2d").drawImage(im, (im.width - w) / 2, (im.height - h) / 2, w, h, i % 3 * W, (i / 3 | 0) * H, W, H); done(); }; im.src = "images/" + f;
   }))).then(() => {
@@ -719,22 +717,22 @@ function scene() {
   });
 
   // --- state that follows its target softly
-  const s = { e: 0, shown: 1, get: 0, eng: 0, art: [0, 0, 0, 0, 0], mx: 0, my: 0, light: [1, 1, 1, 1, 1] }; let mx = 0, my = 0, clock = 0, last = 0, first = true;
+  const s = { e: 0, shown: 1, get: 0, eng: 0, art: [0, 0, 0, 0, 0], mx: 0, my: 0}; let mx = 0, my = 0, clock = 0, last = 0, first = true, resting = false, late = 0, sharp = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
   addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !calm.matches) { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; if (running) wake(); } }, { passive: true });
-  const GAP = .96, mix = (a, b, t) => a + (b - a) * t;
+  const mix = (a, b, t) => a + (b - a) * t;
 
   draw = t => {
-    frame = 0; const dt = Math.min((t - last) / 1000, .05); last = t;
-    const moving = running && !calm.matches && !document.hidden; if (moving) clock += dt;
+    frame = 0; const gap = t - last, moving = running && !calm.matches && !document.hidden;
+    if (lite && resting && moving && gap < 30) return wake();
+    if (gap < 200) { late += ((gap > (lite && resting ? 48 : 26) ? 1 : 0) - late) * .03; if (late > .6 && sharp > 1) { sharp -= .25; late = 0; } }
+    const dt = Math.min(gap / 1000, .05); last = t; if (moving) clock += dt;
     const k = first || calm.matches ? 1 : 1 - Math.exp(-dt * 7); first = false; let rest = 0;
     const follow = (key, to) => { const d = to - s[key]; rest = Math.max(rest, Math.abs(d)); s[key] += d * k; };
     const apart = view.engine * (1 - view.get);
     follow("eng", apart); follow("get", view.get); follow("shown", view.shown); follow("mx", mx); follow("my", my);
     s.art.forEach((v, i) => { const to = apart > .5 && view.layer === i ? 1 : 0; rest = Math.max(rest, Math.abs(to - v)); s.art[i] += (to - v) * k; });
-    const music = s.art[4], told = Math.min(1, s.art.reduce((a, b) => a + b)); // how far the logo makes room
-    s.light.forEach((v, i) => { const to = apart > .5 && view.layer >= 0 ? (view.layer === i ? [1.6, 1.2, 1.25, 1.1, 1.1][i] : .42) : 1; rest = Math.max(rest, Math.abs(to - v)); s.light[i] += (to - v) * k; });
-
-    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 860 ? 1.75 : 2), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+        
+    resting = rest < .01; const w = Math.round(canvas.clientWidth * sharp), h = Math.round(canvas.clientHeight * sharp);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (s.shown < .004 && view.shown < .004) return; // hidden behind the text: nothing to draw until the next scroll
@@ -744,30 +742,23 @@ function scene() {
     // place of the logo: right of the words, or above them on a phone; in the middle at the end
     const e = s.eng, g = s.get, big = narrow ? Math.min(.62, halfW * .36) : clamp(halfW * .2, .72, 1.1);
     let X = narrow ? 0 : halfW * .46, Y = narrow ? 1.5 : .05;
-    X = mix(X, narrow ? 0 : halfW * .36, e); X = mix(X, 0, g); Y = mix(Y, narrow ? 1.35 + .12 * told : .1 + .85 * told, e); Y = mix(Y, 1.78, g) + view.lift * 6.47;
-    const scale = big * mix(mix(1, narrow ? .84 : 1.16 - .2 * told, e), narrow ? .85 : .68, g);
-    const turn = clock * Math.PI * 2 / 9, yaw = mix(-.24 + .21 * Math.sin(turn), -.86 + .05 * Math.sin(turn), e) + s.mx * .16, pitch = mix(.1 + .06 * (1 - Math.cos(turn)), .34, e) + s.my * .1;
+    X = mix(X, narrow ? 0 : halfW * .42, e); X = mix(X, 0, g); Y = mix(Y, narrow ? 1.2 : .1, e); Y = mix(Y, 1.78, g) + view.lift * 6.47;
+    const scale = big * mix(mix(1, .7, e), narrow ? .85 : .68, g);
+    const turn = clock * Math.PI * 2 / 9, yaw = -.24 + .21 * Math.sin(turn) + s.mx * .16, pitch = .1 + .06 * (1 - Math.cos(turn)) + s.my * .1;
     const M = mul(move(X, Y + .05 * Math.sin(turn * .7), 0), mul(turnX(pitch), mul(turnY(yaw), size(scale))));
 
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.useProgram(matter.p); let u = matter.u; gl.uniformMatrix4fv(u.VP, false, VP); gl.uniform3fv(u.eye, eye); gl.uniform1i(u.film, 0); gl.uniform2f(u.cell, 0, 1);
     gl.uniform1f(u.sweep, -3 + 6 * ((clock / 5.5) % 1));
-    const depthOf = l => (l - 2) * GAP * e;
+    const logo = fade * (1 - smooth((e - .1) / .45)); // it leaves when the small screen comes
     const part = p => {
-      const at = p.on ? mul(p.on, move(p.x, p.y, p.z || 0)) : mul(M, move(p.x || 0, p.y || 0, p.z + depthOf(p.l))); gl.uniformMatrix4fv(u.M, false, p.sx ? mul(at, new Float32Array([p.sx,0,0,0, 0,p.sy,0,0, 0,0,1,0, 0,0,0,1])) : at); gl.uniform3fv(u.A, p.A); gl.uniform3fv(u.B, p.B);
-      gl.uniform1f(u.glow, p.glow); gl.uniform1f(u.rim, p.rim); gl.uniform1f(u.light, p.glow > .4 ? Math.min(s.light[p.l], 1.1) : s.light[p.l]); gl.uniform1f(u.alpha, fade * (p.alpha ?? 1) * (p.glass ? mix(.86, .94, e) : 1));
-      gl.uniform1f(u.picture, p.vertical ? -1 : p.pic ? ready : p.glass ? e * ready : 0); gl.uniform2f(u.shift, p.px || 0, p.py || 0); gl.bindVertexArray(p.m.a); gl.drawElements(gl.TRIANGLES, p.m.n, gl.UNSIGNED_SHORT, 0);
+      let at = mul(p.on || M, move(p.x || 0, p.y || 0, p.z || 0)); if (p.rx) at = mul(at, turnX(p.rx)); gl.uniformMatrix4fv(u.M, false, p.sx ? mul(at, new Float32Array([p.sx,0,0,0, 0,p.sy,0,0, 0,0,1,0, 0,0,0,1])) : at); gl.uniform3fv(u.A, p.A); gl.uniform3fv(u.B, p.B);
+      gl.uniform1f(u.glow, p.glow); gl.uniform1f(u.rim, p.rim); gl.uniform1f(u.light, 1); gl.uniform1f(u.alpha, p.on ? fade * p.alpha : logo * (p.glass ? .86 : 1));
+      gl.uniform1f(u.picture, p.vertical ? -1 : (p.pic || 0) * ready); gl.uniform2f(u.shift, p.px || 0, p.py || 0); gl.bindVertexArray(p.m.a); gl.drawElements(gl.TRIANGLES, p.m.n, gl.UNSIGNED_SHORT, 0);
     };
-    PARTS.forEach(p => { if (p.m === w1 || p.m === w2) p.sx = p.sy = 1 + (p.m === w1 ? .07 : .13) * music * kick(clock); part(p); });
-    if (told > .01) {
-      const wide = narrow ? .84 : Math.min(scale * 1.42, halfW * .29), on = mul(move(narrow ? 0 : X, narrow ? -.42 : -2.3, 0), mul(turnX(.12), mul(turnY(-.24 + s.mx * .1), size(wide))));
-      ART.forEach((show, l) => { const seen = s.art[l]; if (seen > .01) show(p => part({ l, on, glow: .8, rim: 0, B: p.A, ...p, sx: p.sx ?? 1, sy: (p.sy ?? p.sx ?? 1) * (.6 + .4 * seen), alpha: (p.a ?? 1) * seen })); });
-    }
-    if (music > .01) {
-      gl.depthMask(false);
-      for (const p of rings) { const out = (clock * .6 + p.i / 3) % 1; p.sx = p.sy = 1.1 + out * 1.3; p.alpha = (1 - out) ** 1.6 * .75 * music; part(p); }
-      gl.depthMask(true);
-    }
+    if (logo > .01) PARTS.forEach(part);
+    const on = mul(move(X, (narrow ? 1.2 : .1) + .04 * Math.sin(turn * .7), 0), mul(turnX(.1 + s.my * .08), mul(turnY(-.3 + .07 * Math.sin(turn) + s.mx * .14), size(narrow ? Math.min(1, halfW * .64) : Math.min(1.75, halfW * .345)))));
+    ART.forEach((show, i) => { const seen = s.art[i]; if (seen > .01) show(p => part({ on, glow: .8, rim: 0, B: p.A, ...p, sx: (p.sx ?? 1) * (.9 + .1 * seen), sy: (p.sy ?? p.sx ?? 1) * (.9 + .1 * seen), alpha: (p.a ?? 1) * seen })); });
 
     // the film runs around the logo at the start and at the end, and leaves while it is taken apart
     const near = fade * (1 - smooth(e * 1.5));
@@ -783,14 +774,10 @@ function scene() {
     // light
     let n = 0; const spot = (x, y, z, r, c, a) => sd.set([x, y, z, r, c[0], c[1], c[2], a], 8 * n++);
     const orange = [1, .42, .08], blue = [.2, .48, 1];
-    spot(-.4, 0, .3 + depthOf(3), 2.5, orange, .34 * s.light[3] * fade); spot(.62, 0, .3 + depthOf(4), 1.7 + 1.1 * music * kick(clock), blue, (.3 + .22 * music * kick(clock)) * s.light[4] * fade);
-    if (e > .02) for (const [a, b, c, d] of seeds) { // packets from the back plate to the front
-      const z = ((c + clock * (.05 + d * .07)) % 1); const spread = 1 - .35 * z;
-      spot(a * .9 * spread, b * .5 * spread, mix(-2.3, 2.6, z) * GAP * e, .03 + d * .05, a < .1 ? orange : blue, Math.sin(z * Math.PI) * .95 * e * fade);
-    }
+    spot(-.4, 0, .3, 2.5, orange, .34 * logo); spot(.62, 0, .3, 1.7, blue, .3 * logo);
     gl.bindBuffer(gl.ARRAY_BUFFER, dotData); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sd, 0, n * 8);
     gl.useProgram(spots.p); u = spots.u; gl.uniformMatrix4fv(u.VP, false, VP); gl.uniformMatrix4fv(u.M, false, M); gl.uniform1f(u.px, h / (2 * Math.tan(.36)) * scale);
-    gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.bindVertexArray(dots); gl.drawArrays(gl.POINTS, 2, n - 2); gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.POINTS, 0, 2); gl.depthMask(true);
+    gl.blendFunc(gl.ONE, gl.ONE); gl.bindVertexArray(dots); gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.POINTS, 0, n);
 
     if (moving || rest > .002) wake();
   };
