@@ -90,6 +90,9 @@ h1 { font-size: clamp(54px, 8.9vw, 148px); letter-spacing: -.045em; line-height:
 .engine .step:first-child img { max-width: 1060px; }
 .step img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 24px 60px #000A; background: #000; }
 .engine .step p { margin-top: 16px; }
+.engine .step .layer { font-size: clamp(18px, 1.5vw, 22px); }
+.engine .step:first-child .layer { font-size: clamp(21px, 2.1vw, 32px); }
+.engine .step:first-child p { margin-inline: auto; max-width: 60ch; font-size: clamp(17px, 1.5vw, 21px); text-wrap: balance; }
 .engine .step h2 { font-size: clamp(36px, 5vw, 76px); font-weight: 300; }
 .engine .step h3 { font-size: clamp(27px, 2.7vw, 42px); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
 .layer { font-weight: 500; font-size: 16px; color: var(--accent-hover); margin-bottom: 12px; display: block; }
@@ -226,7 +229,7 @@ footer nav a { padding: 6px 0; }
     <div class="pin">
     <div class="step">
       <div class="say">
-      <span class="layer" data-t="e1l">Open</span>
+      <span class="layer" data-t="e1l">Open anything</span>
       <h2 data-t="e1h">Paste a link, and it plays</h2>
       <p data-t="e1p">The same goes for files, torrents and live channels. There is nothing else to install.</p>
       </div>
@@ -672,6 +675,7 @@ function scene() {
       float lod = log2(max(px / H / (half_.y * 2.) * 180., 1.));
       vec3 shot = textureLod(film, (vec2(mod(pick, 4.), floor(pick / 4.)) + uv) / vec2(4., 3.), min(lod, 4.)).rgb;
       float lit = .5 + .5 * sin(clock * (.25 + .3 * hash(vec2(id, k + 9.))) + 6.28 * hash(vec2(k, id))); // lights in the windows
+      if (pick > 5.5 && pick < 7.5) lit = .72; // the logo is always lit
       shot *= mix(.5, 1.22, smoothstep(.1, .75, lit));
       vec3 base = vec3(.062, .075, .118), c = mix(base, mix(base * 1.4, shot, ready), smoothstep(e, -e, pic));
       vec3 warm = vec3(1., .48, .13), cool = vec3(.32, .58, 1.);
