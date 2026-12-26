@@ -137,11 +137,13 @@ figcaption b { display: block; color: var(--text); font-weight: 500; font-size: 
 /* ---- download ---- */
 .get { display: flex; flex-direction: column; padding: 33svh var(--gutter) 64px; }
 .get .head { background: radial-gradient(closest-side, #07080CE6, transparent); padding: 30px 0; margin-top: -30px; text-align: center; justify-items: center; margin-bottom: 40px; }
-.files { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.files { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 1500px) { .files { grid-template-columns: 1fr 1fr; } }
 .file { background: #161A26F2; border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px; }
 .file.yours { border-color: var(--accent); }
 .file p { font-size: 15.5px; }
-.file .btn { margin-top: auto; justify-content: center; }
+.file .btn { margin-top: auto; justify-content: center; padding-inline: 12px; }
+@media (min-width: 861px) { .file .btn { white-space: nowrap; } }
 .file:not(.yours) .btn { background: var(--card-hover); color: var(--text); }
 .file:not(.yours) .btn:hover { background: var(--line-strong); }
 .file .btn[aria-disabled=true] { color: var(--muted); background: transparent !important; box-shadow: inset 0 0 0 1px var(--line); }
@@ -345,14 +347,19 @@ footer nav a { padding: 6px 0; }
       <div class="file" data-os="android">
         <h3>Android</h3><p data-t="andp">A test version for Android 7 or newer. Android asks you to allow installing from your browser.</p>
         <details><summary data-t="andq">Smaller files for one processor</summary><ul>
-          <li><a data-file="stream-player-android-arm64-v8a.apk" href="https://github.com/rusty-media/stream-player-app/releases/latest" data-t="a64">64-bit, nearly all phones of today</a></li>
-          <li><a data-file="stream-player-android-armeabi-v7a.apk" href="https://github.com/rusty-media/stream-player-app/releases/latest" data-t="a32">32-bit, older phones, without AV1</a></li>
+          <li><a data-file="stream-player-android-arm64-v8a.apk" href="https://github.com/rusty-media/stream-player-app/releases/latest" data-t="a64">Nearly all phones since about 2016: try this first</a></li>
+          <li><a data-file="stream-player-android-armeabi-v7a.apk" href="https://github.com/rusty-media/stream-player-app/releases/latest" data-t="a32">If the first one cannot be installed: older or very cheap phones, without AV1</a></li>
           <li><a data-file="stream-player-android-x86_64.apk" href="https://github.com/rusty-media/stream-player-app/releases/latest" data-t="ax">Chromebooks and emulators</a></li></ul></details>
         <a class="btn" data-file="stream-player-android.apk" href="https://github.com/rusty-media/stream-player-app/releases/latest"><span data-t="dand">Download for Android</span></a>
       </div>
       <div class="file" data-os="win">
         <h3>Windows</h3><p data-t="winp">64-bit, and nobody has tested it yet. One program, nothing to install.</p>
         <a class="btn" data-file="stream-player-windows-x64.exe" href="https://github.com/rusty-media/stream-player-app/releases/latest"><span data-t="dwin">Download for Windows</span></a>
+      </div>
+      <div class="file" data-os="linux">
+        <h3>Linux</h3><p data-t="linp">For Ubuntu 24.04, Debian 13 and newer, 64-bit Intel or AMD. Nobody has used it on a real computer yet.</p>
+        <details><summary data-t="linq">How to install</summary><span data-t="lina">Run this in the folder of the file:</span><code>sudo apt install ./stream-player-linux-amd64.deb</code></details>
+        <a class="btn" data-file="stream-player-linux-amd64.deb" href="https://github.com/rusty-media/stream-player-app/releases/latest"><span data-t="dlin">Download for Linux</span></a>
       </div>
     </div>
     <p class="small"><a href="https://github.com/rusty-media/stream-player-app/releases" data-t="all">All versions and checksums</a></p>
@@ -423,8 +430,9 @@ const VI = {
   xg: "Tải tiện ích", xs: "Mã nguồn", xq: "Cách cài", xi1: "Tải file .zip về, giải nén ra và đừng xoá thư mục đó.", xi2: "Mở địa chỉ này rồi bật Chế độ dành cho nhà phát triển:", xi3: "Bấm Tải tiện ích đã giải nén rồi chọn thư mục vừa giải nén.",
   gh: "Tải Stream Player", gp: "Miễn phí, không quảng cáo, không cần đăng ký.",
   macp: "Dành cho Mac chip Apple. Mở file vừa tải rồi kéo app vào Applications.", macq: "macOS không cho mở app?", maca: "Vì app chưa được Apple chứng thực. Bạn chạy lệnh này một lần trong Terminal rồi mở lại:", dmac: "Tải cho macOS",
-  andp: "Bản thử nghiệm, cho Android 7 trở lên. Lúc cài, máy sẽ hỏi bạn có cho phép cài app từ trình duyệt không.", andq: "Cần file nhẹ hơn?", a64: "64-bit, dành cho hầu hết điện thoại bây giờ", a32: "32-bit, dành cho máy đời cũ, không xem được AV1", ax: "dành cho Chromebook và máy ảo", dand: "Tải cho Android",
-  winp: "Bản 64-bit, chưa được chạy thử trên máy thật. Chỉ có một file, mở lên là dùng, không cần cài.", dwin: "Tải cho Windows", all: "Tất cả phiên bản và mã kiểm tra",
+  andp: "Bản thử nghiệm, cho Android 7 trở lên. Lúc cài, máy sẽ hỏi bạn có cho phép cài app từ trình duyệt không.", andq: "Cần file nhẹ hơn?", a64: "Hầu hết điện thoại từ khoảng 2016: tải bản này trước", a32: "Nếu bản trên báo không cài được: máy cũ hơn hoặc máy rất rẻ, không xem được AV1", ax: "dành cho Chromebook và máy ảo", dand: "Tải cho Android",
+  winp: "Bản 64-bit, chưa được chạy thử trên máy thật. Chỉ có một file, mở lên là dùng, không cần cài.", dwin: "Tải cho Windows",
+  linp: "Dành cho Ubuntu 24.04, Debian 13 trở lên, máy 64-bit chip Intel hoặc AMD. Chưa được chạy thử trên máy thật.", linq: "Cách cài", lina: "Chạy lệnh này trong thư mục chứa file:", dlin: "Tải cho Linux", all: "Tất cả phiên bản và mã kiểm tra",
   mh: "Người làm: Tony.H", mp: "Làm Stream Player, tiện ích trình duyệt và bộ giải mã AV1.", mg: "rusty-media trên GitHub", mc: "Liên hệ",
   fm: "Model AI và tác giả", fp: "Chính sách quyền riêng tư", ft: "Điều khoản sử dụng",
   fi: "Báo lỗi", fe: "Tiện ích tìm link video cho Chrome", fa: "Bộ giải mã AV1 mã nguồn mở", fl: "Hãy chỉ xem những gì bạn có quyền xem. Stream Player không phá khoá bản quyền và không liên quan tới YouTube.", fc: "Phim trong hình:", fd: "những phim mở khác của Blender",
@@ -471,7 +479,7 @@ function words() {
   scrolled();
 }
 $$("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch {} words(); });
-const ua = navigator.userAgent, os = /android/i.test(ua) ? "android" : /iphone|ipad/i.test(ua) ? null : /mac/i.test(ua) ? "mac" : /windows/i.test(ua) ? "win" : null;
+const ua = navigator.userAgent, os = /android/i.test(ua) ? "android" : /iphone|ipad/i.test(ua) ? null : /mac/i.test(ua) ? "mac" : /windows/i.test(ua) ? "win" : /linux/i.test(ua) ? "linux" : null;
 $$(".file").forEach(f => f.classList.toggle("yours", f.dataset.os === (os || "mac")));
 // Written with each release. The API of GitHub would answer only 60 times an hour for everybody behind one address.
 fetch("latest.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(r => {

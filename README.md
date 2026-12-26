@@ -18,8 +18,9 @@ HLS and MP4 links, live streams, torrents and your own files. It writes subtitle
 | System | File | |
 | --- | --- | --- |
 | macOS, Apple silicon | `stream-player-macos-arm64.dmg` | Open it and drag the app onto Applications |
-| Android 7 or newer | `stream-player-android.apk` | Test version. Works on every phone; the other `.apk` files are smaller, for one type of processor |
+| Android 7 or newer | `stream-player-android-arm64-v8a.apk` | Test version, for nearly all phones since about 2016. If it cannot be installed, take `stream-player-android-armeabi-v7a.apk`; `stream-player-android.apk` works on every phone, but is almost three times as large |
 | Windows, 64-bit | `stream-player-windows-x64.exe` | Untested, and not in every release |
+| Ubuntu 24.04, Debian 13 or newer, 64-bit | `stream-player-linux-amd64.deb` | Untested. Install it with `sudo apt install ./stream-player-linux-amd64.deb` |
 
 All are on the page of the [latest release](https://github.com/rusty-media/stream-player-app/releases/latest), with their checksums in `SHA256SUMS.txt`.
 
