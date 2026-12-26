@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open a link in the app – Stream Player</title>
+<meta name="description" content="Paste the link of a web page: this page finds the videos in it and opens them in Stream Player on your phone.">
+<meta name="theme-color" content="#07080C">
+<link rel="canonical" href="https://rusty-media.github.io/stream-player-app/open.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stream Player">
+<meta property="og:title" content="Open a link in the app – Stream Player">
+<meta property="og:description" content="Paste the link of a web page: this page finds the videos in it and opens them in Stream Player on your phone.">
+<meta property="og:url" content="https://rusty-media.github.io/stream-player-app/open.html">
+<meta property="og:image" content="https://rusty-media.github.io/stream-player-app/images/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The logo of Stream Player, beside a film with subtitles in two languages">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@300..800&display=swap">
+<link rel="stylesheet" href="legal.css">
+<style>
+main { max-width: 640px; padding-top: 44px; }
+form { margin-top: 28px; scroll-margin-top: 16px; }
+label { display: block; color: var(--text); font-weight: 500; }
+.field { display: flex; gap: 10px; margin-top: 10px; }
+input { flex: 1; min-width: 0; height: 52px; padding: 0 16px; font: inherit; color: var(--text); background: var(--panel); border: 1px solid #55617A; border-radius: 12px; }
+input::placeholder { color: var(--muted); }
+button.main, a.main, button.quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; font: inherit; font-weight: 600; border-radius: 12px; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
+.main, a.main:hover { background: var(--accent); color: #140902; }
+.quiet { background: var(--panel); color: var(--text); border-color: var(--line) !important; }
+.main:active, .quiet:active { filter: brightness(1.2); }
+form > .main { width: 100%; margin-top: 12px; }
+button:disabled { opacity: .55; cursor: default; }
+#answer { margin-top: 28px; }
+#answer > * + * { margin-top: 14px; }
+.found { padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.found h2 { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
+.found p { margin-top: 4px; color: var(--muted); font-size: 16px; overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.acts > * { flex: 1 1 150px; }
+details summary { cursor: pointer; color: var(--sky); padding: 12px 0; }
+details .found { padding: 14px 16px; margin-top: 10px; }
+.note { font-size: 16px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="./"><img src="images/icon.png" alt="" width="40" height="40">Stream Player</a>
+  <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button>
+  </div>
+</header>
+<main>
+  <h1 data-t="h"></h1>
+  <p data-t="p"></p>
+  <form id="form" novalidate>
+    <label for="link" data-t="label"></label>
+    <div class="field">
+      <input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="https://…" aria-describedby="answer">
+      <button class="quiet" type="button" id="paste" data-t="paste" hidden></button>
+    </div>
+    <button class="main" id="go" data-t="go"></button>
+  </form>
+  <div id="answer" role="status"></div>
+  <h2 data-t="wh"></h2>
+  <ul><li data-t="w1"></li><li data-t="w2"></li><li data-t="w3"></li></ul>
+  <p class="note"><span data-t="priv"></span> <a href="privacy.html" data-t="privl"></a></p>
+  <noscript><p>This page needs JavaScript. Trang này cần bật JavaScript.</p></noscript>
+</main>
+<footer><a href="./" data-t="home"></a><a href="privacy.html" data-t="privl"></a><a href="terms.html" data-t="terms"></a><span>© 2026 TonyH</span></footer>
+<script type="module">
+import { appLink, findVideos, openLink, readLink } from "./finder.js";
+
+// The address of finder/worker.js once it is online; see finder/README.md. Without it, only sites that let every page read them can be searched.
+const FINDER = "";
+
+const TEXTS = {
+  en: {
+    title: "Open a link in the app", h: "Found a video? Paste the link here.", p: "This page finds the videos on a web page and opens them in Stream Player. There is nothing to install in the browser, so it works on a phone, too.",
+    label: "Link of the web page or video", paste: "Paste", go: "Find the video", busy: "Looking for videos…",
+    wh: "When it finds nothing", w1: "Some sites only give out the video once it plays. On a computer, our extension finds those.", w2: "Sites that need you to sign in cannot be searched from here.", w3: "Protected videos (DRM) do not play in the app, so they are left out.",
+    priv: "To look for videos, our small server opens the page that you paste. It does not store the link.", privl: "Privacy policy", home: "Home", terms: "Terms of service",
+    open: "Open in the app", copy: "Copy link", copied: "Copied", hls: "All qualities", hls1: "Stream", file: "Video file", torrent: "Torrent", subs: n => n === 1 ? "1 subtitle" : n + " subtitles", more: n => n === 1 ? "1 more video" : n + " more videos", video: "Video",
+    get: "No app yet? Download it", other: "This device cannot open the app from here yet. Copy the link and paste it into Stream Player.", ios: "There is no app for iPhone and iPad yet. You can copy the link and use it on another device.",
+    bad: "That is no link. Paste one that begins with https:// or magnet:", none: "No video found on this page.", locked: "The videos on this page are protected (DRM), so the app cannot play them.", dash: "This page uses a kind of stream (DASH) that the app does not play.",
+    closed: "This site does not let us read it. If you have the link of the video itself (.m3u8 or .mp4), paste that.", off: "No connection. Check the network and try again.", often: "Too many searches at once. Wait a minute and try again.",
+  },
+  vi: {
+    title: "Mở link trong app", h: "Thấy video hay? Dán link vào đây.", p: "Trang này tìm video có trong trang web rồi mở bằng Stream Player. Không phải cài gì vào trình duyệt nên dùng được cả trên điện thoại.",
+    label: "Link trang web hoặc link video", paste: "Dán", go: "Tìm video", busy: "Đang tìm video…",
+    wh: "Nếu không tìm thấy video", w1: "Có trang phải bấm phát thì mới lộ link video. Gặp trang như vậy, bạn dùng tiện ích của chúng tôi trên máy tính.", w2: "Trang phải đăng nhập mới xem được thì ở đây không tìm được.", w3: "Video bị khoá bản quyền (DRM) thì app không phát được, nên sẽ không hiện ra.",
+    priv: "Để tìm video, máy chủ nhỏ của chúng tôi sẽ mở trang bạn dán vào. Link không bị lưu lại.", privl: "Chính sách quyền riêng tư", home: "Trang chủ", terms: "Điều khoản sử dụng",
+    open: "Mở trong app", copy: "Chép link", copied: "Đã chép", hls: "Đủ các mức chất lượng", hls1: "Luồng phát", file: "File video", torrent: "Torrent", subs: n => n + " phụ đề", more: n => "Còn " + n + " video nữa", video: "Video",
+    get: "Chưa có app? Tải về", other: "Máy này chưa mở app thẳng từ đây được. Bạn chép link rồi dán vào Stream Player nhé.", ios: "Chưa có app cho iPhone và iPad. Bạn có thể chép link để mở trên máy khác.",
+    bad: "Đây không phải là link. Link phải bắt đầu bằng https:// hoặc magnet:", none: "Không tìm thấy video nào trong trang này.", locked: "Video trong trang này bị khoá bản quyền (DRM) nên app không phát được.", dash: "Trang này dùng kiểu phát (DASH) mà app chưa hỗ trợ.",
+    closed: "Trang này không cho đọc từ bên ngoài. Nếu có link của chính video (.m3u8 hoặc .mp4), bạn dán link đó vào nhé.", off: "Không có kết nối. Bạn kiểm tra mạng rồi thử lại nhé.", often: "Tìm nhiều quá rồi. Bạn đợi một phút rồi thử lại nhé.",
+  },
+};
+const $ = s => document.querySelector(s), agent = navigator.userAgent;
+const system = /Android/i.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Macintosh/.test(agent) ? "mac" : "other";
+const saved = () => { try { return localStorage.getItem("lang"); } catch { return null; } };
+let lang, t, state = {}, turn = 0;
+
+function make(tag, text, about = {}) { const e = Object.assign(document.createElement(tag), about); if (text) e.textContent = text; return e; }
+
+function card(video, found, first) {
+  // The subtitles are those of the page, and most likely of its best video.
+  const link = appLink(video.url, found.title, first && video.kind !== "torrent" ? found.subtitles : []);
+  const box = make("section", "", { className: "found" }), acts = make("div", "", { className: "acts" });
+  const facts = [video.kind === "hls" ? (video.all ? t.hls : t.hls1) : t[video.kind], video.height ? video.height + "p" : "", first && found.subtitles.length ? t.subs(found.subtitles.length) : "", /^magnet:/i.test(video.url) ? "" : new URL(video.url).hostname];
+  if (first) box.append(make("h2", found.title || t.video));
+  box.append(make("p", facts.filter(Boolean).join(" · ")), acts);
+  if (system === "android" || system === "mac") acts.append(make("a", t.open, { className: first ? "main" : "quiet", href: openLink(link, system, new URL("./#get", location.href).href) }));
+  const copy = make("button", t.copy, { className: "quiet", type: "button" });
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(link); copy.textContent = t.copied; } catch { prompt(t.copy, link); } };
+  acts.append(copy);
+  return box;
+}
+
+function draw() {
+  const out = $("#answer"), { found, wrong, busy } = state;
+  out.replaceChildren();
+  $("#go").disabled = Boolean(busy); $("#go").textContent = busy ? t.busy : t.go;
+  $("#link").setAttribute("aria-invalid", wrong === "bad");
+  if (wrong) return void out.append(make("p", t[wrong]));
+  if (!found) return;
+  if (!found.videos.length) return void out.append(make("p", found.locked ? t.locked : found.dash ? t.dash : t.none));
+  const [best, ...rest] = found.videos;
+  out.append(card(best, found, true));
+  if (rest.length) { const more = make("details"); more.append(make("summary", t.more(rest.length)), ...rest.map(v => card(v, found, false))); out.append(more); }
+  if (system === "ios" || system === "other") out.append(make("p", t[system], { className: "note" }));
+  if (system !== "ios") out.append(Object.assign(make("p"), { className: "note" })), out.lastChild.append(make("a", t.get, { href: "./#get" }));
+}
+
+function show(next) {
+  lang = next === "vi" ? "vi" : "en"; t = TEXTS[lang];
+  document.documentElement.lang = lang; document.title = t.title + " – Stream Player";
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t[e.dataset.t]);
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  draw();
+}
+
+async function read(url) {
+  const answer = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(15000) });
+  if (!answer.ok) throw new Error("closed");
+  const type = answer.headers.get("content-type") ?? "";
+  return { url: answer.url, type, text: /text|html|json|xml|mpegurl/i.test(type) ? await answer.text() : null };
+}
+
+async function search() {
+  const mine = ++turn, link = readLink($("#link").value);
+  if (!link) { state = { wrong: "bad" }; draw(); $("#link").focus(); return; }
+  state = { busy: true }; draw(); $("#link").blur(); // the keyboard would hide the answer
+  let next;
+  try {
+    // A link to a video itself is known without asking anyone.
+    let asked = false;
+    const found = await findVideos(link, async url => { if (FINDER && !asked) { asked = true; throw new Error("ask"); } return read(url); }).catch(async e => {
+      if (e.message !== "ask") throw e;
+      const answer = await fetch(FINDER, { method: "POST", body: JSON.stringify({ url: link }), signal: AbortSignal.timeout(40000) });
+      if (!answer.ok) throw new Error(answer.status === 429 ? "often" : "closed");
+      return answer.json();
+    });
+    next = { found };
+  } catch (e) { next = { wrong: !navigator.onLine ? "off" : e.message === "often" ? "often" : "closed" }; }
+  if (mine === turn) { state = next; draw(); $("#form").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+}
+
+$("#form").onsubmit = e => { e.preventDefault(); search(); };
+$("#link").addEventListener("paste", () => setTimeout(search));
+if (navigator.clipboard?.readText) {
+  $("#paste").hidden = false;
+  $("#paste").onclick = async () => { try { $("#link").value = readLink(await navigator.clipboard.readText()) ?? ""; search(); } catch { $("#link").focus(); } };
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { try { localStorage.setItem("lang", b.dataset.lang); } catch {} show(b.dataset.lang); });
+show(new URLSearchParams(location.search).get("lang") || saved() || (/^vi/i.test(navigator.language) ? "vi" : "en"));
+</script>
+</body>
+</html>

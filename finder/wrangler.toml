@@ -1,0 +1,13 @@
+name = "stream-player-finder"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+
+# Nothing about the links that people paste is written down.
+[observability]
+enabled = false
+
+# 20 pages a minute for each address.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
