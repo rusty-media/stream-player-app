@@ -266,9 +266,9 @@ footer nav a { padding: 6px 0; }
         <tr><th scope="row" data-t="p1">Sources</th><td data-t="p1v">HTTP(S) links, HLS live and on demand, YouTube, magnet links, .torrent files, local files</td></tr>
         <tr><th scope="row" data-t="p2">Containers</th><td>MP4, MOV, MKV, WebM, MPEG-TS, M2TS, MP3, AAC, FLAC, Ogg, WAV</td></tr>
         <tr><th scope="row" data-t="p3">Picture</th><td data-t="p3v">H.264, H.265/HEVC, VP9, AV1, in 8 and 10 bit, HDR10 and HLG</td></tr>
-        <tr><th scope="row" data-t="p4">Sound</th><td>AAC, AC-3, E-AC-3, MP3, Opus, Vorbis, FLAC, ALAC, PCM</td></tr>
+        <tr><th scope="row" data-t="p4">Sound</th><td>AAC, AC-3, E-AC-3, MP3, Opus, Vorbis, FLAC, ALAC, PCM, <span style="white-space: nowrap">TrueHD, DTS<span class="next" data-since="0.4.1"></span></span></td></tr>
         <tr><th scope="row" data-t="p5">Subtitles</th><td data-t="p5v">SRT, WebVTT, ASS (text only), MP4 text, Blu-ray PGS</td></tr>
-        <tr class="no"><th scope="row" data-t="p6">Not supported</th><td data-t="p6v">Anything with DRM, DTS and TrueHD sound, AVI, WMV, MPEG-2, DivX, RTSP</td></tr>
+        <tr class="no"><th scope="row" data-t="p6">Not supported</th><td data-t="p6v">Anything with DRM, AVI, WMV, MPEG-2, DivX, RTSP</td></tr>
       </tbody></table>
     </section>
   </div>
@@ -351,7 +351,7 @@ const VI = {
   r2h: "Xem tiếp từ chỗ đã dừng", r2p: "Dán link, thả file vào, hoặc mở lại video cũ ở đúng giây đó.",
   r3h: "Cùng trình phát đó trên Android", r3p: "Android 7 trở lên, cầm dọc hay ngang đều được. Có cả phụ đề AI.",
   r4h: "Phụ đề tự động", r4p: "Tải các mô hình bạn cần một lần. Sau đó app tự viết và dịch phụ đề, không cần dịch vụ đám mây.",
-  ph: "Phát được gì, và không phát được gì", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp và xem lại, YouTube, link magnet, file .torrent, file trên máy", p2: "Định dạng file", p3: "Hình", p3v: "H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG", p4: "Tiếng", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ chữ), chữ trong MP4, PGS của Blu-ray", p6: "Không hỗ trợ", p6v: "Mọi thứ có DRM, tiếng DTS và TrueHD, AVI, WMV, MPEG-2, DivX, RTSP",
+  ph: "Phát được gì, và không phát được gì", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp và xem lại, YouTube, link magnet, file .torrent, file trên máy", p2: "Định dạng file", p3: "Hình", p3v: "H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG", p4: "Tiếng", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ chữ), chữ trong MP4, PGS của Blu-ray", p6: "Không hỗ trợ", p6v: "Mọi thứ có DRM, AVI, WMV, MPEG-2, DivX, RTSP",
   gh: "Tải Stream Player", gp: "Miễn phí, không cần tài khoản, không quảng cáo.",
   macp: "Cho máy Mac chip Apple. Mở file rồi kéo app vào Applications.", macq: "macOS báo không kiểm tra được app?", maca: "App chưa được Apple chứng thực. Chạy lệnh này một lần trong Terminal rồi mở lại:", dmac: "Tải cho macOS",
   andp: "Bản thử cho Android 7 trở lên. Android sẽ hỏi bạn có cho phép cài từ trình duyệt không.", andq: "File nhỏ hơn cho từng loại chip", a64: "64-bit, hầu hết điện thoại hiện nay", a32: "32-bit, điện thoại cũ, không có AV1", ax: "Chromebook và máy ảo", dand: "Tải cho Android",

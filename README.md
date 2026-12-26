@@ -51,9 +51,9 @@ xattr -dr com.apple.quarantine "/Applications/Stream Player.app"
 | --- | --- |
 | Containers | MP4, MOV, MKV, WebM, MPEG-TS, M2TS, MP3, AAC, FLAC, Ogg, WAV |
 | Video | H.264, H.265/HEVC, VP9 and AV1, 8 and 10 bit, HDR10 and HLG |
-| Audio | AAC, AC-3, E-AC-3, MP3, Opus, Vorbis, FLAC, ALAC, PCM |
+| Audio | AAC, AC-3, E-AC-3, MP3, Opus, Vorbis, FLAC, ALAC, PCM; from version 0.4.1 also TrueHD and DTS |
 | Subtitles | SRT, WebVTT, ASS (text only), MP4 text, Blu-ray PGS |
-| **Not supported** | DRM, DTS and TrueHD, AVI, WMV, MPEG-2, DivX, RTSP |
+| **Not supported** | DRM, AVI, WMV, MPEG-2, DivX, RTSP |
 
 The decoders are written in Rust; there is no FFmpeg inside. The one for AV1 is open source: [av1-pure](https://github.com/rusty-media/av1-pure).
 
