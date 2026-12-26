@@ -376,44 +376,44 @@ footer nav a { padding: 6px 0; }
 /* ------------------------------------------------------------------ words */
 const REPO = "rusty-media/stream-player-app";
 const VI = {
-  skip: "Đến nội dung", h1: "Dán link. Xem ngay.",
-  lead: "Phát link HLS và MP4, truyền hình trực tiếp, torrent và file của bạn, và viết phụ đề bằng AI. App còn dịch được phụ đề, tất cả ngay trên máy bạn.",
-  get: "Tải về", inside: "Xem bên trong",
-  e0h: "Tháo ra, bên trong toàn là Rust.",
-  e0p: "Phần lớn trình phát giao video cho FFmpeg. App này tự đọc file, tự giải mã hình và tự giữ tiếng khớp hình, bằng mã an toàn bộ nhớ. Cuộn xuống để đi từ lớp sau ra lớp trước.",
-  e1l: "Tấm nền: nguồn", e1h: "Mọi thứ đến theo từng khối", e1p: "Máy chủ web, các máy chia sẻ torrent hay ổ đĩa của bạn đều được đọc qua một bộ đệm gồm các khối 256 KB. Khi tua, app chỉ tải phần còn thiếu.",
-  e2l: "Cuộn phim: định dạng", e2h: "Một cuộn phim, tách thành các track", e2p: "MP4, MKV, WebM, MPEG-TS và HLS được tách thành hình, tiếng và phụ đề. Hình đang chờ không bao giờ làm tiếng bị đói dữ liệu, và ngược lại.",
-  e3l: "Mặt kính: hình", e3h: "H.264, HEVC, VP9 và AV1", e3p: "8 và 10 bit, HDR được đưa về mức màn hình của bạn hiển thị được. Trên Android, chip video xử lý khi có thể, và các bộ giải mã này thay thế nếu chip lỗi.",
-  e4l: "Tam giác: phát", e4h: "Hình đến muộn thì bỏ, đến sớm thì chờ", e4p: "Tốc độ từ 0,5× đến 2× mà giọng không đổi, và chuyển không bị ngắt quãng.",
-  e5l: "Sóng: tiếng", e5h: "Âm thanh giữ nhịp", e5p: "Mỗi khung hình được canh theo đúng lượng âm thanh mà loa đã phát. Nhờ vậy khẩu hình luôn khớp với lời nói.",
-  sh: "Phụ đề AI, tạo ngay trên máy bạn", sp: "App viết phụ đề từ âm thanh và dịch phụ đề có sẵn của video, không cần dịch vụ đám mây. Bạn đọc riêng bản dịch hoặc kèm bản gốc. Các câu ở đoạn đang xem được làm trước, nên bạn không phải chờ cả phim.",
-  f1h: "Phim không có phụ đề?", f1p: "App nghe tiếng của video và viết phụ đề trong lúc phát: tiếng Anh, Trung, Nhật, Hàn và Quảng Đông. Có trên macOS và Android.",
-  f2h: "Không cần mạng", f2p: "Mô hình chỉ tải một lần, 317 MB cho tiếng Anh. Sau đó không có gì rời khỏi máy bạn.",
-  f3h: "Sẽ có thêm ngôn ngữ", f3p: "Hiện app dịch sang tiếng Việt, từ tiếng Anh, Trung, Nhật, Thái và Hàn. Chúng tôi đang tìm thêm model nhỏ mà tốt cho các ngôn ngữ khác.",
-  th: "Tối nay xem gì?", tp: "Bắt đầu bằng một link, hoặc dạo xem. PeerTube, Internet Archive và các bài nói của CCC có sẵn, và bạn có thể thêm danh sách M3U hoặc nguồn JSON của mình.",
-  r1h: "Phim được xem tự do", r1p: "Phim mở trên PeerTube, phim thuộc phạm vi công cộng của Internet Archive, bài giảng và hội thảo.",
-  r2h: "Xem tiếp từ chỗ đã dừng", r2p: "Dán link, thả file vào, hoặc mở lại video cũ ở đúng giây đó.",
-  r3h: "Cùng trình phát đó trên Android", r3p: "Android 7 trở lên, cầm dọc hay ngang đều được. Có cả phụ đề AI.",
-  r4h: "Phụ đề tự động", r4p: "Tải các mô hình bạn cần một lần. Sau đó app tự viết và dịch phụ đề, không cần dịch vụ đám mây.",
-  ph: "Phát được gì, và không phát được gì", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp và xem lại, link magnet, file .torrent, file trên máy", p2: "Định dạng file", p3: "Hình", p3v: "H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG", p4: "Tiếng", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ chữ), chữ trong MP4, PGS của Blu-ray", p6: "Không hỗ trợ", p6v: "Mọi thứ có DRM, AVI, WMV, MPEG-2, DivX, RTSP",
-  xh: "Gặp video hay trên web? Mang vào app.", xp: "Stream Player Link Finder là tiện ích của chúng tôi cho Chrome, Edge và các trình duyệt khác dùng nhân Chromium. Nó nhận ra trang đang phát video nào và chuyển video đó cho app.",
-  x1h: "Nút ngay trên video", x1p: "Trên máy Mac, bấm Mở trong app là video chạy trong Stream Player. Trên hệ máy khác, bạn sao chép link rồi dán vào app.",
-  x2h: "Kèm tiêu đề và phụ đề", x2p: "Phụ đề mà trang đã tải đi cùng trong link, nên app dịch được luôn.",
-  x3h: "Link tốt nhất nằm trên cùng", x3p: "Danh sách xếp link có đủ các mức chất lượng lên đầu, và báo video nào bị khoá bản quyền nên không phát được. Đóng tab là các link được quên.",
-  xg: "Tải tiện ích", xs: "Mã nguồn", xq: "Cách cài", xi1: "Tải file .zip, giải nén và giữ lại thư mục.", xi2: "Mở địa chỉ này và bật Chế độ dành cho nhà phát triển:", xi3: "Chọn Tải tiện ích đã giải nén rồi chọn thư mục đó.",
-  gh: "Tải Stream Player", gp: "Miễn phí, không cần tài khoản, không quảng cáo.",
-  macp: "Cho máy Mac chip Apple. Mở file rồi kéo app vào Applications.", macq: "macOS báo không kiểm tra được app?", maca: "App chưa được Apple chứng thực. Chạy lệnh này một lần trong Terminal rồi mở lại:", dmac: "Tải cho macOS",
-  andp: "Bản thử cho Android 7 trở lên. Android sẽ hỏi bạn có cho phép cài từ trình duyệt không.", andq: "File nhỏ hơn cho từng loại chip", a64: "64-bit, hầu hết điện thoại hiện nay", a32: "32-bit, điện thoại cũ, không có AV1", ax: "Chromebook và máy ảo", dand: "Tải cho Android",
-  winp: "64-bit, chưa ai chạy thử. Chỉ một file, không cần cài.", dwin: "Tải cho Windows", all: "Mọi phiên bản và mã kiểm tra",
-  mh: "Phát triển bởi Tony.H", mp: "Phát triển Stream Player, tiện ích trình duyệt và bộ giải mã AV1.", mg: "rusty-media trên GitHub", mc: "Liên hệ",
-  fm: "Mô hình AI và tác giả", fp: "Chính sách quyền riêng tư", ft: "Điều khoản sử dụng",
-  fi: "Báo lỗi", fe: "Tiện ích Chrome tìm link video", fa: "Bộ giải mã AV1, mã nguồn mở", fl: "Chỉ phát những gì bạn có quyền xem. Stream Player không vượt qua khoá bản quyền và không liên kết với YouTube.", fc: "Phim trong hình:", fd: "các phim mở khác của Blender",
-  shot6: "Demo: một trang web đang phát phim Sintel, danh sách của tiện ích mở ra, và nút Open in app mở phim trong Stream Player với phụ đề tiếng Việt",
-  shot1: "Phim Sintel đang phát trong Stream Player, có dòng tiếng Việt và bản gốc tiếng Anh", shot2: "Các phim mở của Blender trên PeerTube, xếp thành lưới", shot3: "Phim Sintel dừng ở 2:03, có một câu tiếng Anh và tiếng Việt", shot4: "Phim đang phát trên điện thoại Android xoay ngang", shot5: "Phần cài đặt với các mô hình cho phụ đề và dịch",
+  skip: "Đi thẳng tới nội dung", h1: "Dán link vào là xem.",
+  lead: "Xem link HLS, MP4, kênh trực tiếp, torrent hay phim có sẵn trong máy. Phim không có phụ đề thì AI nghe rồi viết cho bạn, có rồi thì dịch. Tất cả chạy ngay trên máy, không phải gửi đi đâu.",
+  get: "Tải về", inside: "Xem bên trong có gì",
+  e0h: "Tháo ra xem, bên trong toàn Rust.",
+  e0p: "Đa số trình phát nhờ FFmpeg lo phần khó. App này tự làm hết: đọc file, giải mã hình, giữ cho tiếng khớp với hình, tất cả viết bằng Rust. Cuộn xuống để xem từng lớp, từ sau ra trước.",
+  e1l: "Tấm lưng: nguồn", e1h: "Phim về tới đâu, đọc tới đó", e1p: "Dù phim nằm trên web, trên torrent hay trong ổ cứng, app đều đọc theo từng khối 256 KB và nhớ lại những khối đã đọc. Bạn tua đi đâu, app chỉ tải thêm đoạn còn thiếu.",
+  e2l: "Cuộn phim: định dạng", e2h: "Một file, tách ra hình, tiếng và chữ", e2p: "MP4, MKV, WebM, MPEG-TS hay HLS đều được tách riêng hình, tiếng và phụ đề. Hình có phải chờ thì tiếng vẫn chạy, và ngược lại.",
+  e3l: "Mặt kính: hình", e3h: "H.264, HEVC, VP9 và AV1", e3p: "Xem được cả 8 bit lẫn 10 bit. Phim HDR được chỉnh lại cho vừa với màn hình của bạn. Trên Android, app dùng chip video của máy, chip không chạy được thì app tự giải mã.",
+  e4l: "Nút phát: nhịp phim", e4h: "Hình tới trễ thì bỏ qua, tới sớm thì đợi", e4p: "Xem chậm 0,5× hay nhanh 2× thì giọng nói vẫn tự nhiên, đổi tốc độ giữa chừng cũng không bị khựng.",
+  e5l: "Sóng âm: tiếng", e5h: "Hình chạy theo tiếng", e5p: "Loa phát tới đâu, hình hiện tới đó. Nhờ vậy lời nói luôn khớp với khẩu hình.",
+  sh: "Phụ đề AI, làm ngay trên máy bạn", sp: "App nghe phim rồi tự viết phụ đề, hoặc dịch phụ đề có sẵn, không cần gửi lên mạng. Bạn có thể chỉ xem bản dịch, hoặc để cả câu gốc bên trên. Đoạn đang xem được làm trước, nên không phải đợi xong cả phim.",
+  f1h: "Phim không có phụ đề?", f1p: "App vừa phát vừa nghe và viết phụ đề cho bạn. Nghe được tiếng Anh, Trung, Nhật, Hàn và Quảng Đông, trên macOS và Android.",
+  f2h: "Không cần mạng", f2p: "Chỉ cần tải model một lần, tiếng Anh nặng 317 MB. Từ đó app nghe và dịch ngay trên máy, lời thoại không gửi cho ai.",
+  f3h: "Sẽ có thêm ngôn ngữ", f3p: "Hiện app dịch từ tiếng Anh, Trung, Nhật, Thái và Hàn sang tiếng Việt. Các ngôn ngữ khác sẽ có khi tìm được model đủ nhẹ và dịch đủ hay.",
+  th: "Tối nay xem gì?", tp: "Có link thì dán vào, chưa có thì lướt thử. App có sẵn PeerTube, Internet Archive và các buổi nói chuyện của CCC. Bạn cũng có thể thêm danh sách M3U hay nguồn JSON của mình.",
+  r1h: "Phim xem miễn phí", r1p: "Phim mở trên PeerTube, phim cũ đã hết bản quyền trên Internet Archive, cùng nhiều bài giảng và buổi nói chuyện.",
+  r2h: "Đang xem dở, mở lại xem tiếp", r2p: "Dán link hoặc kéo file vào là xem. Phim xem dở thì mở lại đúng giây đã dừng.",
+  r3h: "Trên điện thoại Android cũng vậy", r3p: "Chạy từ Android 7 trở lên, cầm dọc hay xoay ngang đều được, và cũng có phụ đề AI.",
+  r4h: "Phụ đề tự động", r4p: "Chọn model bạn cần và tải một lần. Sau đó app tự viết, tự dịch ngay trên máy.",
+  ph: "Phát được gì, chưa phát được gì", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp hoặc xem lại, link magnet, file .torrent, file trong máy", p2: "Định dạng file", p3: "Hình", p3v: "H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG", p4: "Tiếng", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ phần chữ), phụ đề chữ trong MP4, PGS của Blu-ray", p6: "Không phát được", p6v: "Video có khoá DRM, AVI, WMV, MPEG-2, DivX, RTSP",
+  xh: "Thấy video hay trên web? Mở luôn trong app.", xp: "Stream Player Link Finder là tiện ích cho Chrome, Edge và các trình duyệt cùng nhân Chromium. Trang đang phát video nào, tiện ích tìm ra link và chuyển sang app cho bạn.",
+  x1h: "Có nút ngay trên video", x1p: "Dùng Mac thì bấm Mở trong app là xem được ngay. Máy khác thì chép link rồi dán vào app.",
+  x2h: "Mang theo cả phụ đề", x2p: "Tên phim và phụ đề mà trang đã tải được gửi kèm trong link, sang app là dịch được luôn.",
+  x3h: "Link tốt nhất ở trên cùng", x3p: "Link có đủ các mức chất lượng được xếp lên đầu. Video nào bị khoá, không phát được, tiện ích cũng báo cho bạn biết. Đóng tab là danh sách link bị xoá.",
+  xg: "Tải tiện ích", xs: "Mã nguồn", xq: "Cách cài", xi1: "Tải file .zip về, giải nén ra và đừng xoá thư mục đó.", xi2: "Mở địa chỉ này rồi bật Chế độ dành cho nhà phát triển:", xi3: "Bấm Tải tiện ích đã giải nén rồi chọn thư mục vừa giải nén.",
+  gh: "Tải Stream Player", gp: "Miễn phí, không quảng cáo, không cần đăng ký.",
+  macp: "Dành cho Mac chip Apple. Mở file vừa tải rồi kéo app vào Applications.", macq: "macOS không cho mở app?", maca: "Vì app chưa được Apple chứng thực. Bạn chạy lệnh này một lần trong Terminal rồi mở lại:", dmac: "Tải cho macOS",
+  andp: "Bản thử nghiệm, cho Android 7 trở lên. Lúc cài, máy sẽ hỏi bạn có cho phép cài app từ trình duyệt không.", andq: "Cần file nhẹ hơn?", a64: "64-bit, dành cho hầu hết điện thoại bây giờ", a32: "32-bit, dành cho máy đời cũ, không xem được AV1", ax: "dành cho Chromebook và máy ảo", dand: "Tải cho Android",
+  winp: "Bản 64-bit, chưa được chạy thử trên máy thật. Chỉ có một file, mở lên là dùng, không cần cài.", dwin: "Tải cho Windows", all: "Tất cả phiên bản và mã kiểm tra",
+  mh: "Người làm: Tony.H", mp: "Làm Stream Player, tiện ích trình duyệt và bộ giải mã AV1.", mg: "rusty-media trên GitHub", mc: "Liên hệ",
+  fm: "Model AI và tác giả", fp: "Chính sách quyền riêng tư", ft: "Điều khoản sử dụng",
+  fi: "Báo lỗi", fe: "Tiện ích tìm link video cho Chrome", fa: "Bộ giải mã AV1 mã nguồn mở", fl: "Hãy chỉ xem những gì bạn có quyền xem. Stream Player không phá khoá bản quyền và không liên quan tới YouTube.", fc: "Phim trong hình:", fd: "những phim mở khác của Blender",
+  shot6: "Demo: một trang web đang phát phim Sintel, danh sách của tiện ích mở ra, bấm Open in app thì phim chạy trong Stream Player với phụ đề tiếng Việt",
+  shot1: "Phim Sintel đang phát trong Stream Player, phụ đề tiếng Việt đi cùng câu gốc tiếng Anh", shot2: "Danh sách phim mở của Blender trên PeerTube", shot3: "Phim Sintel dừng ở 2:03, phụ đề có cả tiếng Anh và tiếng Việt", shot4: "Phim đang phát trên điện thoại Android xoay ngang", shot5: "Trang cài đặt, chỗ chọn model viết và dịch phụ đề",
 };
 const UI = {
   en: { chapters: { open: "Start", engine: "Inside", subs: "Subtitles", tour: "Tour", ext: "Extension", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", title: document.title },
-  vi: { chapters: { open: "Mở đầu", engine: "Bên trong", subs: "Phụ đề", tour: "Dạo xem", ext: "Tiện ích", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hoạt hình", play: "Phát hoạt hình", seek: "Vị trí trên trang", next: "Bản kế tiếp", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Chưa có trong bản này", title: "Stream Player: trình phát video có phụ đề AI ngay trên máy" },
+  vi: { chapters: { open: "Mở đầu", engine: "Bên trong", subs: "Phụ đề", tour: "Có gì xem", ext: "Tiện ích", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hình động", play: "Chạy hình động", seek: "Vị trí trên trang", next: "Có ở bản sau", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Bản này chưa có", title: "Stream Player: trình phát video có phụ đề AI ngay trên máy" },
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const EN = {};
@@ -651,6 +651,13 @@ function scene() {
     { l: 4, m: w2, z: .14, x: .22, A: col("#3B78E7"), B: col("#69A6FF"), glow: .6, rim: 0 },
   ];
 
+  // The layer of the sound plays music: bars that jump to a beat, and rings that leave the waves.
+  const BARS = 15, bar = mesh(solid(box(.052, .5, .05), .05, .03)), tint = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const bars = Array.from({ length: BARS }, (_, i) => { const c = tint(col("#FB7A1E"), col("#4F8DF7"), i / (BARS - 1)); return { l: 4, m: bar, x: (i - (BARS - 1) / 2) * .18, z: 0, A: c, B: c, glow: .75, rim: 0 }; });
+  const rings = [0, 1, 2].map(i => ({ l: 4, m: w2, x: .22, z: .14, i, A: col("#4F8DF7"), B: col("#7DB4FF"), glow: .8, rim: 0 }));
+  const kick = t => Math.exp(-(t * 1.8 % 1) * 4.5); // 108 beats a minute
+  const level = (i, t) => { const low = 1 - i / (BARS - 1), sing = .5 + .5 * Math.sin(t * (3.1 + i * .37) + i * 1.9) * Math.sin(t * 1.3 + i * .8); return .16 + .95 * (low * low * kick(t) * .75 + (.35 + .5 * (1 - low * .6)) * sing * (.7 + .3 * kick(t + .28))); };
+
   // --- the strip
   const SEG = 420, sv = new Float32Array((SEG + 1) * 4); for (let i = 0; i <= SEG; i++) sv.set([i / SEG * 2 - 1, 0, i / SEG * 2 - 1, 1], i * 4);
   const coil = gl.createVertexArray(); gl.bindVertexArray(coil); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, sv, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -673,7 +680,7 @@ function scene() {
   });
 
   // --- state that follows its target softly
-  const s = { e: 0, shown: 1, get: 0, eng: 0, mx: 0, my: 0, light: [1, 1, 1, 1, 1] }; let mx = 0, my = 0, clock = 0, last = 0, first = true;
+  const s = { e: 0, shown: 1, get: 0, eng: 0, music: 0, mx: 0, my: 0, light: [1, 1, 1, 1, 1] }; let mx = 0, my = 0, clock = 0, last = 0, first = true;
   addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !calm.matches) { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; if (running) wake(); } }, { passive: true });
   const GAP = .96, mix = (a, b, t) => a + (b - a) * t;
 
@@ -683,7 +690,7 @@ function scene() {
     const k = first || calm.matches ? 1 : 1 - Math.exp(-dt * 7); first = false; let rest = 0;
     const follow = (key, to) => { const d = to - s[key]; rest = Math.max(rest, Math.abs(d)); s[key] += d * k; };
     const apart = view.engine * (1 - view.get);
-    follow("eng", apart); follow("get", view.get); follow("shown", view.shown); follow("mx", mx); follow("my", my);
+    follow("eng", apart); follow("get", view.get); follow("shown", view.shown); follow("mx", mx); follow("my", my); follow("music", apart > .5 && view.layer === 4 ? 1 : 0);
     s.light.forEach((v, i) => { const to = apart > .5 && view.layer >= 0 ? (view.layer === i ? [1.6, 1.2, 1.25, 1.1, 1.1][i] : .42) : 1; rest = Math.max(rest, Math.abs(to - v)); s.light[i] += (to - v) * k; });
 
     const dpr = Math.min(devicePixelRatio || 1, innerWidth < 860 ? 1.75 : 2), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
@@ -706,11 +713,18 @@ function scene() {
     gl.uniform1f(u.sweep, -3 + 6 * ((clock / 5.5) % 1));
     const depthOf = l => (l - 2) * GAP * e;
     const part = p => {
-      gl.uniformMatrix4fv(u.M, false, mul(M, move(p.x || 0, p.y || 0, p.z + depthOf(p.l)))); gl.uniform3fv(u.A, p.A); gl.uniform3fv(u.B, p.B);
-      gl.uniform1f(u.glow, p.glow); gl.uniform1f(u.rim, p.rim); gl.uniform1f(u.light, p.glow > .4 ? Math.min(s.light[p.l], 1.1) : s.light[p.l]); gl.uniform1f(u.alpha, fade * (p.glass ? mix(.86, .94, e) : 1));
+      const at = p.on ? mul(p.on, move(p.x, p.y, 0)) : mul(M, move(p.x || 0, p.y || 0, p.z + depthOf(p.l))); gl.uniformMatrix4fv(u.M, false, p.sx ? mul(at, new Float32Array([p.sx,0,0,0, 0,p.sy,0,0, 0,0,1,0, 0,0,0,1])) : at); gl.uniform3fv(u.A, p.A); gl.uniform3fv(u.B, p.B);
+      gl.uniform1f(u.glow, p.glow); gl.uniform1f(u.rim, p.rim); gl.uniform1f(u.light, p.glow > .4 ? Math.min(s.light[p.l], 1.1) : s.light[p.l]); gl.uniform1f(u.alpha, fade * (p.alpha ?? 1) * (p.glass ? mix(.86, .94, e) : 1));
       gl.uniform1f(u.picture, p.vertical ? -1 : p.glass ? e * ready : 0); gl.bindVertexArray(p.m.a); gl.drawElements(gl.TRIANGLES, p.m.n, gl.UNSIGNED_SHORT, 0);
     };
-    PARTS.forEach(part);
+    PARTS.forEach(p => { if (p.m === w1 || p.m === w2) p.sx = p.sy = 1 + (p.m === w1 ? .07 : .13) * s.music * kick(clock); part(p); });
+    if (s.music > .01) {
+      const wide = narrow ? .74 : scale * .98, on = mul(move(narrow ? 0 : Math.min(X + 1.35, halfW - 1.45 * wide), narrow ? -.4 : -2.3, 0), mul(turnX(.12), mul(turnY(-.28 + s.mx * .1), size(wide)))); // a row of its own, under the logo
+      bars.forEach((p, i) => { p.on = on; p.sx = 1; p.sy = Math.max(.02, level(i, clock) * s.music); p.y = p.sy / 2; p.alpha = s.music; part(p); });
+      gl.depthMask(false);
+      for (const p of rings) { const out = (clock * .6 + p.i / 3) % 1; p.sx = p.sy = 1.1 + out * 1.3; p.alpha = (1 - out) ** 1.6 * .75 * s.music; part(p); }
+      gl.depthMask(true);
+    }
 
     // the film runs around the logo at the start and at the end, and leaves while it is taken apart
     const near = fade * (1 - smooth(e * 1.5));
@@ -726,7 +740,7 @@ function scene() {
     // light
     let n = 0; const spot = (x, y, z, r, c, a) => sd.set([x, y, z, r, c[0], c[1], c[2], a], 8 * n++);
     const orange = [1, .42, .08], blue = [.2, .48, 1];
-    spot(-.4, 0, .3 + depthOf(3), 2.5, orange, .34 * s.light[3] * fade); spot(.62, 0, .3 + depthOf(4), 1.7, blue, .3 * s.light[4] * fade);
+    spot(-.4, 0, .3 + depthOf(3), 2.5, orange, .34 * s.light[3] * fade); spot(.62, 0, .3 + depthOf(4), 1.7 + 1.1 * s.music * kick(clock), blue, (.3 + .22 * s.music * kick(clock)) * s.light[4] * fade);
     if (e > .02) for (const [a, b, c, d] of seeds) { // packets from the back plate to the front
       const z = ((c + clock * (.05 + d * .07)) % 1); const spread = 1 - .35 * z;
       spot(a * .9 * spread, b * .5 * spread, mix(-2.3, 2.6, z) * GAP * e, .03 + d * .05, a < .1 ? orange : blue, Math.sin(z * Math.PI) * .95 * e * fade);
