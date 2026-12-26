@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stream Player: video player with local AI subtitles</title>
-<meta name="description" content="Video player for macOS and Android with AI subtitles that are made on your own device. Plays web links, live streams, YouTube, torrents and files.">
+<meta name="description" content="Video player for macOS and Android with AI subtitles that are made on your own device. Plays HLS and MP4 links, live streams, torrents and files.">
 <meta name="theme-color" content="#07080C">
 <meta property="og:title" content="Stream Player">
-<meta property="og:description" content="Video player with AI subtitles, made on your own device. Web links, live streams, YouTube, torrents and files.">
+<meta property="og:description" content="Video player with AI subtitles, made on your own device. HLS and MP4 links, live streams, torrents and files.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rusty-media.github.io/stream-player-app/">
 <meta property="og:image" content="https://rusty-media.github.io/stream-player-app/images/player.jpg">
@@ -201,7 +201,7 @@ footer nav a { padding: 6px 0; }
   <section class="hero" data-chapter="open" id="open">
     <div>
       <h1 data-t="h1">Paste a link. It plays.</h1>
-      <p data-t="lead">Streams web videos, live streams, YouTube, torrents and your own files, and writes AI subtitles for them. It can translate subtitles too, all on your own device.</p>
+      <p data-t="lead">Plays HLS and MP4 links, live streams, torrents and your own files, and writes AI subtitles for them. It can translate subtitles too, all on your own device.</p>
       <div class="row">
         <a class="btn" id="main-get" href="#get" data-t="get">Download</a>
         <a class="btn quiet" href="#engine" data-t="inside">Look inside</a>
@@ -258,13 +258,13 @@ footer nav a { padding: 6px 0; }
     </section>
 
     <section class="wide" data-chapter="tour" id="tour">
-      <div class="head"><h2 data-t="th">What is on tonight?</h2><p data-t="tp">Start with a link, or browse. YouTube, PeerTube, the Internet Archive and recordings of the CCC are built in, and you can add your own M3U list or JSON source.</p></div>
+      <div class="head"><h2 data-t="th">What is on tonight?</h2><p data-t="tp">Start with a link, or browse. PeerTube, the Internet Archive and recordings of the CCC are built in, and you can add your own M3U list or JSON source.</p></div>
       <div class="reel">
         <figure><img loading="lazy" src="images/browse.jpg" width="1400" height="878" alt="Open films by Blender on PeerTube, in a grid" data-alt="shot2">
           <figcaption><b data-t="r1h">Films that are free to watch</b><span data-t="r1p">Open movies on PeerTube, public-domain films of the Internet Archive, lectures and talks.</span></figcaption></figure>
-        <figure><img loading="lazy" src="images/home.png" width="1400" height="878" alt="Start page with a field for links, the platforms and the videos to continue" data-alt="shot3">
+        <figure><img loading="lazy" src="images/bilingual.jpg" width="1400" height="878" alt="Sintel paused at 2:03, with a line in English and in Vietnamese" data-alt="shot3">
           <figcaption><b data-t="r2h">Goes on where you stopped</b><span data-t="r2p">Paste, drop a file, or pick up an earlier video at the same second.</span></figcaption></figure>
-        <figure class="phone"><img loading="lazy" src="images/android-home.png" width="540" height="1200" alt="Start page on an Android phone" data-alt="shot4">
+        <figure><img loading="lazy" src="images/android-player.jpg" width="1400" height="630" alt="A film playing on an Android phone held sideways" data-alt="shot4">
           <figcaption><b data-t="r3h">The same player on Android</b><span data-t="r3p">Android 7 or newer, upright and sideways. With AI subtitles, too.</span></figcaption></figure>
         <figure><img loading="lazy" src="images/ai-models.jpg" width="1200" height="792" alt="Settings with the models for subtitles and translation" data-alt="shot5">
           <figcaption><b data-t="r4h">Automatic subtitles</b><span data-t="r4p">Download the models you need once. Then the app writes and translates subtitles without a cloud service.</span></figcaption></figure>
@@ -294,7 +294,7 @@ footer nav a { padding: 6px 0; }
     <section class="wide" data-chapter="plays" id="plays">
       <div class="head"><h2 data-t="ph">What it plays, and what it does not</h2></div>
       <table class="plays"><tbody>
-        <tr><th scope="row" data-t="p1">Sources</th><td data-t="p1v">HTTP(S) links, HLS live and on demand, YouTube, magnet links, .torrent files, local files</td></tr>
+        <tr><th scope="row" data-t="p1">Sources</th><td data-t="p1v">HTTP(S) links, HLS live and on demand, magnet links, .torrent files, local files</td></tr>
         <tr><th scope="row" data-t="p2">Containers</th><td>MP4, MOV, MKV, WebM, MPEG-TS, M2TS, MP3, AAC, FLAC, Ogg, WAV</td></tr>
         <tr><th scope="row" data-t="p3">Picture</th><td data-t="p3v">H.264, H.265/HEVC, VP9, AV1, in 8 and 10 bit, HDR10 and HLG</td></tr>
         <tr><th scope="row" data-t="p4">Sound</th><td>AAC, AC-3, E-AC-3, MP3, Opus, Vorbis, FLAC, ALAC, PCM, <span style="white-space: nowrap">TrueHD, DTS<span class="next" data-since="0.4.1"></span></span></td></tr>
@@ -363,7 +363,7 @@ footer nav a { padding: 6px 0; }
 const REPO = "rusty-media/stream-player-app";
 const VI = {
   skip: "Đến nội dung", h1: "Dán link. Xem ngay.",
-  lead: "Stream video trên web, truyền hình trực tiếp, YouTube, torrent và file của bạn, và viết phụ đề bằng AI. App còn dịch được phụ đề, tất cả ngay trên máy bạn.",
+  lead: "Phát link HLS và MP4, truyền hình trực tiếp, torrent và file của bạn, và viết phụ đề bằng AI. App còn dịch được phụ đề, tất cả ngay trên máy bạn.",
   get: "Tải về", inside: "Xem bên trong",
   e0h: "Tháo ra, bên trong toàn là Rust.",
   e0p: "Phần lớn trình phát giao video cho FFmpeg. App này tự đọc file, tự giải mã hình và tự giữ tiếng khớp hình, bằng mã an toàn bộ nhớ. Cuộn xuống để đi từ lớp sau ra lớp trước.",
@@ -376,12 +376,12 @@ const VI = {
   f1h: "Phim không có phụ đề?", f1p: "App nghe tiếng của video và viết phụ đề trong lúc phát: tiếng Anh, Trung, Nhật, Hàn và Quảng Đông. Có trên macOS và Android.",
   f2h: "Không cần mạng", f2p: "Mô hình chỉ tải một lần, 317 MB cho tiếng Anh. Sau đó không có gì rời khỏi máy bạn.",
   f3h: "Sẽ có thêm ngôn ngữ", f3p: "Hiện app dịch sang tiếng Việt, từ tiếng Anh, Trung, Nhật, Thái và Hàn. Chúng tôi đang tìm thêm model nhỏ mà tốt cho các ngôn ngữ khác.",
-  th: "Tối nay xem gì?", tp: "Bắt đầu bằng một link, hoặc dạo xem. YouTube, PeerTube, Internet Archive và các bài nói của CCC có sẵn, và bạn có thể thêm danh sách M3U hoặc nguồn JSON của mình.",
+  th: "Tối nay xem gì?", tp: "Bắt đầu bằng một link, hoặc dạo xem. PeerTube, Internet Archive và các bài nói của CCC có sẵn, và bạn có thể thêm danh sách M3U hoặc nguồn JSON của mình.",
   r1h: "Phim được xem tự do", r1p: "Phim mở trên PeerTube, phim thuộc phạm vi công cộng của Internet Archive, bài giảng và hội thảo.",
   r2h: "Xem tiếp từ chỗ đã dừng", r2p: "Dán link, thả file vào, hoặc mở lại video cũ ở đúng giây đó.",
   r3h: "Cùng trình phát đó trên Android", r3p: "Android 7 trở lên, cầm dọc hay ngang đều được. Có cả phụ đề AI.",
   r4h: "Phụ đề tự động", r4p: "Tải các mô hình bạn cần một lần. Sau đó app tự viết và dịch phụ đề, không cần dịch vụ đám mây.",
-  ph: "Phát được gì, và không phát được gì", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp và xem lại, YouTube, link magnet, file .torrent, file trên máy", p2: "Định dạng file", p3: "Hình", p3v: "H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG", p4: "Tiếng", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ chữ), chữ trong MP4, PGS của Blu-ray", p6: "Không hỗ trợ", p6v: "Mọi thứ có DRM, AVI, WMV, MPEG-2, DivX, RTSP",
+  ph: "Phát được gì, và không phát được gì", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp và xem lại, link magnet, file .torrent, file trên máy", p2: "Định dạng file", p3: "Hình", p3v: "H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG", p4: "Tiếng", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ chữ), chữ trong MP4, PGS của Blu-ray", p6: "Không hỗ trợ", p6v: "Mọi thứ có DRM, AVI, WMV, MPEG-2, DivX, RTSP",
   xh: "Gặp video hay trên web? Mang vào app.", xp: "Stream Player Link Finder là tiện ích của chúng tôi cho Chrome, Edge và các trình duyệt khác dùng nhân Chromium. Nó nhận ra trang đang phát video nào và chuyển video đó cho app.",
   x1h: "Nút ngay trên video", x1p: "Trên máy Mac, bấm Mở trong app là video chạy trong Stream Player. Trên hệ máy khác, bạn sao chép link rồi dán vào app.",
   x2h: "Kèm tiêu đề và phụ đề", x2p: "Phụ đề mà trang đã tải đi cùng trong link, nên app dịch được luôn.",
@@ -395,7 +395,7 @@ const VI = {
   fm: "Mô hình AI và tác giả", fp: "Chính sách quyền riêng tư", ft: "Điều khoản sử dụng",
   fi: "Báo lỗi", fe: "Tiện ích Chrome tìm link video", fa: "Bộ giải mã AV1, mã nguồn mở", fl: "Chỉ phát những gì bạn có quyền xem. Stream Player không vượt qua khoá bản quyền và không liên kết với YouTube.", fc: "Phim trong hình:", fd: "các phim mở khác của Blender",
   shot6: "Demo: một trang web đang phát phim Sintel, danh sách của tiện ích mở ra, và nút Open in app mở phim trong Stream Player với phụ đề tiếng Việt",
-  shot1: "Phim Sintel đang phát trong Stream Player, có dòng tiếng Việt và bản gốc tiếng Anh", shot2: "Các phim mở của Blender trên PeerTube, xếp thành lưới", shot3: "Trang chủ với ô dán link, các nền tảng và video đang xem dở", shot4: "Trang chủ trên điện thoại Android", shot5: "Phần cài đặt với các mô hình cho phụ đề và dịch",
+  shot1: "Phim Sintel đang phát trong Stream Player, có dòng tiếng Việt và bản gốc tiếng Anh", shot2: "Các phim mở của Blender trên PeerTube, xếp thành lưới", shot3: "Phim Sintel dừng ở 2:03, có một câu tiếng Anh và tiếng Việt", shot4: "Phim đang phát trên điện thoại Android xoay ngang", shot5: "Phần cài đặt với các mô hình cho phụ đề và dịch",
 };
 const UI = {
   en: { chapters: { open: "Start", engine: "Inside", subs: "Subtitles", tour: "Tour", ext: "Extension", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", title: document.title },
@@ -645,7 +645,7 @@ function scene() {
   // --- pictures of the app on the film: six in one texture
   const W = 768, H = 482, sheet = document.createElement("canvas"); sheet.width = W * 3; sheet.height = H * 2;
   const tex = gl.createTexture(); let ready = 0; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([19, 23, 34, 255]));
-  Promise.all(["player.jpg", "browse.jpg", "home.png", "bilingual.jpg", "ai-models.jpg", "android-player.jpg"].map((f, i) => new Promise(done => {
+  Promise.all(["player.jpg", "browse.jpg", "extension.png", "bilingual.jpg", "ai-models.jpg", "android-player.jpg"].map((f, i) => new Promise(done => {
     const im = new Image(); im.onerror = done; im.onload = () => {
       const s = Math.max(W / im.width, H / im.height), w = W / s, h = H / s;
       sheet.getContext("2d").drawImage(im, (im.width - w) / 2, (im.height - h) / 2, w, h, i % 3 * W, (i / 3 | 0) * H, W, H); done(); }; im.src = "images/" + f;
