@@ -52,7 +52,7 @@ p { text-wrap: pretty; color: var(--text-2); max-width: 62ch; }
 
 /* It lies on the page, behind the opening or the download, and scrolls with it. */
 #stage { position: absolute; left: 0; top: 0; width: 100%; height: 100svh; z-index: 0; pointer-events: none; -webkit-mask: linear-gradient(#000 82%, transparent); mask: linear-gradient(#000 82%, transparent); }
-#stage.end { -webkit-mask: linear-gradient(transparent, #000 14%, #000 82%, transparent); mask: linear-gradient(transparent, #000 14%, #000 82%, transparent); }
+#stage.end { height: 100svh; -webkit-mask: linear-gradient(transparent, #000 14%, #000 82%, transparent); mask: linear-gradient(transparent, #000 14%, #000 82%, transparent); }
 main, footer { position: relative; z-index: 1; }
 
 header { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 18px var(--gutter) 40px; background: linear-gradient(#07080CF2 40%, transparent); }
@@ -66,10 +66,12 @@ header .ext:hover { color: var(--text); }
 .lang button:focus-visible { outline: 2px solid var(--sky); outline-offset: -3px; border-radius: 11px; }
 
 /* ---- opening ---- */
-.hero { min-height: 100svh; display: grid; align-items: center; padding: 100px var(--gutter) calc(var(--hud) + 30px); }
-.hero > div { max-width: 560px; }
-h1 { font-size: clamp(46px, 6.6vw, 92px); letter-spacing: -.035em; line-height: 1; }
-.hero p { font-size: 19px; margin: 24px 0 32px; max-width: 46ch; }
+/* The words stand over the horizon of a globe that is wound from film; it needs the room below them. */
+.hero { padding: clamp(104px, 15svh, 168px) var(--gutter) clamp(400px, 46vw, 780px); text-align: center; }
+.hero > div { display: grid; justify-items: center; }
+h1 { font-size: clamp(54px, 8.9vw, 148px); letter-spacing: -.045em; line-height: 1; }
+.hero p { font-size: clamp(18px, 1.5vw, 21px); margin: clamp(18px, 2.6svh, 28px) 0 clamp(22px, 3.4svh, 34px); max-width: 56ch; text-wrap: balance; }
+.hero .small { font-size: 14.5px; margin: 14px 0 0; }
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 14px; font-weight: 600; text-decoration: none; background: var(--accent); color: var(--bg); transition: background .15s, transform .15s; }
 .btn:hover { background: var(--accent-hover); color: var(--bg); }
 .btn:active { transform: scale(.98); }
@@ -79,12 +81,17 @@ h1 { font-size: clamp(46px, 6.6vw, 92px); letter-spacing: -.035em; line-height: 
 .small { font-size: 14.5px; color: var(--muted); margin-top: 16px !important; }
 
 /* ---- what it can do ---- */
-.engine { position: relative; padding: 60px var(--gutter); }
-.pin { display: grid; gap: clamp(88px, 15svh, 150px); }
-.engine .step { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.75fr); gap: clamp(32px, 4.5vw, 80px); align-items: center; }
-.step img { display: block; width: 100%; height: auto; max-height: 68svh; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 30px 80px #000A, 0 0 90px #F9731614; }
+.engine { position: relative; padding: 0 var(--gutter) 40px; }
+.pin { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 1.7vw, 26px); }
+.engine .step { display: grid; align-content: space-between; gap: clamp(26px, 3vw, 44px); padding: clamp(24px, 3vw, 46px); padding-bottom: clamp(14px, 1.7vw, 26px); border-radius: 28px;
+  background: radial-gradient(90% 70% at var(--x, 0%) 0%, var(--glow, #F9731621), transparent), var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.engine .step:nth-child(odd) { --x: 100%; --glow: #3B82F621; }
+.engine .step:first-child { grid-column: 1 / -1; --x: 50%; --glow: #F973162E; justify-items: center; text-align: center; padding-top: clamp(36px, 5vw, 76px); }
+.engine .step:first-child img { max-width: 1060px; }
+.step img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 24px 60px #000A; background: #000; }
 .engine .step p { margin-top: 16px; }
-.engine .step :is(h2, h3) { font-size: clamp(30px, 3.3vw, 48px); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
+.engine .step h2 { font-size: clamp(36px, 5vw, 76px); font-weight: 300; }
+.engine .step h3 { font-size: clamp(27px, 2.7vw, 42px); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
 .layer { font-weight: 500; font-size: 16px; color: var(--accent-hover); margin-bottom: 12px; display: block; }
 
 
@@ -166,16 +173,13 @@ footer nav a { padding: 6px 0; }
 .hud input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
 
 .flat #stage { display: none; }
-.flat .hero { background: radial-gradient(circle at 78% 45%, #F9731626, transparent 40%), url(images/icon.png) 82% 45%/300px no-repeat; }
+.flat .hero { background: radial-gradient(circle at 50% 78%, #F9731633, transparent 45%), url(images/icon.png) 50% 82%/clamp(200px, 22vw, 320px) no-repeat; }
 .flat .get { padding-top: 110px; }
 
 @media (max-width: 860px) {
-  .hero { align-items: end; }
-  .hero > div { margin: 0 calc(var(--gutter) * -1); padding: 56px var(--gutter) 0; background: linear-gradient(transparent, #07080CE0 70px, #07080CE0 85%, transparent); }
+  .hero { padding-top: 112px; padding-bottom: 122vw; } .hero .row { justify-content: center; }
   .file.yours { order: -1; }
-  .hero p { font-size: 17.5px; margin: 16px 0 22px; }
-  .flat .hero { background-position: center, 50% 110px; background-size: auto, 200px; }
-  .engine .step { grid-template-columns: 1fr; gap: 28px; } .step img { order: -1; }
+  .pin { grid-template-columns: 1fr; } .engine { padding-inline: 14px; } .engine .step { border-radius: 22px; padding: 26px 14px 14px; } .engine .say { padding-inline: 8px; }
   .engine .step p { font-size: 16px; }
   section.wide { padding-top: 76px; }
   .maker { align-items: flex-start; }
@@ -209,7 +213,7 @@ footer nav a { padding: 6px 0; }
   <section class="hero" data-chapter="open" id="open">
     <div>
       <h1 data-t="h1">Watch the whole world</h1>
-      <p data-t="lead">Paste a link and it plays: films, live channels, torrents or your own files. If there are no subtitles, AI writes them, and it translates those that there are. All on your own device.</p>
+      <p data-t="lead">Paste a link and it plays: films, live channels, torrents or your own files. No subtitles? AI writes and translates them, right on your device.</p>
       <div class="row">
         <a class="btn" id="main-get" href="#get" data-t="get">Download</a>
         <a class="btn quiet" href="#engine" data-t="inside">What it can do</a>
@@ -386,7 +390,7 @@ footer nav a { padding: 6px 0; }
 const REPO = "rusty-media/stream-player-app";
 const VI = {
   skip: "Đi thẳng tới nội dung", h1: "Xem được cả thế giới",
-  lead: "Dán link vào là xem: phim, kênh trực tiếp, torrent hay file có sẵn trong máy. Phim không có phụ đề thì AI nghe rồi viết cho bạn, có rồi thì dịch. Tất cả chạy ngay trên máy, không phải gửi đi đâu.",
+  lead: "Dán link vào là xem: phim, kênh trực tiếp, torrent hay file trong máy. Thiếu phụ đề thì AI viết và dịch cho bạn, ngay trên máy.",
   get: "Tải về", inside: "App làm được gì",
   f1: "Dán link phim vào app là phim chạy",
   e1l: "Mở phim", e1h: "Dán link là xem ngay", e1p: "Kéo file vào, mở torrent hay kênh trực tiếp cũng vậy. Không phải cài thêm gì.",
@@ -474,7 +478,7 @@ fetch("latest.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.
 /* ----------------------------------------------- scroll position = playhead */
 const chapters = $$("[data-chapter]"), steps = $$(".step"), seek = $("#seek");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-let atEnd = false, seen = true, seeking = false; // where the scene lies, and whether it is on the screen
+let atEnd = false, seen = true, horizon = 0, seeking = false; // where the scene lies, and whether it is on the screen
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => (x = clamp(x), x * x * (3 - 2 * x));
 function scrolled() {
   const y = scrollY, h = innerHeight, max = document.documentElement.scrollHeight - h, p = max > 0 ? y / max : 0;
@@ -485,28 +489,29 @@ function scrolled() {
   const name = UI[lang].chapters[now.dataset.chapter];
   if ($("#chapter").textContent !== name) $("#chapter").textContent = name;
   seek.setAttribute("aria-valuetext", name);
-  // Of the filmed features, the one nearest to the middle plays.
-  const inside = $(".engine").getBoundingClientRect(), near = inside.top < h * 1.5 && inside.bottom > 0;
-  const off = films.all.map(v => { const r = v.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - h / 2); }), at = off.indexOf(Math.min(...off));
-  if (near !== films.near || at !== films.at) { films.near = near; films.at = at; roll(); }
+  // The filmed features whose middle is on the screen move.
+  const on = films.all.map(v => { const r = v.getBoundingClientRect(), m = r.top + r.height / 2; return m > 0 && m < h; });
+  if (on.join() !== films.on.join()) { films.on = on; roll(); }
   const end = $(".get").getBoundingClientRect().top, stage = $("#stage");
-  atEnd = end < h; stage.classList.toggle("end", atEnd); stage.style.top = (atEnd ? Math.round(end + y) : 0) + "px";
-  seen = atEnd ? end > -h : y < h;
+  const hero = $(".hero").offsetHeight;
+  atEnd = end < h; stage.classList.toggle("end", atEnd); stage.style.top = (atEnd ? Math.round(end + y) : 0) + "px"; stage.style.height = atEnd ? "" : hero + "px";
+  seen = atEnd ? end > -h : y < hero; horizon = $(".hero > div").getBoundingClientRect().bottom + y;
   wake();
 }
 addEventListener("scroll", scrolled, { passive: true }); addEventListener("resize", scrolled); addEventListener("load", scrolled);
 seek.addEventListener("input", () => { seeking = true; scrollTo({ top: seek.value / 1000 * (document.documentElement.scrollHeight - innerHeight), behavior: "instant" }); });
 addEventListener("pointerup", () => seeking = false); seek.addEventListener("change", () => seeking = false);
-// The filmed features: only the one that is seen moves, and the next one is loaded before it is needed. They are
+// The filmed features: only those that are seen move, and the next one is loaded before it is needed. They are
 // moving pictures and not videos, so that tools which look for videos on a page leave them alone.
-const films = { near: false, at: 0, all: $$(".step img"), ahead: new Image() };
+const films = { on: [], all: $$(".step img"), ahead: new Image() };
 function roll() {
-  const moving = films.near && running && !calm.matches, file = i => `images/demo-${films.all[i].dataset.demo}-${lang}`;
+  const moving = running && !calm.matches, file = i => `images/demo-${films.all[i].dataset.demo}-${lang}`;
   films.all.forEach((v, i) => {
-    const src = file(i) + (moving && i === films.at ? ".webp" : ".jpg");
+    const src = file(i) + (moving && films.on[i] ? ".webp" : ".jpg");
     if (v.getAttribute("src") !== src) v.src = src;
   });
-  if (moving && films.at + 1 < films.all.length) films.ahead.src = file(films.at + 1) + ".webp";
+  const next = films.on.lastIndexOf(true) + 1;
+  if (moving && next && next < films.all.length) films.ahead.src = file(next) + ".webp";
 }
 // A picture that moves: it rests with the page, and for people who asked for less motion.
 function demos() {
@@ -644,6 +649,52 @@ function scene() {
       float far = smoothstep(4., 13., distance(eye, w)); c *= (front ? 1. : .62) * mix(1., .22, far);
       o = vec4(c, 1.) * end * alpha;
     }`);
+  // The globe: a ball wound from strips of film that run round it, every other one the other way. One flat sheet is
+  // drawn, and each point of it looks for the ball: first the near side, and the far side through holes and gaps.
+  const globe = program(`
+    layout(location=0) in vec2 at; void main() { gl_Position = vec4(at.x * 2., at.y * 4. - 1., 0., 1.); }`, `
+    uniform sampler2D film; uniform vec2 mid; uniform float R, clock, ready, bands; uniform mat3 tilt; out vec4 o;
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+    float rr(vec2 p, vec2 b, float r) { p = abs(p) - b + r; return length(max(p, 0.)) + min(max(p.x, p.y), 0.) - r; }
+    vec4 strip(vec3 n, float px, float back) { // px: size of a point of the screen on the ball
+      float H = 3.14159265 / bands, lat = asin(clamp(n.y, -1., 1.)), k = floor(lat / H), mid = (k + .5) * H;
+      float v = lat / H - k - .5, way = mod(k, 2.) * 2. - 1., ring = max(cos(mid), .05);
+      float count = max(floor(6.2831853 * ring / (H * 1.34) + .5), 3.), len = 6.2831853 / count; // frames in this strip
+      float lon = atan(n.x, n.z) + way * clock * (.045 + .02 * hash(vec2(k, 3.))) + k * 1.7;
+      float x = lon / len, id = floor(x), u = fract(x) - .5, w = len * ring / H; // all in heights of a strip
+      vec2 q = vec2(u * w, v); float e = px / H;
+      float edge = abs(v) - .465, holes = floor(w * 6. + .5);
+      float hole = rr(vec2((fract(x * holes) - .5) * w / holes, abs(v) - .405), vec2(.043, .028), .013);
+      float solid = smoothstep(e, -e, edge) * smoothstep(-e, e, hole);
+      vec2 half_ = vec2(w * .5 - .035, .335); float pic = rr(q, half_, .03);
+      float pick = mod(floor(hash(vec2(k, 5.)) * 12.) + mod(id, count) * 5., 12.);
+      vec2 uv = vec2(q.x / (half_.x * 2.) + .5, .5 - q.y / (half_.y * 2.)); if (back > .5) uv.x = 1. - uv.x;
+      uv = clamp((uv - .5) * vec2(min(1., half_.x / half_.y / 1.7778), 1.) + .5, .006, .994);
+      float lod = log2(max(px / H / (half_.y * 2.) * 180., 1.));
+      vec3 shot = textureLod(film, (vec2(mod(pick, 4.), floor(pick / 4.)) + uv) / vec2(4., 3.), min(lod, 4.)).rgb;
+      float lit = .5 + .5 * sin(clock * (.25 + .3 * hash(vec2(id, k + 9.))) + 6.28 * hash(vec2(k, id))); // lights in the windows
+      shot *= mix(.5, 1.22, smoothstep(.1, .75, lit));
+      vec3 base = vec3(.062, .075, .118), c = mix(base, mix(base * 1.4, shot, ready), smoothstep(e, -e, pic));
+      vec3 warm = vec3(1., .48, .13), cool = vec3(.32, .58, 1.);
+      c += mix(warm, cool, mod(k, 2.)) * smoothstep(.03, 0., abs(edge + .012)) * .5;
+      return vec4(c, 1.) * solid;
+    }
+    void main() {
+      vec2 p = (gl_FragCoord.xy - mid) / R; float d = length(p), px = 1. / R;
+      vec3 side = mix(vec3(1., .43, .1), vec3(.23, .5, 1.), smoothstep(-.75, .75, p.x)), c = vec3(0.); float a = 0.;
+      if (d < 1.) {
+        float z = sqrt(1. - d * d), g = px / max(z, .12);
+        vec4 near = strip(tilt * vec3(p, z), g, 0.), far = near.a < .999 ? strip(tilt * vec3(p, -z), g, 1.) : vec4(0.);
+        float light = .42 + .62 * z + .25 * clamp(p.y, 0., 1.);
+        c = near.rgb * light; vec3 deep = vec3(.012, .015, .026) + far.rgb * .2 * (1. - z * .6) + side * .05 * (1. - z);
+        c += deep * (1. - near.a);
+        c += side * (pow(1. - z, 3.) * .95 + pow(1. - z, 7.) * .3) * smoothstep(-.5, .55, p.y);
+        a = smoothstep(0., px * 2.5, 1. - d); c *= a;
+      }
+      float out_ = max(d - 1., 0.); // the air around it
+      vec3 air = side * (exp(-out_ * 42.) * .85 + exp(-out_ * 6.) * .32) * smoothstep(-.35, .75, p.y / max(d, .001)) * (1. - a);
+      o = vec4(min(c + air, 1.), max(a, max(air.r, max(air.g, air.b)))); // colour without cover would be cut off
+    }`);
   // Light: soft round spots that are added, for the glow and for the data running through the layers.
   const spots = program(`
     layout(location=0) in vec4 p; layout(location=1) in vec4 c; uniform mat4 VP, M; uniform float px; out vec4 col;
@@ -679,12 +730,17 @@ function scene() {
   const dots = gl.createVertexArray(), dotData = gl.createBuffer(); gl.bindVertexArray(dots); gl.bindBuffer(gl.ARRAY_BUFFER, dotData); gl.bufferData(gl.ARRAY_BUFFER, sd.byteLength, gl.DYNAMIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 32, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 16);
 
+  // --- the films on the globe: twelve in one sheet, 320 x 180 each
+  const worldTex = gl.createTexture(); let worldReady = 0, since = 0; gl.bindTexture(gl.TEXTURE_2D, worldTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([19, 23, 34, 255]));
+  const world = new Image(); world.onload = () => { try { gl.bindTexture(gl.TEXTURE_2D, worldTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, world); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); worldReady = 1; wake(); } catch {} }; world.src = "images/globe.jpg";
+
   // --- pictures of the app on the film: six in one texture
   const W = 768, H = 482, sheet = document.createElement("canvas"); sheet.width = W * 3; sheet.height = H * 2;
   const tex = gl.createTexture(); let ready = 0; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([19, 23, 34, 255]));
   // film.jpg is these six in a small sheet, 384 x 241 each: make it anew when one of them changes.
   const sheetFile = lite ? ["film.jpg"] : ["player.jpg", "browse.jpg", "extension.png", "bilingual.jpg", "ai-models.jpg", "android-player.jpg"];
-  Promise.all(sheetFile.map((f, i) => new Promise(done => {
+  const pictures = () => Promise.all(sheetFile.map((f, i) => new Promise(done => {
     const im = new Image(); im.onerror = done; im.onload = () => {
       if (lite) { sheet.width = im.width; sheet.height = im.height; sheet.getContext("2d").drawImage(im, 0, 0); return done(); }
       const s = Math.max(W / im.width, H / im.height), w = W / s, h = H / s;
@@ -693,32 +749,42 @@ function scene() {
     try { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const e = gl.getExtension("EXT_texture_filter_anisotropic"); if (e) gl.texParameterf(gl.TEXTURE_2D, e.TEXTURE_MAX_ANISOTROPY_EXT, 8);
       ready = 1; wake(); } catch {} // opened from the disk, a browser keeps pictures out of a texture
-  });
+  }), asked = { is: false };
 
   // --- state that follows its target softly
   const s = { mx: 0, my: 0 }; let mx = 0, my = 0, clock = 0, last = 0, first = true, resting = false, late = 0, sharp = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
   addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !calm.matches) { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; if (running) wake(); } }, { passive: true });
-  const mix = (a, b, t) => a + (b - a) * t;
 
   draw = t => {
     frame = 0; if (!seen) return; // nothing to draw until the next scroll
     const gap = t - last, moving = running && !calm.matches && !document.hidden;
-    if (lite && resting && moving && gap < 30) return wake();
-    if (gap < 200) { late += ((gap > (lite && resting ? 48 : 26) ? 1 : 0) - late) * .03; if (late > .6 && sharp > 1) { sharp -= .25; late = 0; } }
+    const slow = resting && (lite || !atEnd); // half the frames are enough for the globe, which turns slowly
+    if (slow && moving && gap < 30) return wake();
+    if (gap < 200) { late += ((gap > (slow ? 48 : 26) ? 1 : 0) - late) * .03; if (late > .6 && sharp > .75) { sharp -= .25; late = 0; } }
     const dt = Math.min(gap / 1000, .05); last = t; if (moving) clock += dt;
     const k = first || calm.matches ? 1 : 1 - Math.exp(-dt * 7); first = false; let rest = 0;
     const follow = (key, to) => { const d = to - s[key]; rest = Math.max(rest, Math.abs(d)); s[key] += d * k; };
     follow("mx", mx); follow("my", my);
-    resting = rest < .01; const w = Math.round(canvas.clientWidth * sharp), h = Math.round(canvas.clientHeight * sharp);
+    resting = rest < .01; const cw = canvas.clientWidth, ch = canvas.clientHeight, fine = atEnd ? sharp : Math.min(sharp, Math.sqrt(4.5e6 / (cw * ch))); // the globe asks much of each point: at most 4.5 million
+    const w = Math.round(cw * fine), h = Math.round(ch * fine);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!atEnd) { // the opening: a globe that rises under the words
+      const R = Math.max(cw * (innerWidth < 860 ? .94 : .49), 330) * fine, top = (horizon + (innerWidth < 860 ? 30 : 26)) * fine;
+      const a = .3 + s.my * .05, b = -.2, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+      gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, worldTex);
+      gl.useProgram(globe.p); const u = globe.u; gl.uniform1i(u.film, 0); gl.uniform2f(u.mid, w / 2, h - top - R); gl.uniform1f(u.R, R); gl.uniform1f(u.clock, clock + s.mx * 1.6);
+      if (worldReady && since < 1) since = calm.matches ? 1 : Math.min(1, since + dt * 1.4); gl.uniform1f(u.ready, since); gl.uniform1f(u.bands, lite ? 13 : 17);
+      gl.uniformMatrix3fv(u.tilt, false, new Float32Array([cb, sb * ca, sb * sa, -sb, cb * ca, cb * sa, 0, -sa, ca])); // the axis leans, and the pole lies behind the horizon
+      gl.bindVertexArray(coil); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2);
+      if (moving || rest > .002 || (worldReady && since < 1)) wake(); return;
+    }
+    if (!asked.is) { asked.is = true; pictures(); }
     const aspect = w / h, narrow = aspect < 1, eye = [0, 0, 8.6];
     const VP = mul(lens(.72, aspect, .1, 60), move(-eye[0], -eye[1], -eye[2])), halfW = Math.tan(.36) * 8.6 * aspect;
 
-    // place of the logo: right of the words, or above them on a phone; in the middle at the end
-    const g = atEnd ? 1 : 0, big = narrow ? Math.min(.62, halfW * .36) : clamp(halfW * .2, .72, 1.1);
-    const X = narrow || atEnd ? 0 : halfW * .46, Y = atEnd ? 1.78 : narrow ? 1.5 : .05;
-    const scale = big * (atEnd ? narrow ? .85 : .68 : 1);
+    const big = narrow ? Math.min(.62, halfW * .36) : clamp(halfW * .2, .72, 1.1);
+    const X = 0, Y = 1.78, scale = big * (narrow ? .85 : .68);
     const turn = clock * Math.PI * 2 / 9, yaw = -.24 + .21 * Math.sin(turn) + s.mx * .16, pitch = .1 + .06 * (1 - Math.cos(turn)) + s.my * .1;
     const M = mul(move(X, Y + .05 * Math.sin(turn * .7), 0), mul(turnX(pitch), mul(turnY(yaw), size(scale))));
 
@@ -734,11 +800,11 @@ function scene() {
 
     // the film runs around the logo
     {
-      gl.useProgram(film.p); u = film.u; const r = mix(2.75, 3.3, g);
+      gl.useProgram(film.p); u = film.u;
       gl.uniformMatrix4fv(u.VP, false, VP); gl.uniform3fv(u.eye, eye); gl.uniform1i(u.film, 0);
-      const lean = mul(turnZ(mix(-.2, -.12, g)), mul(turnX(.12 + s.my * .05), turnY(s.mx * .12 + Math.PI)));
-      gl.uniformMatrix4fv(u.M, false, mul(move(X, Y + big * mix(.3, .1, g), 0), mul(lean, size(big * mix(1, .86, g)))));
-      gl.uniform1f(u.radius, r); gl.uniform1f(u.pitch, narrow ? 3.4 : 3.05); gl.uniform1f(u.width, 1.12); gl.uniform1f(u.turns, 1.55); gl.uniform1f(u.run, clock * .32); gl.uniform1f(u.alpha, 1); gl.uniform1f(u.ready, ready);
+      const lean = mul(turnZ(-.12), mul(turnX(.12 + s.my * .05), turnY(s.mx * .12 + Math.PI)));
+      gl.uniformMatrix4fv(u.M, false, mul(move(X, Y + big * .1, 0), mul(lean, size(big * .86))));
+      gl.uniform1f(u.radius, 3.3); gl.uniform1f(u.pitch, narrow ? 3.4 : 3.05); gl.uniform1f(u.width, 1.12); gl.uniform1f(u.turns, 1.55); gl.uniform1f(u.run, clock * .32); gl.uniform1f(u.alpha, 1); gl.uniform1f(u.ready, ready);
       gl.bindVertexArray(coil); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2);
     }
 
