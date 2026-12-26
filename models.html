@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI models and their authors – Stream Player</title>
+<meta name="description" content="The AI models that Stream Player uses for subtitles, with their authors, original repositories and licenses.">
+<meta name="theme-color" content="#07080C">
+<link rel="canonical" href="https://rusty-media.github.io/stream-player-app/models.html">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@300..800&display=swap">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<header>
+  <a class="home" href="./"><img src="images/icon.png" alt="" width="40" height="40">Stream Player</a>
+  <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button>
+  </div>
+</header>
+<main>
+<article data-in="en" lang="en">
+<h1>AI models and their authors</h1>
+<p class="date">List of 26 December 2026</p>
+<p class="short">Stream Player writes and translates subtitles with models that other people made and share. We did not train any of them. This page says who did, where the original is, and under which license.</p>
+<p>The models are not part of the app. It downloads those you need, once, when you ask for them, from <a href="https://github.com/thanhngochoang/image-generator-model/releases">our copy on GitHub</a>. After that they run on your device.</p>
+
+<h2>Writing subtitles from the sound</h2>
+<section class="model">
+<h3>SenseVoiceSmall</h3>
+<p>Writes down what is said: English, Chinese, Japanese, Korean, Cantonese · 240 MB</p>
+<dl>
+<dt>Author</dt><dd>FunAudioLLM / FunASR, Alibaba Group</dd>
+<dt>Repository</dt><dd><a href="https://huggingface.co/FunAudioLLM/SenseVoiceSmall">FunAudioLLM/SenseVoiceSmall</a></dd>
+<dt>License</dt><dd><a href="https://github.com/QwenAudio/SenseVoice/blob/main/MODEL_LICENSE.md">FunASR Model License v1.1 and SenseVoiceSmall clarification</a></dd>
+<dt>Changed</dt><dd>Converted to ONNX with 8-bit numbers by <a href="https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17">csukuangfj</a>, for the project sherpa-onnx</dd>
+</dl>
+</section>
+<section class="model">
+<h3>Silero VAD</h3>
+<p>Finds where somebody speaks · 0.6 MB</p>
+<dl>
+<dt>Author</dt><dd>Silero Team</dd>
+<dt>Repository</dt><dd><a href="https://github.com/snakers4/silero-vad">snakers4/silero-vad</a></dd>
+<dt>License</dt><dd><a href="https://github.com/snakers4/silero-vad/blob/master/LICENSE">MIT License</a></dd>
+</dl>
+</section>
+
+<h2>Translating into Vietnamese</h2>
+<section class="model">
+<h3>envit5-translation</h3>
+<p>English to Vietnamese · 317 MB</p>
+<dl>
+<dt>Author</dt><dd>VietAI. The authors of the paper: Chinh Ngo, Trieu H. Trinh, Long Phan, Hieu Tran, Tai Dang, Hieu Nguyen, Minh Nguyen, Minh-Thang Luong, <a href="https://arxiv.org/abs/2210.05610">MTet, 2022</a>.</dd>
+<dt>Repository</dt><dd><a href="https://huggingface.co/VietAI/envit5-translation">VietAI/envit5-translation</a></dd>
+<dt>License</dt><dd>OpenRAIL, as its page states. The page names no version and has no text of the license.</dd>
+<dt>Changed</dt><dd>Converted to ONNX with 8-bit numbers</dd>
+</dl>
+</section>
+<section class="model">
+<h3>HachimiMT-60</h3>
+<p>Chinese to Vietnamese · 84 MB</p>
+<dl>
+<dt>Author</dt><dd>ngocdang83</dd>
+<dt>Repository</dt><dd><a href="https://huggingface.co/ngocdang83/HachimiMT-60-zh-vi">ngocdang83/HachimiMT-60-zh-vi</a></dd>
+<dt>License</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The author says that a part of the training data was made with the Gemini API.</dd>
+<dt>Changed</dt><dd>Converted to ONNX with 8-bit numbers</dd>
+</dl>
+</section>
+
+<h2>Translating into English first</h2>
+<p>For Japanese, Thai and Korean, these write English, and envit5-translation makes Vietnamese of it.</p>
+<section class="model">
+<h3>OPUS-MT ja-en</h3>
+<p>Japanese to English · 143 MB</p>
+<dl>
+<dt>Author</dt><dd>Helsinki-NLP, the language technology group of the University of Helsinki. Jörg Tiedemann and Santhosh Thottingal describe the project in <a href="https://aclanthology.org/2020.eamt-1.61/">OPUS-MT, 2020</a>.</dd>
+<dt>Repository</dt><dd><a href="https://huggingface.co/Helsinki-NLP/opus-mt-ja-en">Helsinki-NLP/opus-mt-ja-en</a></dd>
+<dt>License</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></dd>
+<dt>Changed</dt><dd>Converted to ONNX with 8-bit numbers</dd>
+</dl>
+</section>
+<section class="model">
+<h3>OPUS-MT th-en</h3>
+<p>Thai to English · 146 MB</p>
+<dl>
+<dt>Author</dt><dd>Helsinki-NLP, the language technology group of the University of Helsinki. Jörg Tiedemann and Santhosh Thottingal describe the project in <a href="https://aclanthology.org/2020.eamt-1.61/">OPUS-MT, 2020</a>.</dd>
+<dt>Repository</dt><dd><a href="https://huggingface.co/Helsinki-NLP/opus-mt-th-en">Helsinki-NLP/opus-mt-th-en</a></dd>
+<dt>License</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></dd>
+<dt>Changed</dt><dd>Converted to ONNX with 8-bit numbers for Stream Player</dd>
+</dl>
+</section>
+<section class="model">
+<h3>OPUS-MT ko-en</h3>
+<p>Korean to English · 149 MB</p>
+<dl>
+<dt>Author</dt><dd>Helsinki-NLP, the language technology group of the University of Helsinki. Jörg Tiedemann and Santhosh Thottingal describe the project in <a href="https://aclanthology.org/2020.eamt-1.61/">OPUS-MT, 2020</a>.</dd>
+<dt>Repository</dt><dd><a href="https://huggingface.co/Helsinki-NLP/opus-mt-ko-en">Helsinki-NLP/opus-mt-ko-en</a></dd>
+<dt>License</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></dd>
+<dt>Changed</dt><dd>Converted to ONNX with 8-bit numbers for Stream Player</dd>
+</dl>
+</section>
+
+<h2>What runs them</h2>
+<p><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a> by Microsoft, MIT License. The app uses the build from <a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> by the k2-fsa project, Apache License 2.0.</p>
+<h2>Thank you</h2>
+<p>The authors have no part in Stream Player and do not endorse it. If you are one of them and something here is wrong or missing, <a href="https://github.com/rusty-media/stream-player-app/issues">tell us on GitHub</a>.</p>
+</article>
+<article data-in="vi" lang="vi">
+<h1>Mô hình AI và tác giả</h1>
+<p class="date">Danh sách ngày 26 tháng 12 năm 2026</p>
+<p class="short">Stream Player viết và dịch phụ đề bằng các mô hình (model) do người khác tạo ra và chia sẻ. Chúng tôi không tự huấn luyện model nào. Trang này cho biết ai làm ra chúng, bản gốc ở đâu và theo giấy phép nào.</p>
+<p>Các model không nằm sẵn trong app. Khi bạn yêu cầu, app tải những model bạn cần, một lần, từ <a href="https://github.com/thanhngochoang/image-generator-model/releases">bản sao của chúng tôi trên GitHub</a>. Sau đó chúng chạy ngay trên máy bạn.</p>
+
+<h2>Viết phụ đề từ âm thanh</h2>
+<section class="model">
+<h3>SenseVoiceSmall</h3>
+<p>Ghi lại lời nói: tiếng Anh, Trung, Nhật, Hàn, Quảng Đông · 240 MB</p>
+<dl>
+<dt>Tác giả</dt><dd>FunAudioLLM / FunASR, Alibaba Group</dd>
+<dt>Repo gốc</dt><dd><a href="https://huggingface.co/FunAudioLLM/SenseVoiceSmall">FunAudioLLM/SenseVoiceSmall</a></dd>
+<dt>Giấy phép</dt><dd><a href="https://github.com/QwenAudio/SenseVoice/blob/main/MODEL_LICENSE.md">FunASR Model License v1.1 và phần giải thích cho SenseVoiceSmall</a></dd>
+<dt>Thay đổi</dt><dd>Do <a href="https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17">csukuangfj</a> chuyển sang ONNX, số 8 bit, cho dự án sherpa-onnx</dd>
+</dl>
+</section>
+<section class="model">
+<h3>Silero VAD</h3>
+<p>Tìm những đoạn có người nói · 0,6 MB</p>
+<dl>
+<dt>Tác giả</dt><dd>Silero Team</dd>
+<dt>Repo gốc</dt><dd><a href="https://github.com/snakers4/silero-vad">snakers4/silero-vad</a></dd>
+<dt>Giấy phép</dt><dd><a href="https://github.com/snakers4/silero-vad/blob/master/LICENSE">MIT License</a></dd>
+</dl>
+</section>
+
+<h2>Dịch sang tiếng Việt</h2>
+<section class="model">
+<h3>envit5-translation</h3>
+<p>Tiếng Anh sang tiếng Việt · 317 MB</p>
+<dl>
+<dt>Tác giả</dt><dd>VietAI. Tác giả bài báo: Chinh Ngo, Trieu H. Trinh, Long Phan, Hieu Tran, Tai Dang, Hieu Nguyen, Minh Nguyen, Minh-Thang Luong, <a href="https://arxiv.org/abs/2210.05610">MTet, 2022</a>.</dd>
+<dt>Repo gốc</dt><dd><a href="https://huggingface.co/VietAI/envit5-translation">VietAI/envit5-translation</a></dd>
+<dt>Giấy phép</dt><dd>OpenRAIL, theo trang của model. Trang đó không ghi phiên bản và không kèm văn bản giấy phép.</dd>
+<dt>Thay đổi</dt><dd>Đã chuyển sang ONNX, số 8 bit</dd>
+</dl>
+</section>
+<section class="model">
+<h3>HachimiMT-60</h3>
+<p>Tiếng Trung sang tiếng Việt · 84 MB</p>
+<dl>
+<dt>Tác giả</dt><dd>ngocdang83</dd>
+<dt>Repo gốc</dt><dd><a href="https://huggingface.co/ngocdang83/HachimiMT-60-zh-vi">ngocdang83/HachimiMT-60-zh-vi</a></dd>
+<dt>Giấy phép</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Tác giả cho biết một phần dữ liệu huấn luyện được tạo bằng Gemini API.</dd>
+<dt>Thay đổi</dt><dd>Đã chuyển sang ONNX, số 8 bit</dd>
+</dl>
+</section>
+
+<h2>Dịch qua tiếng Anh trước</h2>
+<p>Với tiếng Nhật, Thái và Hàn, các model này dịch ra tiếng Anh, rồi envit5-translation dịch tiếp sang tiếng Việt.</p>
+<section class="model">
+<h3>OPUS-MT ja-en</h3>
+<p>Tiếng Nhật sang tiếng Anh · 143 MB</p>
+<dl>
+<dt>Tác giả</dt><dd>Helsinki-NLP, nhóm công nghệ ngôn ngữ của Đại học Helsinki. Jörg Tiedemann và Santhosh Thottingal giới thiệu dự án trong bài <a href="https://aclanthology.org/2020.eamt-1.61/">OPUS-MT, 2020</a>.</dd>
+<dt>Repo gốc</dt><dd><a href="https://huggingface.co/Helsinki-NLP/opus-mt-ja-en">Helsinki-NLP/opus-mt-ja-en</a></dd>
+<dt>Giấy phép</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></dd>
+<dt>Thay đổi</dt><dd>Đã chuyển sang ONNX, số 8 bit</dd>
+</dl>
+</section>
+<section class="model">
+<h3>OPUS-MT th-en</h3>
+<p>Tiếng Thái sang tiếng Anh · 146 MB</p>
+<dl>
+<dt>Tác giả</dt><dd>Helsinki-NLP, nhóm công nghệ ngôn ngữ của Đại học Helsinki. Jörg Tiedemann và Santhosh Thottingal giới thiệu dự án trong bài <a href="https://aclanthology.org/2020.eamt-1.61/">OPUS-MT, 2020</a>.</dd>
+<dt>Repo gốc</dt><dd><a href="https://huggingface.co/Helsinki-NLP/opus-mt-th-en">Helsinki-NLP/opus-mt-th-en</a></dd>
+<dt>Giấy phép</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></dd>
+<dt>Thay đổi</dt><dd>Đã chuyển sang ONNX, số 8 bit, cho Stream Player</dd>
+</dl>
+</section>
+<section class="model">
+<h3>OPUS-MT ko-en</h3>
+<p>Tiếng Hàn sang tiếng Anh · 149 MB</p>
+<dl>
+<dt>Tác giả</dt><dd>Helsinki-NLP, nhóm công nghệ ngôn ngữ của Đại học Helsinki. Jörg Tiedemann và Santhosh Thottingal giới thiệu dự án trong bài <a href="https://aclanthology.org/2020.eamt-1.61/">OPUS-MT, 2020</a>.</dd>
+<dt>Repo gốc</dt><dd><a href="https://huggingface.co/Helsinki-NLP/opus-mt-ko-en">Helsinki-NLP/opus-mt-ko-en</a></dd>
+<dt>Giấy phép</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></dd>
+<dt>Thay đổi</dt><dd>Đã chuyển sang ONNX, số 8 bit, cho Stream Player</dd>
+</dl>
+</section>
+
+<h2>Phần mềm chạy các model</h2>
+<p><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a> của Microsoft, MIT License. App dùng bản dựng từ <a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> của dự án k2-fsa, Apache License 2.0.</p>
+<h2>Lời cảm ơn</h2>
+<p>Các tác giả không tham gia làm Stream Player và không bảo trợ cho app. Nếu bạn là một trong số họ và thấy trang này có chỗ sai hay thiếu, hãy <a href="https://github.com/rusty-media/stream-player-app/issues">báo cho chúng tôi trên GitHub</a>.</p>
+</article>
+</main>
+<footer>
+  <a href="./"><span data-in="en" lang="en">Start page</span> <span data-in="vi" lang="vi">Trang chủ</span></a>
+  <a href="privacy.html"><span data-in="en" lang="en">Privacy policy</span> <span data-in="vi" lang="vi">Chính sách quyền riêng tư</span></a>
+  <a href="terms.html"><span data-in="en" lang="en">Terms of service</span> <span data-in="vi" lang="vi">Điều khoản sử dụng</span></a>
+  <a href="models.html"><span data-in="en" lang="en">AI models</span> <span data-in="vi" lang="vi">Mô hình AI</span></a>
+  <span>© 2026 TonyH</span>
+</footer>
+<script src="legal.js"></script>
+</body>
+</html>

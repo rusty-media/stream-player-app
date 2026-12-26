@@ -52,6 +52,20 @@ xattr -dr com.apple.quarantine "/Applications/Stream Player.app"
 
 The [extension for Chrome and Edge](https://github.com/rusty-media/stream-player-extension) lists the videos of a page. **Open in app** starts one on a Mac; elsewhere, copy the link and paste it into the app.
 
+## AI models
+
+Made by others. The website names [their authors and licenses](https://rusty-media.github.io/stream-player-app/models.html).
+
+| Model | What it does |
+| --- | --- |
+| [SenseVoiceSmall](https://huggingface.co/FunAudioLLM/SenseVoiceSmall) | Writes down what is said: English, Chinese, Japanese, Korean, Cantonese |
+| [Silero VAD](https://github.com/snakers4/silero-vad) | Finds where somebody speaks |
+| [envit5-translation](https://huggingface.co/VietAI/envit5-translation) | English to Vietnamese |
+| [HachimiMT-60](https://huggingface.co/ngocdang83/HachimiMT-60-zh-vi) | Chinese to Vietnamese |
+| [OPUS-MT ja-en](https://huggingface.co/Helsinki-NLP/opus-mt-ja-en) | Japanese to English |
+| [OPUS-MT th-en](https://huggingface.co/Helsinki-NLP/opus-mt-th-en) | Thai to English |
+| [OPUS-MT ko-en](https://huggingface.co/Helsinki-NLP/opus-mt-ko-en) | Korean to English |
+
 ## What it plays
 
 | | |

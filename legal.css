@@ -1,4 +1,4 @@
-/* For privacy.html and terms.html. The colours are those of index.html. */
+/* For privacy.html, terms.html and models.html. The colours are those of index.html. */
 :root { --bg: #07080C; --panel: #0E1118; --card-hover: #1F2536; --line: #252C3D; --accent: #F97316; --sky: #60A5FA; --text: #F8FAFC; --text-2: #CBD5E1; --muted: #8B95A8; --gutter: clamp(20px, 5vw, 72px); }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
@@ -24,5 +24,12 @@ li { margin-top: 8px; }
 b { color: var(--text); font-weight: 600; }
 .date { color: var(--muted); font-size: 15px; }
 .short { margin-top: 28px; padding: 20px 24px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; }
+.model { margin-top: 18px; padding: 20px 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.model h3 { color: var(--text); font-weight: 600; font-size: 19px; line-height: 1.3; overflow-wrap: anywhere; }
+.model p { margin-top: 4px; }
+.model dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin-top: 14px; font-size: 16px; }
+.model dt { color: var(--muted); }
+.model dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .model { padding: 18px; } .model dl { grid-template-columns: 1fr; gap: 0; } .model dd { margin-bottom: 10px; } }
 footer { border-top: 1px solid var(--line); padding: 28px var(--gutter) 44px; display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 15px; }
 footer a, footer > span { padding: 8px 0; }
