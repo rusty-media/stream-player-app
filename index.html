@@ -76,10 +76,16 @@ h1 { font-size: clamp(46px, 6.6vw, 92px); letter-spacing: -.035em; line-height: 
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .small { font-size: 14.5px; color: var(--muted); margin-top: 16px !important; }
 
-/* ---- inside the player: one layer per screen ---- */
-.engine { position: relative; padding: 0 var(--gutter); }
-.engine .step { min-height: 92svh; display: flex; flex-direction: column; justify-content: center; max-width: 440px; }
-.engine .step:first-child { min-height: 100svh; }
+/* ---- inside the player: the scene stays, and the words beside it change ---- */
+.engine { position: relative; padding: 60px var(--gutter); }
+.pin { display: grid; gap: 56px; }
+.engine .step { max-width: 440px; }
+.pinned .engine { height: 360svh; margin-top: -20svh; padding-block: 0; pointer-events: none; }
+.pinned .pin { position: sticky; top: 0; height: 100svh; align-items: center; }
+.pinned .step { grid-area: 1 / 1; opacity: 0; transform: translateY(28px); transition: opacity .22s, transform .35s; }
+.pinned .step.past { transform: translateY(-28px); }
+.pinned .step.on { opacity: 1; transform: none; transition-delay: .12s; }
+.pinned .solid { margin-top: -20svh; }
 .engine .step p { margin-top: 16px; }
 .engine .step h3 { font-size: clamp(27px, 3vw, 38px); font-weight: 300; letter-spacing: -.015em; }
 .layer { font: 500 14px var(--mono); color: var(--accent-hover); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
@@ -87,23 +93,19 @@ h1 { font-size: clamp(46px, 6.6vw, 92px); letter-spacing: -.035em; line-height: 
 
 /* ---- solid part of the page ---- */
 .solid { background: linear-gradient(transparent, var(--bg) 160px); }
-section.wide { padding: 130px var(--gutter) 40px; }
-.head { display: grid; gap: 18px; margin-bottom: 52px; }
+section.wide { padding: 100px var(--gutter) 10px; }
+.head { display: grid; gap: 16px; margin-bottom: 40px; }
 .head p { font-size: 18px; }
 .screen { perspective: 1500px; }
 .screen img { width: 100%; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 50px 120px -30px #000; transform: rotateX(var(--tilt, 0deg)) scale(var(--grow, 1)); transform-origin: 50% 0; }
 .facts { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 44px; margin-top: 48px; }
 .facts p { font-size: 16px; margin-top: 8px; }
 
-.reel { display: grid; grid-template-columns: repeat(12, 1fr); gap: 64px 32px; }
-.reel figure { grid-column: span 7; }
-.reel figure:nth-child(even) { grid-column: span 5; align-self: end; }
-.reel figure:nth-child(4n+3) { grid-column: span 5; align-self: start; }
-.reel figure:nth-child(4n+4) { grid-column: span 7; }
-.reel .phone { display: grid; justify-items: center; }
+/* Two pictures of a row get widths in the proportion of their shapes, so they are equally high. */
+.reel { display: flex; flex-wrap: wrap; gap: 48px 32px; }
+.reel figure { width: calc((100% - 32px) * var(--part, .5)); }
+.reel figure:nth-child(3) { --part: .5946; } .reel figure:nth-child(4) { --part: .4054; }
 .reel img { width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
-.reel .phone img { width: min(270px, 70%); border-radius: 26px; }
-.reel .phone figcaption { width: 100%; }
 figcaption { margin-top: 18px; color: var(--text-2); font-size: 16px; max-width: 54ch; }
 figcaption b { display: block; color: var(--text); font-weight: 500; font-size: 19px; margin-bottom: 2px; }
 .next { display: inline-block; font: 500 13px var(--sans); color: var(--sky); border: 1px solid #60A5FA66; border-radius: 7px; padding: 1px 8px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
@@ -125,7 +127,7 @@ figcaption b { display: block; color: var(--text); font-weight: 500; font-size: 
 .finder code { font: 14.5px var(--mono); color: var(--text); }
 
 /* ---- download ---- */
-.get { min-height: 112svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 46svh var(--gutter) 90px; }
+.get { display: flex; flex-direction: column; padding: 33svh var(--gutter) 64px; }
 .get .head { background: radial-gradient(closest-side, #07080CE6, transparent); padding: 30px 0; margin-top: -30px; text-align: center; justify-items: center; margin-bottom: 40px; }
 .files { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .file { background: #161A26F2; border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px; }
@@ -167,7 +169,7 @@ footer nav a { padding: 6px 0; }
 
 .flat #stage { display: none; }
 .flat .hero { background: radial-gradient(circle at 78% 45%, #F9731626, transparent 40%), url(images/icon.png) 82% 45%/300px no-repeat; }
-.flat .get { min-height: 0; padding-top: 120px; }
+.flat .get { padding-top: 110px; }
 
 @media (max-width: 860px) {
   .hero { align-items: end; }
@@ -175,20 +177,22 @@ footer nav a { padding: 6px 0; }
   .file.yours { order: -1; }
   .hero p { font-size: 17.5px; margin: 16px 0 22px; }
   .flat .hero { background-position: center, 50% 110px; background-size: auto, 200px; }
-  .engine .step { justify-content: flex-end; padding-bottom: calc(var(--hud) + 6svh); max-width: none; }
+  .engine .step { max-width: none; }
+  .pinned .engine { margin-top: -42svh; }
+  .pinned .pin { align-items: end; padding-bottom: calc(var(--hud) + 5svh); }
   .engine .step p { font-size: 16px; }
-  section.wide { padding-top: 90px; }
+  section.wide { padding-top: 76px; }
   .maker { align-items: flex-start; }
   .facts, .files { grid-template-columns: 1fr; gap: 28px; }
   .files { gap: 14px; }
-  .reel { gap: 52px 0; }
-  .reel figure { grid-column: 1 / -1 !important; }
+  .reel { gap: 40px 0; }
+  .reel figure { width: 100%; }
   .plays, .plays tbody, .plays tr, .plays th, .plays td { display: block; width: 100%; }
   .plays th { padding: 18px 0 2px; } .plays td { border: 0 !important; padding: 0 0 18px; }
   .hud { gap: 12px; padding-right: 16px; } .hud output { min-width: 0; font-size: 14px; }
   header .ext { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .screen img { transform: none; } .btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .screen img { transform: none; } .btn, .pinned .step { transition: none; } }
 </style>
 </head>
 <body>
@@ -219,6 +223,7 @@ footer nav a { padding: 6px 0; }
   </section>
 
   <section class="engine" data-chapter="engine" id="engine">
+    <div class="pin">
     <div class="step" data-layer="-1">
       <h2 data-t="e0h">Taken apart, it is Rust all the way.</h2>
       <p data-t="e0p">Most players hand your video to FFmpeg. This one reads the file, decodes the picture and keeps the sound in time by itself, in memory-safe code. Scroll to go through it from back to front.</p>
@@ -247,6 +252,7 @@ footer nav a { padding: 6px 0; }
       <span class="layer" data-t="e5l">Waves: sound</span>
       <h3 data-t="e5h">The sound sets the clock</h3>
       <p data-t="e5p">Every picture is timed against the samples that your speakers really played. That is what keeps lips and voices together.</p>
+    </div>
     </div>
   </section>
 
@@ -455,6 +461,7 @@ fetch("latest.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.
 /* ----------------------------------------------- scroll position = playhead */
 const chapters = $$("[data-chapter]"), steps = $$(".step"), seek = $("#seek"), screenImg = $(".screen img");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
+document.documentElement.classList.add("pinned");
 let view = { engine: 0, layer: -1, hero: 0, get: 0, shown: 1, lift: 0 }, seeking = false;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => (x = clamp(x), x * x * (3 - 2 * x));
 function scrolled() {
@@ -467,10 +474,12 @@ function scrolled() {
   if ($("#chapter").textContent !== name) $("#chapter").textContent = name;
   seek.setAttribute("aria-valuetext", name);
   const top = s => $(s).getBoundingClientRect().top;
-  view.engine = smooth(1 - top(".engine") / h);
-  view.layer = -1;
-  for (const s of steps) if (s.getBoundingClientRect().top < h * .55) view.layer = +s.dataset.layer;
-  const solid = top(".solid"); view.get = smooth(1 - (top(".get") - h * .1) / (h * .7));
+  const inside = $(".engine").getBoundingClientRect(), room = inside.height - h * 1.2;
+  view.engine = smooth(1 - inside.top / $(".engine").offsetTop);
+  const at = Math.floor(clamp(-inside.top / room, 0, .999) * steps.length);
+  view.layer = at - 1;
+  steps.forEach((s, i) => { s.classList.toggle("on", i === at); s.classList.toggle("past", i < at); });
+  const solid = top(".solid"); view.get = smooth(1 - (top(".get") - h * .4) / (h * .55));
   view.lift = Math.max(0, -top(".get")) / h; // at the end the scene scrolls away with its words
   view.shown = Math.max(clamp((solid - h * .1) / (h * .6)), view.get);
   const r = screenImg.getBoundingClientRect(), t = calm.matches ? 0 : clamp((r.top - h * .12) / (h * .8));
@@ -730,7 +739,7 @@ function scene() {
   };
   document.addEventListener("visibilitychange", wake); calm.addEventListener?.("change", scrolled);
 }
-const flat = () => { draw = null; document.documentElement.classList.add("flat"); };
+const flat = () => { draw = null; document.documentElement.classList.remove("pinned"); document.documentElement.classList.add("flat"); };
 if (gl) {
   try { scene(); } catch (e) { console.error(e); flat(); }
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); flat(); });
