@@ -579,12 +579,12 @@ function scene() {
     layout(location=0) in vec3 pos; layout(location=1) in vec3 nor; uniform mat4 VP, M; out vec3 n, w, l; out float edge;
     void main() { vec4 p = M * vec4(pos, 1.); w = p.xyz; l = pos; n = mat3(M) * nor; edge = 1. - abs(nor.z); gl_Position = VP * p; }`, `
     in vec3 n, w, l; in float edge; out vec4 o;
-    uniform vec3 A, B, eye; uniform float glow, rim, alpha, light, sweep, picture; uniform sampler2D film; uniform vec2 cell;
+    uniform vec3 A, B, eye; uniform float glow, rim, alpha, light, sweep, picture; uniform sampler2D film; uniform vec2 cell, shift;
     void main() {
       vec3 N = normalize(n), V = normalize(eye - w); if (dot(N, V) < 0.) N = -N;
       float g = smoothstep(-1.1, 1.1, l.x);
       vec3 base = mix(A, B, picture < 0. ? smoothstep(-.55, .55, l.y) : g);
-      if (picture > 0.) { vec2 q = vec2(l.x / 2.0 + .5, .5 - l.y / 1.14); vec2 c = clamp(q, .004, .996); base = mix(base, texture(film, (cell + c) / vec2(3., 2.)).rgb, picture * step(edge, .3)); }
+      if (picture > 0.) { vec2 q = vec2((l.x + shift.x) / 2.0 + .5, .5 - (l.y + shift.y) / 1.14); vec2 c = clamp(q, .004, .996); base = mix(base, texture(film, (cell + c) / vec2(3., 2.)).rgb, picture * step(edge, .3)); }
       vec3 warm = vec3(1., .72, .5), cool = vec3(.45, .65, 1.);
       vec3 L1 = normalize(vec3(-.55, .75, .8)), L2 = normalize(vec3(.9, -.1, .45));
       float d1 = max(dot(N, L1), 0.), d2 = max(dot(N, L2), 0.);
@@ -651,12 +651,51 @@ function scene() {
     { l: 4, m: w2, z: .14, x: .22, A: col("#3B78E7"), B: col("#69A6FF"), glow: .6, rim: 0 },
   ];
 
+  // Under the logo, each layer shows what it does. The room for it is 2.7 wide and 1.1 high.
+  const cube = mesh(solid(box(.085, .085, .025), .06, .025)), chip = mesh(solid(box(.055, .1, .02), .03, .015)), tile = mesh(solid(box(.077, .086, .006), .02, .006));
+  const C = { orange: col("#FB7A1E"), blue: col("#4F8DF7"), white: col("#CBD5E1"), dark: col("#1B2236") }, some = i => Math.abs(Math.sin(i * 127.1 + 3.7) * 43758.5 % 1);
   // The layer of the sound plays music: bars that jump to a beat, and rings that leave the waves.
   const BARS = 15, bar = mesh(solid(box(.052, .5, .05), .05, .03)), tint = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
   const bars = Array.from({ length: BARS }, (_, i) => { const c = tint(col("#FB7A1E"), col("#4F8DF7"), i / (BARS - 1)); return { l: 4, m: bar, x: (i - (BARS - 1) / 2) * .18, z: 0, A: c, B: c, glow: .75, rim: 0 }; });
   const rings = [0, 1, 2].map(i => ({ l: 4, m: w2, x: .22, z: .14, i, A: col("#4F8DF7"), B: col("#7DB4FF"), glow: .8, rim: 0 }));
   const kick = t => Math.exp(-(t * 1.8 % 1) * 4.5); // 108 beats a minute
   const level = (i, t) => { const low = 1 - i / (BARS - 1), sing = .5 + .5 * Math.sin(t * (3.1 + i * .37) + i * 1.9) * Math.sin(t * 1.3 + i * .8); return .16 + .95 * (low * low * kick(t) * .75 + (.35 + .5 * (1 - low * .6)) * sing * (.7 + .3 * kick(t + .28))); };
+
+  const ART = [
+    show => { // source: blocks arrive in any order and stay in the cache
+      const t = (clock / 7 + .62) % 1, leave = 1 - smooth((t - .93) / .07);
+      for (let i = 0; i < 48; i++) {
+        const x = (i % 12 - 5.5) * .225, y = .16 + (i / 12 | 0) * .25, at = some(i) * .78, got = smooth((t - at) / .07), far = 1 - got;
+        show({ m: cube, x, y, z: -.1, sx: .5, A: C.dark, a: .8 });
+        if (got > 0) show({ m: cube, x: x + far * 1.1, y: y + far * .7, z: far * .8, A: tint(C.orange, C.blue, smooth((t - at - .06) / .16)), a: got * leave });
+      }
+    },
+    show => { // container: one line of mixed packets becomes three tracks
+      for (let i = 0; i < 24; i++) {
+        const u = (i / 24 + clock * .05) % 1, lane = i % 3, split = smooth((u - .32) / .24);
+        show({ m: chip, x: (u - .5) * 2.8, y: .55 + (1 - lane) * .38 * split, sx: 1 + split * [1.9, .1, 1.5][lane], sy: 1 + split * [.35, .1, -.55][lane], A: [C.orange, C.blue, C.white][lane], a: smooth(u / .08) * smooth((1 - u) / .08) });
+      }
+    },
+    show => { // picture: decoded block by block
+      const t = (clock / 6 + .6) % 1, leave = 1 - smooth((t - .92) / .08);
+      for (let i = 0; i < 72; i++) {
+        const cx = (i % 12 - 5.5) * .158, cy = ((i / 12 | 0) - 2.5) * .176, at = (5 - (i / 12 | 0)) * .055 + some(i) * .34, got = smooth((t - at) / .09);
+        show({ m: tile, x: cx * 1.12, y: .56 + cy * 1.02, z: -.05, sx: .35, A: C.dark, a: .9 * (1 - got * leave) });
+        if (got > 0) show({ m: tile, x: cx * 1.12, y: .56 + cy * 1.02, z: (1 - got) * .7, sx: 1.1 * (.4 + .6 * got), sy: 1.01 * (.4 + .6 * got), px: cx, py: cy, pic: 1, A: C.dark, a: got * leave });
+      }
+    },
+    show => { // playback: pictures wait for their moment at the line, one that is late falls out
+      const t = clock * 1.1, go = Math.floor(t) + smooth((t % 1) * 2.2), wrap = v => ((v % 5) + 5) % 5;
+      show({ m: bar, x: 0, y: .55, z: -.12, sx: .45, sy: 1.1, A: C.orange });
+      for (let i = 0; i < 5; i++) {
+        const x = (wrap(i - go + 2.5) - 2.5) * .56, near = smooth(1 - Math.abs(x) / .56), edge = smooth((1.45 - Math.abs(x)) / .3);
+        show({ m: glass, x, y: .68, z: near * .25, sx: .24 + near * .1, sy: .24 + near * .1, pic: 1, A: C.blue, a: edge * (x < -.1 ? .45 : 1) });
+      }
+      const x = (wrap(1.5 - go + 2.5) - 2.5) * .56, fall = smooth((.75 - x) / .7);
+      if (x > 0) show({ m: glass, x, y: .26 - fall * .35, z: .1, sx: .17, sy: .17, pic: 1, A: C.orange, a: (1 - fall) * smooth((1.45 - x) / .3) });
+    },
+    show => bars.forEach((p, i) => { const sy = level(i, clock); show({ m: bar, x: p.x, y: sy / 2, sy, A: p.A }); }),
+  ];
 
   // --- the strip
   const SEG = 420, sv = new Float32Array((SEG + 1) * 4); for (let i = 0; i <= SEG; i++) sv.set([i / SEG * 2 - 1, 0, i / SEG * 2 - 1, 1], i * 4);
@@ -680,7 +719,7 @@ function scene() {
   });
 
   // --- state that follows its target softly
-  const s = { e: 0, shown: 1, get: 0, eng: 0, music: 0, mx: 0, my: 0, light: [1, 1, 1, 1, 1] }; let mx = 0, my = 0, clock = 0, last = 0, first = true;
+  const s = { e: 0, shown: 1, get: 0, eng: 0, art: [0, 0, 0, 0, 0], mx: 0, my: 0, light: [1, 1, 1, 1, 1] }; let mx = 0, my = 0, clock = 0, last = 0, first = true;
   addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !calm.matches) { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; if (running) wake(); } }, { passive: true });
   const GAP = .96, mix = (a, b, t) => a + (b - a) * t;
 
@@ -690,7 +729,9 @@ function scene() {
     const k = first || calm.matches ? 1 : 1 - Math.exp(-dt * 7); first = false; let rest = 0;
     const follow = (key, to) => { const d = to - s[key]; rest = Math.max(rest, Math.abs(d)); s[key] += d * k; };
     const apart = view.engine * (1 - view.get);
-    follow("eng", apart); follow("get", view.get); follow("shown", view.shown); follow("mx", mx); follow("my", my); follow("music", apart > .5 && view.layer === 4 ? 1 : 0);
+    follow("eng", apart); follow("get", view.get); follow("shown", view.shown); follow("mx", mx); follow("my", my);
+    s.art.forEach((v, i) => { const to = apart > .5 && view.layer === i ? 1 : 0; rest = Math.max(rest, Math.abs(to - v)); s.art[i] += (to - v) * k; });
+    const music = s.art[4], told = Math.min(1, s.art.reduce((a, b) => a + b)); // how far the logo makes room
     s.light.forEach((v, i) => { const to = apart > .5 && view.layer >= 0 ? (view.layer === i ? [1.6, 1.2, 1.25, 1.1, 1.1][i] : .42) : 1; rest = Math.max(rest, Math.abs(to - v)); s.light[i] += (to - v) * k; });
 
     const dpr = Math.min(devicePixelRatio || 1, innerWidth < 860 ? 1.75 : 2), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
@@ -703,8 +744,8 @@ function scene() {
     // place of the logo: right of the words, or above them on a phone; in the middle at the end
     const e = s.eng, g = s.get, big = narrow ? Math.min(.62, halfW * .36) : clamp(halfW * .2, .72, 1.1);
     let X = narrow ? 0 : halfW * .46, Y = narrow ? 1.5 : .05;
-    X = mix(X, narrow ? 0 : halfW * .36, e); X = mix(X, 0, g); Y = mix(Y, narrow ? 1.35 : .1, e); Y = mix(Y, 1.78, g) + view.lift * 6.47;
-    const scale = big * mix(mix(1, narrow ? .84 : 1.16, e), narrow ? .85 : .68, g);
+    X = mix(X, narrow ? 0 : halfW * .36, e); X = mix(X, 0, g); Y = mix(Y, narrow ? 1.35 + .12 * told : .1 + .85 * told, e); Y = mix(Y, 1.78, g) + view.lift * 6.47;
+    const scale = big * mix(mix(1, narrow ? .84 : 1.16 - .2 * told, e), narrow ? .85 : .68, g);
     const turn = clock * Math.PI * 2 / 9, yaw = mix(-.24 + .21 * Math.sin(turn), -.86 + .05 * Math.sin(turn), e) + s.mx * .16, pitch = mix(.1 + .06 * (1 - Math.cos(turn)), .34, e) + s.my * .1;
     const M = mul(move(X, Y + .05 * Math.sin(turn * .7), 0), mul(turnX(pitch), mul(turnY(yaw), size(scale))));
 
@@ -713,16 +754,18 @@ function scene() {
     gl.uniform1f(u.sweep, -3 + 6 * ((clock / 5.5) % 1));
     const depthOf = l => (l - 2) * GAP * e;
     const part = p => {
-      const at = p.on ? mul(p.on, move(p.x, p.y, 0)) : mul(M, move(p.x || 0, p.y || 0, p.z + depthOf(p.l))); gl.uniformMatrix4fv(u.M, false, p.sx ? mul(at, new Float32Array([p.sx,0,0,0, 0,p.sy,0,0, 0,0,1,0, 0,0,0,1])) : at); gl.uniform3fv(u.A, p.A); gl.uniform3fv(u.B, p.B);
+      const at = p.on ? mul(p.on, move(p.x, p.y, p.z || 0)) : mul(M, move(p.x || 0, p.y || 0, p.z + depthOf(p.l))); gl.uniformMatrix4fv(u.M, false, p.sx ? mul(at, new Float32Array([p.sx,0,0,0, 0,p.sy,0,0, 0,0,1,0, 0,0,0,1])) : at); gl.uniform3fv(u.A, p.A); gl.uniform3fv(u.B, p.B);
       gl.uniform1f(u.glow, p.glow); gl.uniform1f(u.rim, p.rim); gl.uniform1f(u.light, p.glow > .4 ? Math.min(s.light[p.l], 1.1) : s.light[p.l]); gl.uniform1f(u.alpha, fade * (p.alpha ?? 1) * (p.glass ? mix(.86, .94, e) : 1));
-      gl.uniform1f(u.picture, p.vertical ? -1 : p.glass ? e * ready : 0); gl.bindVertexArray(p.m.a); gl.drawElements(gl.TRIANGLES, p.m.n, gl.UNSIGNED_SHORT, 0);
+      gl.uniform1f(u.picture, p.vertical ? -1 : p.pic ? ready : p.glass ? e * ready : 0); gl.uniform2f(u.shift, p.px || 0, p.py || 0); gl.bindVertexArray(p.m.a); gl.drawElements(gl.TRIANGLES, p.m.n, gl.UNSIGNED_SHORT, 0);
     };
-    PARTS.forEach(p => { if (p.m === w1 || p.m === w2) p.sx = p.sy = 1 + (p.m === w1 ? .07 : .13) * s.music * kick(clock); part(p); });
-    if (s.music > .01) {
-      const wide = narrow ? .74 : scale * .98, on = mul(move(narrow ? 0 : Math.min(X + 1.35, halfW - 1.45 * wide), narrow ? -.4 : -2.3, 0), mul(turnX(.12), mul(turnY(-.28 + s.mx * .1), size(wide)))); // a row of its own, under the logo
-      bars.forEach((p, i) => { p.on = on; p.sx = 1; p.sy = Math.max(.02, level(i, clock) * s.music); p.y = p.sy / 2; p.alpha = s.music; part(p); });
+    PARTS.forEach(p => { if (p.m === w1 || p.m === w2) p.sx = p.sy = 1 + (p.m === w1 ? .07 : .13) * music * kick(clock); part(p); });
+    if (told > .01) {
+      const wide = narrow ? .84 : Math.min(scale * 1.42, halfW * .29), on = mul(move(narrow ? 0 : X, narrow ? -.42 : -2.3, 0), mul(turnX(.12), mul(turnY(-.24 + s.mx * .1), size(wide))));
+      ART.forEach((show, l) => { const seen = s.art[l]; if (seen > .01) show(p => part({ l, on, glow: .8, rim: 0, B: p.A, ...p, sx: p.sx ?? 1, sy: (p.sy ?? p.sx ?? 1) * (.6 + .4 * seen), alpha: (p.a ?? 1) * seen })); });
+    }
+    if (music > .01) {
       gl.depthMask(false);
-      for (const p of rings) { const out = (clock * .6 + p.i / 3) % 1; p.sx = p.sy = 1.1 + out * 1.3; p.alpha = (1 - out) ** 1.6 * .75 * s.music; part(p); }
+      for (const p of rings) { const out = (clock * .6 + p.i / 3) % 1; p.sx = p.sy = 1.1 + out * 1.3; p.alpha = (1 - out) ** 1.6 * .75 * music; part(p); }
       gl.depthMask(true);
     }
 
@@ -740,7 +783,7 @@ function scene() {
     // light
     let n = 0; const spot = (x, y, z, r, c, a) => sd.set([x, y, z, r, c[0], c[1], c[2], a], 8 * n++);
     const orange = [1, .42, .08], blue = [.2, .48, 1];
-    spot(-.4, 0, .3 + depthOf(3), 2.5, orange, .34 * s.light[3] * fade); spot(.62, 0, .3 + depthOf(4), 1.7 + 1.1 * s.music * kick(clock), blue, (.3 + .22 * s.music * kick(clock)) * s.light[4] * fade);
+    spot(-.4, 0, .3 + depthOf(3), 2.5, orange, .34 * s.light[3] * fade); spot(.62, 0, .3 + depthOf(4), 1.7 + 1.1 * music * kick(clock), blue, (.3 + .22 * music * kick(clock)) * s.light[4] * fade);
     if (e > .02) for (const [a, b, c, d] of seeds) { // packets from the back plate to the front
       const z = ((c + clock * (.05 + d * .07)) % 1); const spread = 1 - .35 * z;
       spot(a * .9 * spread, b * .5 * spread, mix(-2.3, 2.6, z) * GAP * e, .03 + d * .05, a < .1 ? orange : blue, Math.sin(z * Math.PI) * .95 * e * fade);
