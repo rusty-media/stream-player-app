@@ -38,14 +38,12 @@ xattr -dr com.apple.quarantine "/Applications/Stream Player.app"
 | ![Settings with the models for subtitles](images/ai-models.jpg) | ![Playing on an Android phone](images/android-player.jpg) |
 
 - **Plays what you paste:** links to videos, HLS streams, YouTube, magnet links and `.torrent` files. Or drop a file on the window.
-- **Subtitles in Vietnamese:** translates English and Chinese subtitles offline, alone or together with the original. Japanese and Thai, too. ¹
-- **Subtitles from the sound:** writes them while the video plays, for English, Chinese, Japanese, Korean and Cantonese. On macOS, and on Android from version 0.4.0.
+- **Subtitles in Vietnamese:** translates English and Chinese subtitles offline, alone or together with the original. Japanese and Thai, too.
+- **Subtitles from the sound:** writes them while the video plays, for English, Chinese, Japanese, Korean and Cantonese. On macOS and Android.
 - **Platforms:** YouTube, PeerTube, the Internet Archive, media.ccc.de and Academic Torrents are built in. Add your own M3U list or JSON source.
 - **Torrents:** choose the file first, only that one is downloaded.
 - **Playback:** 0.5× to 2× at the same pitch, chapters, HDR tone mapping, picture-in-picture, audio and subtitle tracks.
-- **Interface in Vietnamese or English**, ¹ and Recent shared between your devices, encrypted in your own Google Drive. ¹
-
-¹ Comes with version 0.4.0.
+- **Interface in Vietnamese or English**, and Recent shared between your devices, encrypted in your own Google Drive.
 
 ## What it plays
 
@@ -67,8 +65,9 @@ The Chrome extension [Stream Player Link Finder](https://github.com/rusty-media/
 
 ## About this repository
 
-It has the website (`index.html`, one file, the 3D scene is plain WebGL) and the releases. The source code of the app is not public.
-The build of the app puts each release here by itself.
+It has the website (`index.html`, one file, the 3D scene is plain WebGL), the [privacy policy](https://rusty-media.github.io/stream-player-app/privacy.html), the [terms of service](https://rusty-media.github.io/stream-player-app/terms.html) and the releases. The build of the app puts each release here by itself.
+
+The source code of the app is not public yet. Stream Player is made by Tony.H, published as [rusty-media](https://github.com/rusty-media).
 
 Only play what you have the right to watch. This project is not affiliated with YouTube.
 Films in the pictures: [*Sintel*](https://durian.blender.org), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); other [open movies of Blender](https://studio.blender.org/films/), CC BY; *Moria's Race* by Blender Dumbass, CC BY-SA.
