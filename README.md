@@ -4,8 +4,8 @@
 
 # Stream Player
 
-**Streams videos and makes subtitles by itself, on your own device.**<br>
-Web links, live streams, YouTube, torrents and your own files. It also translates subtitles into Vietnamese, without a cloud service.
+**A video player with AI subtitles, made on your own device.**<br>
+Web links, live streams, YouTube, torrents and your own files. It writes subtitles and translates them, without a cloud service.
 
 [**Website**](https://rusty-media.github.io/stream-player-app/) · [**Download**](https://github.com/rusty-media/stream-player-app/releases/latest) · [Tiếng Việt](https://rusty-media.github.io/stream-player-app/?lang=vi)
 
@@ -38,8 +38,8 @@ xattr -dr com.apple.quarantine "/Applications/Stream Player.app"
 | ![Settings with the models for subtitles](images/ai-models.jpg) | ![Playing on an Android phone](images/android-player.jpg) |
 
 - **Plays what you paste:** links to videos, HLS streams, YouTube, magnet links and `.torrent` files. Or drop a file on the window.
-- **Subtitles in Vietnamese:** translates English and Chinese subtitles offline, alone or together with the original. Japanese and Thai, too.
-- **Subtitles from the sound:** writes them while the video plays, for English, Chinese, Japanese, Korean and Cantonese. On macOS and Android.
+- **AI subtitles from the sound:** writes them offline while the video plays, for English, Chinese, Japanese, Korean and Cantonese. On macOS and Android.
+- **AI translation of subtitles:** offline, alone or together with the original. For now into Vietnamese, from English, Chinese, Japanese, Thai and Korean. Models for other languages will follow.
 - **Platforms:** YouTube, PeerTube, the Internet Archive, media.ccc.de and Academic Torrents are built in. Add your own M3U list or JSON source.
 - **Torrents:** choose the file first, only that one is downloaded.
 - **Playback:** 0.5× to 2× at the same pitch, chapters, HDR tone mapping, picture-in-picture, audio and subtitle tracks.
@@ -62,9 +62,9 @@ Made by others. The website names [their authors and licenses](https://rusty-med
 | [Silero VAD](https://github.com/snakers4/silero-vad) | Finds where somebody speaks |
 | [envit5-translation](https://huggingface.co/VietAI/envit5-translation) | English to Vietnamese |
 | [HachimiMT-60](https://huggingface.co/ngocdang83/HachimiMT-60-zh-vi) | Chinese to Vietnamese |
-| [OPUS-MT ja-en](https://huggingface.co/Helsinki-NLP/opus-mt-ja-en) | Japanese to English |
-| [OPUS-MT th-en](https://huggingface.co/Helsinki-NLP/opus-mt-th-en) | Thai to English |
-| [OPUS-MT ko-en](https://huggingface.co/Helsinki-NLP/opus-mt-ko-en) | Korean to English |
+| [OPUS-MT ja-en](https://huggingface.co/Helsinki-NLP/opus-mt-ja-en) | Japanese to English, on the way to Vietnamese |
+| [OPUS-MT th-en](https://huggingface.co/Helsinki-NLP/opus-mt-th-en) | Thai to English, on the way to Vietnamese |
+| [OPUS-MT ko-en](https://huggingface.co/Helsinki-NLP/opus-mt-ko-en) | Korean to English, on the way to Vietnamese |
 
 ## What it plays
 

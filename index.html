@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stream Player: stream videos with automatic subtitles</title>
-<meta name="description" content="Streams videos on macOS and Android and makes subtitles by itself, on your own device. Plays web links, live streams, YouTube, torrents and files.">
+<title>Stream Player: video player with local AI subtitles</title>
+<meta name="description" content="Video player for macOS and Android with AI subtitles that are made on your own device. Plays web links, live streams, YouTube, torrents and files.">
 <meta name="theme-color" content="#07080C">
 <meta property="og:title" content="Stream Player">
-<meta property="og:description" content="Streams videos and makes subtitles by itself, on your own device. Web links, live streams, YouTube, torrents and files.">
+<meta property="og:description" content="Video player with AI subtitles, made on your own device. Web links, live streams, YouTube, torrents and files.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rusty-media.github.io/stream-player-app/">
 <meta property="og:image" content="https://rusty-media.github.io/stream-player-app/images/player.jpg">
@@ -201,7 +201,7 @@ footer nav a { padding: 6px 0; }
   <section class="hero" data-chapter="open" id="open">
     <div>
       <h1 data-t="h1">Paste a link. It plays.</h1>
-      <p data-t="lead">Streams web videos, live streams, YouTube, torrents and your own files, and makes the subtitles by itself. It can translate them too, all on your own device.</p>
+      <p data-t="lead">Streams web videos, live streams, YouTube, torrents and your own files, and writes AI subtitles for them. It can translate subtitles too, all on your own device.</p>
       <div class="row">
         <a class="btn" id="main-get" href="#get" data-t="get">Download</a>
         <a class="btn quiet" href="#engine" data-t="inside">Look inside</a>
@@ -245,14 +245,14 @@ footer nav a { padding: 6px 0; }
   <div class="solid">
     <section class="wide" data-chapter="subs" id="subtitles">
       <div class="head">
-        <h2 data-t="sh">Vietnamese subtitles, made on your computer</h2>
-        <p data-t="sp">Open a film with English or Chinese subtitles and read it in Vietnamese, alone or together with the original. The lines at your position are translated first, so you do not wait for the whole film.</p>
+        <h2 data-t="sh">AI subtitles, made on your own device</h2>
+        <p data-t="sp">The app writes subtitles from the sound and translates those that a video has, without a cloud service. Read the translation alone or together with the original. The lines at your position come first, so you do not wait for the whole film.</p>
       </div>
       <div class="screen"><img src="images/player.jpg" width="1600" height="1003" alt="Sintel playing in Stream Player, with a line in Vietnamese and the English original" data-alt="shot1"></div>
       <div class="facts">
         <div><h3 data-t="f1h">No subtitles at all?</h3><p data-t="f1p">The app listens to the video and writes them while it plays: English, Chinese, Japanese, Korean and Cantonese. On macOS and Android.</p></div>
         <div><h3 data-t="f2h">Offline</h3><p data-t="f2p">The models are downloaded once, 317 MB for English. After that nothing leaves your computer.</p></div>
-        <div><h3><span data-t="f3h">Japanese and Thai</span><span class="next" data-since="0.4.0"></span></h3><p data-t="f3p">Both go through English, because no small model translates them into Vietnamese well.</p></div>
+        <div><h3 data-t="f3h">More languages to come</h3><p data-t="f3p">For now it translates into Vietnamese, from English, Chinese, Japanese, Thai and Korean. We are looking for good small models for other languages.</p></div>
       </div>
       <p class="small"><a href="models.html" data-t="fm">AI models and their authors</a></p>
     </section>
@@ -363,7 +363,7 @@ footer nav a { padding: 6px 0; }
 const REPO = "rusty-media/stream-player-app";
 const VI = {
   skip: "Đến nội dung", h1: "Dán link. Xem ngay.",
-  lead: "Stream video trên web, truyền hình trực tiếp, YouTube, torrent và file của bạn, và tạo phụ đề tự động. App còn dịch được phụ đề, tất cả ngay trên máy bạn.",
+  lead: "Stream video trên web, truyền hình trực tiếp, YouTube, torrent và file của bạn, và viết phụ đề bằng AI. App còn dịch được phụ đề, tất cả ngay trên máy bạn.",
   get: "Tải về", inside: "Xem bên trong",
   e0h: "Tháo ra, bên trong toàn là Rust.",
   e0p: "Phần lớn trình phát giao video cho FFmpeg. App này tự đọc file, tự giải mã hình và tự giữ tiếng khớp hình, bằng mã an toàn bộ nhớ. Cuộn xuống để đi từ lớp sau ra lớp trước.",
@@ -372,10 +372,10 @@ const VI = {
   e3l: "Mặt kính: hình", e3h: "H.264, HEVC, VP9 và AV1", e3p: "8 và 10 bit, HDR được đưa về mức màn hình của bạn hiển thị được. Trên Android, chip video xử lý khi có thể, và các bộ giải mã này thay thế nếu chip lỗi.",
   e4l: "Tam giác: phát", e4h: "Hình đến muộn thì bỏ, đến sớm thì chờ", e4p: "Tốc độ từ 0,5× đến 2× mà giọng không đổi, và chuyển không bị ngắt quãng.",
   e5l: "Sóng: tiếng", e5h: "Âm thanh giữ nhịp", e5p: "Mỗi khung hình được canh theo đúng lượng âm thanh mà loa đã phát. Nhờ vậy khẩu hình luôn khớp với lời nói.",
-  sh: "Phụ đề tiếng Việt, dịch ngay trên máy bạn", sp: "Mở phim có phụ đề tiếng Anh hoặc tiếng Trung và đọc bằng tiếng Việt, một mình hoặc kèm bản gốc. Các câu ở đoạn đang xem được dịch trước, nên bạn không phải chờ cả phim.",
+  sh: "Phụ đề AI, tạo ngay trên máy bạn", sp: "App viết phụ đề từ âm thanh và dịch phụ đề có sẵn của video, không cần dịch vụ đám mây. Bạn đọc riêng bản dịch hoặc kèm bản gốc. Các câu ở đoạn đang xem được làm trước, nên bạn không phải chờ cả phim.",
   f1h: "Phim không có phụ đề?", f1p: "App nghe tiếng của video và viết phụ đề trong lúc phát: tiếng Anh, Trung, Nhật, Hàn và Quảng Đông. Có trên macOS và Android.",
   f2h: "Không cần mạng", f2p: "Mô hình chỉ tải một lần, 317 MB cho tiếng Anh. Sau đó không có gì rời khỏi máy bạn.",
-  f3h: "Tiếng Nhật và tiếng Thái", f3p: "Cả hai được dịch qua tiếng Anh, vì chưa có mô hình nhỏ nào dịch thẳng sang tiếng Việt đủ tốt.",
+  f3h: "Sẽ có thêm ngôn ngữ", f3p: "Hiện app dịch sang tiếng Việt, từ tiếng Anh, Trung, Nhật, Thái và Hàn. Chúng tôi đang tìm thêm model nhỏ mà tốt cho các ngôn ngữ khác.",
   th: "Tối nay xem gì?", tp: "Bắt đầu bằng một link, hoặc dạo xem. YouTube, PeerTube, Internet Archive và các bài nói của CCC có sẵn, và bạn có thể thêm danh sách M3U hoặc nguồn JSON của mình.",
   r1h: "Phim được xem tự do", r1p: "Phim mở trên PeerTube, phim thuộc phạm vi công cộng của Internet Archive, bài giảng và hội thảo.",
   r2h: "Xem tiếp từ chỗ đã dừng", r2p: "Dán link, thả file vào, hoặc mở lại video cũ ở đúng giây đó.",
@@ -399,7 +399,7 @@ const VI = {
 };
 const UI = {
   en: { chapters: { open: "Start", engine: "Inside", subs: "Subtitles", tour: "Tour", ext: "Extension", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", title: document.title },
-  vi: { chapters: { open: "Mở đầu", engine: "Bên trong", subs: "Phụ đề", tour: "Dạo xem", ext: "Tiện ích", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hoạt hình", play: "Phát hoạt hình", seek: "Vị trí trên trang", next: "Bản kế tiếp", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Chưa có trong bản này", title: "Stream Player: stream video và tạo phụ đề tự động" },
+  vi: { chapters: { open: "Mở đầu", engine: "Bên trong", subs: "Phụ đề", tour: "Dạo xem", ext: "Tiện ích", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hoạt hình", play: "Phát hoạt hình", seek: "Vị trí trên trang", next: "Bản kế tiếp", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Chưa có trong bản này", title: "Stream Player: trình phát video có phụ đề AI ngay trên máy" },
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const EN = {};
