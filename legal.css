@@ -25,4 +25,4 @@ b { color: var(--text); font-weight: 600; }
 .date { color: var(--muted); font-size: 15px; }
 .short { margin-top: 28px; padding: 20px 24px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; }
 footer { border-top: 1px solid var(--line); padding: 28px var(--gutter) 44px; display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 15px; }
-footer a { padding: 8px 0; }
+footer a, footer > span { padding: 8px 0; }
