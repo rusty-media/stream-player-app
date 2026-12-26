@@ -46,6 +46,12 @@ xattr -dr com.apple.quarantine "/Applications/Stream Player.app"
 - **[Extension for Chrome and Edge](https://github.com/rusty-media/stream-player-extension):** finds the videos of a web page, with their subtitles, and opens them in the app.
 - **Interface in Vietnamese or English**, and Recent shared between your devices, encrypted in your own Google Drive.
 
+## From the browser into the app
+
+![The extension finds the film on a web page and opens it in Stream Player](images/extension.gif)
+
+The [extension for Chrome and Edge](https://github.com/rusty-media/stream-player-extension) lists the videos of a page. **Open in app** starts one on a Mac; elsewhere, copy the link and paste it into the app.
+
 ## What it plays
 
 | | |
