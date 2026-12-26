@@ -107,6 +107,18 @@ figcaption b { display: block; color: var(--text); font-weight: 500; font-size: 
 .plays tr:last-child > * { border-bottom: 1px solid var(--line); }
 .plays .no { color: var(--muted); }
 
+/* ---- the extension ---- */
+.finder { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px 72px; align-items: center; }
+.finder .head { margin-bottom: 36px; }
+.finder img { width: min(440px, 100%); justify-self: center; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 40px 90px -30px #000; }
+.finder dt { font-weight: 500; font-size: 19px; }
+.finder dd { margin: 4px 0 22px; color: var(--text-2); font-size: 16px; max-width: 54ch; }
+.finder .row { margin-top: 10px; }
+.finder details { margin-top: 20px; font-size: 16px; color: var(--text-2); }
+.finder summary { cursor: pointer; color: var(--sky); padding: 6px 0; }
+.finder ol { padding-left: 22px; }
+.finder code { font: 14.5px var(--mono); color: var(--text); }
+
 /* ---- download ---- */
 .get { min-height: 112svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 46svh var(--gutter) 90px; }
 .get .head { background: radial-gradient(closest-side, #07080CE6, transparent); padding: 30px 0; margin-top: -30px; text-align: center; justify-items: center; margin-bottom: 40px; }
@@ -125,9 +137,10 @@ figcaption b { display: block; color: var(--text); font-weight: 500; font-size: 
 .get > .small { text-align: center; margin-inline: auto; }
 
 /* ---- who makes it ---- */
-.maker { position: relative; z-index: 1; background: var(--bg); border-top: 1px solid var(--line); padding: 72px var(--gutter); display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 60px; }
-.maker h2 { font-size: clamp(30px, 3.4vw, 44px); }
-.maker .row { margin-top: 24px; }
+.maker { position: relative; z-index: 1; background: var(--bg); border-top: 1px solid var(--line); padding: 28px var(--gutter); display: flex; align-items: center; gap: 16px; }
+.maker img { width: 48px; height: 48px; border-radius: 50%; flex: none; }
+.maker h2 { font-size: 17px; font-weight: 500; letter-spacing: 0; line-height: 1.4; }
+.maker p { font-size: 15px; max-width: 90ch; }
 footer { background: var(--bg); border-top: 1px solid var(--line); padding: 40px var(--gutter) 60px; display: grid; gap: 14px; }
 footer p { font-size: 14.5px; color: var(--muted); max-width: 90ch; }
 footer nav { display: flex; flex-wrap: wrap; gap: 6px 26px; }
@@ -160,7 +173,8 @@ footer nav a { padding: 6px 0; }
   .engine .step { justify-content: flex-end; padding-bottom: calc(var(--hud) + 6svh); max-width: none; }
   .engine .step p { font-size: 16px; }
   section.wide { padding-top: 90px; }
-  .maker { grid-template-columns: 1fr; padding-block: 56px; }
+  .finder { grid-template-columns: 1fr; }
+  .maker { align-items: flex-start; }
   .facts, .files { grid-template-columns: 1fr; gap: 28px; }
   .files { gap: 14px; }
   .reel { gap: 52px 0; }
@@ -260,6 +274,34 @@ footer nav a { padding: 6px 0; }
       </div>
     </section>
 
+    <section class="wide" data-chapter="ext" id="extension">
+      <div class="finder">
+        <div>
+          <div class="head">
+            <h2 data-t="xh">Found a video on a website? Bring it over.</h2>
+            <p data-t="xp">Stream Player Link Finder is our extension for Chrome, Edge and other browsers based on Chromium. It notices which videos a page plays and hands them to the app.</p>
+          </div>
+          <dl>
+            <dt data-t="x1h">A button on the video</dt>
+            <dd data-t="x1p">Open in app starts it in Stream Player on a Mac. On other systems, copy the link and paste it into the app.</dd>
+            <dt data-t="x2h">With title and subtitles</dt>
+            <dd data-t="x2p">The subtitles that the page loaded travel inside the link, so the app can translate them.</dd>
+            <dt data-t="x3h">The best link on top</dt>
+            <dd data-t="x3p">The list puts the one with all qualities first and says which videos are protected and cannot be played. Links are forgotten when you close the tab.</dd>
+          </dl>
+          <div class="row">
+            <a class="btn" href="https://github.com/rusty-media/stream-player-extension/releases/latest" data-t="xg">Get the extension</a>
+            <a class="btn quiet" href="https://github.com/rusty-media/stream-player-extension" data-t="xs">Source code</a>
+          </div>
+          <details><summary data-t="xq">How to install it</summary><ol>
+            <li data-t="xi1">Download the .zip file, unpack it and keep the folder.</li>
+            <li><span data-t="xi2">Open this address and switch on Developer mode:</span> <code>chrome://extensions</code></li>
+            <li data-t="xi3">Choose Load unpacked and select the folder.</li></ol></details>
+        </div>
+        <img loading="lazy" src="images/extension.png" width="800" height="750" alt="List of the extension with two videos of a page, the first with subtitles, and the buttons Open in app and Copy link" data-alt="shot6">
+      </div>
+    </section>
+
     <section class="wide" data-chapter="plays" id="plays">
       <div class="head"><h2 data-t="ph">What it plays, and what it does not</h2></div>
       <table class="plays"><tbody>
@@ -298,13 +340,10 @@ footer nav a { padding: 6px 0; }
   </section>
 
   <section class="maker" id="developer">
-    <h2 data-t="mh">Made by Tony.H</h2>
+    <img loading="lazy" src="images/tonyh.jpg" width="192" height="192" alt="">
     <div>
-      <p data-t="mp">Tony.H develops Stream Player, the browser extension and the AV1 decoder, and publishes them on GitHub as rusty-media. The code of the extension and of the decoder is open.</p>
-      <div class="row">
-        <a class="btn quiet" href="https://github.com/rusty-media" data-t="mg">rusty-media on GitHub</a>
-        <a class="btn quiet" href="https://github.com/rusty-media/stream-player-app/issues" data-t="mc">Contact</a>
-      </div>
+      <h2 data-t="mh">Made by Tony.H</h2>
+      <p><span data-t="mp">Develops Stream Player, the extension and the AV1 decoder.</span> <a href="https://github.com/rusty-media" data-t="mg">rusty-media on GitHub</a> · <a href="https://github.com/rusty-media/stream-player-app/issues" data-t="mc">Contact</a></p>
     </div>
   </section>
 </main>
@@ -353,18 +392,24 @@ const VI = {
   r3h: "Cùng trình phát đó trên Android", r3p: "Android 7 trở lên, cầm dọc hay ngang đều được. Có cả phụ đề AI.",
   r4h: "Phụ đề tự động", r4p: "Tải các mô hình bạn cần một lần. Sau đó app tự viết và dịch phụ đề, không cần dịch vụ đám mây.",
   ph: "Phát được gì, và không phát được gì", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp và xem lại, YouTube, link magnet, file .torrent, file trên máy", p2: "Định dạng file", p3: "Hình", p3v: "H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG", p4: "Tiếng", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ chữ), chữ trong MP4, PGS của Blu-ray", p6: "Không hỗ trợ", p6v: "Mọi thứ có DRM, AVI, WMV, MPEG-2, DivX, RTSP",
+  xh: "Gặp video hay trên web? Mang vào app.", xp: "Stream Player Link Finder là tiện ích của chúng tôi cho Chrome, Edge và các trình duyệt khác dùng nhân Chromium. Nó nhận ra trang đang phát video nào và chuyển video đó cho app.",
+  x1h: "Nút ngay trên video", x1p: "Trên máy Mac, bấm Mở trong app là video chạy trong Stream Player. Trên hệ máy khác, bạn sao chép link rồi dán vào app.",
+  x2h: "Kèm tiêu đề và phụ đề", x2p: "Phụ đề mà trang đã tải đi cùng trong link, nên app dịch được luôn.",
+  x3h: "Link tốt nhất nằm trên cùng", x3p: "Danh sách xếp link có đủ các mức chất lượng lên đầu, và báo video nào bị khoá bản quyền nên không phát được. Đóng tab là các link được quên.",
+  xg: "Tải tiện ích", xs: "Mã nguồn", xq: "Cách cài", xi1: "Tải file .zip, giải nén và giữ lại thư mục.", xi2: "Mở địa chỉ này và bật Chế độ dành cho nhà phát triển:", xi3: "Chọn Tải tiện ích đã giải nén rồi chọn thư mục đó.",
   gh: "Tải Stream Player", gp: "Miễn phí, không cần tài khoản, không quảng cáo.",
   macp: "Cho máy Mac chip Apple. Mở file rồi kéo app vào Applications.", macq: "macOS báo không kiểm tra được app?", maca: "App chưa được Apple chứng thực. Chạy lệnh này một lần trong Terminal rồi mở lại:", dmac: "Tải cho macOS",
   andp: "Bản thử cho Android 7 trở lên. Android sẽ hỏi bạn có cho phép cài từ trình duyệt không.", andq: "File nhỏ hơn cho từng loại chip", a64: "64-bit, hầu hết điện thoại hiện nay", a32: "32-bit, điện thoại cũ, không có AV1", ax: "Chromebook và máy ảo", dand: "Tải cho Android",
   winp: "64-bit, chưa ai chạy thử. Chỉ một file, không cần cài.", dwin: "Tải cho Windows", all: "Mọi phiên bản và mã kiểm tra",
-  mh: "Phát triển bởi Tony.H", mp: "Tony.H phát triển Stream Player, tiện ích trình duyệt và bộ giải mã AV1, và phát hành trên GitHub với tên rusty-media. Mã nguồn của tiện ích và bộ giải mã đã được công khai.", mg: "rusty-media trên GitHub", mc: "Liên hệ",
+  mh: "Phát triển bởi Tony.H", mp: "Phát triển Stream Player, tiện ích trình duyệt và bộ giải mã AV1.", mg: "rusty-media trên GitHub", mc: "Liên hệ",
   fp: "Chính sách quyền riêng tư", ft: "Điều khoản sử dụng",
   fi: "Báo lỗi", fe: "Tiện ích Chrome tìm link video", fa: "Bộ giải mã AV1, mã nguồn mở", fl: "Chỉ phát những gì bạn có quyền xem. Stream Player không vượt qua khoá bản quyền và không liên kết với YouTube.", fc: "Phim trong hình:", fd: "các phim mở khác của Blender",
+  shot6: "Danh sách của tiện ích với hai video của một trang, video đầu có phụ đề, và các nút Open in app, Copy link",
   shot1: "Phim Sintel đang phát trong Stream Player, có dòng tiếng Việt và bản gốc tiếng Anh", shot2: "Các phim mở của Blender trên PeerTube, xếp thành lưới", shot3: "Trang chủ với ô dán link, các nền tảng và video đang xem dở", shot4: "Trang chủ trên điện thoại Android", shot5: "Phần cài đặt với các mô hình cho phụ đề và dịch",
 };
 const UI = {
-  en: { chapters: { open: "Start", engine: "Inside", subs: "Subtitles", tour: "Tour", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", title: document.title },
-  vi: { chapters: { open: "Mở đầu", engine: "Bên trong", subs: "Phụ đề", tour: "Dạo xem", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hoạt hình", play: "Phát hoạt hình", seek: "Vị trí trên trang", next: "Bản kế tiếp", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Chưa có trong bản này", title: "Stream Player: stream video và tạo phụ đề tự động" },
+  en: { chapters: { open: "Start", engine: "Inside", subs: "Subtitles", tour: "Tour", ext: "Extension", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", title: document.title },
+  vi: { chapters: { open: "Mở đầu", engine: "Bên trong", subs: "Phụ đề", tour: "Dạo xem", ext: "Tiện ích", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hoạt hình", play: "Phát hoạt hình", seek: "Vị trí trên trang", next: "Bản kế tiếp", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Chưa có trong bản này", title: "Stream Player: stream video và tạo phụ đề tự động" },
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const EN = {};

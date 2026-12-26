@@ -43,6 +43,7 @@ xattr -dr com.apple.quarantine "/Applications/Stream Player.app"
 - **Platforms:** YouTube, PeerTube, the Internet Archive, media.ccc.de and Academic Torrents are built in. Add your own M3U list or JSON source.
 - **Torrents:** choose the file first, only that one is downloaded.
 - **Playback:** 0.5× to 2× at the same pitch, chapters, HDR tone mapping, picture-in-picture, audio and subtitle tracks.
+- **[Extension for Chrome and Edge](https://github.com/rusty-media/stream-player-extension):** finds the videos of a web page, with their subtitles, and opens them in the app.
 - **Interface in Vietnamese or English**, and Recent shared between your devices, encrypted in your own Google Drive.
 
 ## What it plays
