@@ -50,7 +50,9 @@ p { text-wrap: pretty; color: var(--text-2); max-width: 62ch; }
 .skip { position: fixed; left: 12px; top: -60px; z-index: 50; background: var(--accent); color: var(--bg); padding: 10px 16px; border-radius: 10px; }
 .skip:focus { top: 12px; color: var(--bg); }
 
-#stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+/* It lies on the page, behind the opening or the download, and scrolls with it. */
+#stage { position: absolute; left: 0; top: 0; width: 100%; height: 100svh; z-index: 0; pointer-events: none; -webkit-mask: linear-gradient(#000 82%, transparent); mask: linear-gradient(#000 82%, transparent); }
+#stage.end { -webkit-mask: linear-gradient(transparent, #000 14%, #000 82%, transparent); mask: linear-gradient(transparent, #000 14%, #000 82%, transparent); }
 main, footer { position: relative; z-index: 1; }
 
 header { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 18px var(--gutter) 40px; background: linear-gradient(#07080CF2 40%, transparent); }
@@ -76,17 +78,11 @@ h1 { font-size: clamp(46px, 6.6vw, 92px); letter-spacing: -.035em; line-height: 
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .small { font-size: 14.5px; color: var(--muted); margin-top: 16px !important; }
 
-/* ---- what it can do: the scene stays, and the words beside it change ---- */
+/* ---- what it can do ---- */
 .engine { position: relative; padding: 60px var(--gutter); }
-.pin { display: grid; gap: 56px; }
+.pin { display: grid; gap: clamp(88px, 15svh, 150px); }
 .engine .step { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.75fr); gap: clamp(32px, 4.5vw, 80px); align-items: center; }
-.step video { display: block; width: 100%; height: auto; max-height: 68svh; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 30px 80px #000A, 0 0 90px #F9731614; pointer-events: auto; }
-.pinned .engine { height: 320svh; margin-top: -20svh; padding-block: 0; pointer-events: none; }
-.pinned .pin { position: sticky; top: 0; height: 100svh; align-items: center; }
-.pinned .step { grid-area: 1 / 1; opacity: 0; transform: translateY(28px); transition: opacity .22s, transform .35s; }
-.pinned .step.past { transform: translateY(-28px); }
-.pinned .step.on { opacity: 1; transform: none; transition-delay: .12s; }
-.pinned .solid { margin-top: -20svh; }
+.step img { display: block; width: 100%; height: auto; max-height: 68svh; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 30px 80px #000A, 0 0 90px #F9731614; }
 .engine .step p { margin-top: 16px; }
 .engine .step :is(h2, h3) { font-size: clamp(30px, 3.3vw, 48px); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
 .layer { font-weight: 500; font-size: 16px; color: var(--accent-hover); margin-bottom: 12px; display: block; }
@@ -97,8 +93,7 @@ h1 { font-size: clamp(46px, 6.6vw, 92px); letter-spacing: -.035em; line-height: 
 section.wide { padding: 100px var(--gutter) 10px; }
 .head { display: grid; gap: 16px; margin-bottom: 40px; }
 .head p { font-size: 18px; }
-.screen { perspective: 1500px; }
-.screen img { width: 100%; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 50px 120px -30px #000; transform: rotateX(var(--tilt, 0deg)) scale(var(--grow, 1)); transform-origin: 50% 0; }
+.screen img { width: 100%; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 50px 120px -30px #000; }
 .facts { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 44px; margin-top: 48px; }
 .facts p { font-size: 16px; margin-top: 8px; }
 
@@ -180,9 +175,7 @@ footer nav a { padding: 6px 0; }
   .file.yours { order: -1; }
   .hero p { font-size: 17.5px; margin: 16px 0 22px; }
   .flat .hero { background-position: center, 50% 110px; background-size: auto, 200px; }
-  .engine .step { grid-template-columns: 1fr; gap: 28px; } .step video { order: -1; }
-  .pinned .engine { margin-top: -42svh; }
-  .pinned .pin { align-items: center; padding-bottom: calc(var(--hud) + 12px); } .step video { max-height: 44svh; }
+  .engine .step { grid-template-columns: 1fr; gap: 28px; } .step img { order: -1; }
   .engine .step p { font-size: 16px; }
   section.wide { padding-top: 76px; }
   .maker { align-items: flex-start; }
@@ -195,7 +188,7 @@ footer nav a { padding: 6px 0; }
   .hud { gap: 12px; padding-right: 16px; } .hud output { min-width: 0; font-size: 14px; }
   header .ext { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .screen img { transform: none; } .btn, .pinned .step { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
 </head>
 <body>
@@ -233,7 +226,7 @@ footer nav a { padding: 6px 0; }
       <h2 data-t="e1h">Paste a link, and it plays</h2>
       <p data-t="e1p">The same goes for files, torrents and live channels. There is nothing else to install.</p>
       </div>
-      <video data-demo="open" width="960" height="626" muted loop playsinline preload="none" aria-label="The link of a film is pasted into the app, and the film plays" data-label="f1"></video>
+      <img data-demo="open" src="images/demo-open-en.jpg" loading="lazy" width="960" height="626" alt="The link of a film is pasted into the app, and the film plays" data-alt="f1">
     </div>
     <div class="step">
       <div class="say">
@@ -241,7 +234,7 @@ footer nav a { padding: 6px 0; }
       <h3 data-t="e2h">No subtitles? It writes them</h3>
       <p data-t="e2p">The app listens to the film and writes the subtitles while you watch.</p>
       </div>
-      <video data-demo="ai" width="960" height="626" muted loop playsinline preload="none" aria-label="AI subtitles are switched on in the menu, and lines appear under the film" data-label="f2"></video>
+      <img data-demo="ai" src="images/demo-ai-en.jpg" loading="lazy" width="960" height="626" alt="AI subtitles are switched on in the menu, and lines appear under the film" data-alt="f2">
     </div>
     <div class="step">
       <div class="say">
@@ -249,7 +242,7 @@ footer nav a { padding: 6px 0; }
       <h3 data-t="e3h">Foreign films, in your language</h3>
       <p data-t="e3p">It translates the subtitles for you. Read only the translation, or keep the original beside it to learn the language. For now into Vietnamese.</p>
       </div>
-      <video data-demo="translate" width="960" height="626" muted loop playsinline preload="none" aria-label="The translation is switched on, and Vietnamese lines appear with the English ones" data-label="f3"></video>
+      <img data-demo="translate" src="images/demo-translate-en.jpg" loading="lazy" width="960" height="626" alt="The translation is switched on, and Vietnamese lines appear with the English ones" data-alt="f3">
     </div>
     <div class="step">
       <div class="say">
@@ -257,7 +250,7 @@ footer nav a { padding: 6px 0; }
       <h3 data-t="e4h">Carry on where you stopped</h3>
       <p data-t="e4p">The app remembers where you stopped. Sign in with Google if you want your other devices to know it, too.</p>
       </div>
-      <video data-demo="resume" width="960" height="626" muted loop playsinline preload="none" aria-label="A film is chosen under Continue watching and goes on where it was stopped" data-label="f4"></video>
+      <img data-demo="resume" src="images/demo-resume-en.jpg" loading="lazy" width="960" height="626" alt="A film is chosen under Continue watching and goes on where it was stopped" data-alt="f4">
     </div>
     <div class="step">
       <div class="say">
@@ -265,7 +258,7 @@ footer nav a { padding: 6px 0; }
       <h3 data-t="e5h">Watch while you do something else</h3>
       <p data-t="e5p">Shrink the film into a small window in the corner. Slow it down or speed it up, and voices still sound natural.</p>
       </div>
-      <video data-demo="small" width="960" height="626" muted loop playsinline preload="none" aria-label="The player shrinks into a small window over a web page" data-label="f5"></video>
+      <img data-demo="small" src="images/demo-small-en.jpg" loading="lazy" width="960" height="626" alt="The player shrinks into a small window over a web page" data-alt="f5">
     </div>
     </div>
   </section>
@@ -438,7 +431,7 @@ const UI = {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const EN = {};
 $$("[data-t]").forEach(e => EN[e.dataset.t] = e.textContent);
-$$("[data-alt]").forEach(e => EN[e.dataset.alt] = e.alt); $$("[data-label]").forEach(e => EN[e.dataset.label] = e.getAttribute("aria-label"));
+$$("[data-alt]").forEach(e => EN[e.dataset.alt] = e.alt);
 const saved = k => { try { return localStorage.getItem(k); } catch { return null; } };
 let lang = new URLSearchParams(location.search).get("lang") || saved("lang") || (/^vi/i.test(navigator.language) ? "vi" : "en");
 if (!UI[lang]) lang = "en";
@@ -454,7 +447,6 @@ function words() {
   document.documentElement.lang = lang; document.title = u.title;
   $$("[data-t]").forEach(e => e.textContent = d[e.dataset.t] ?? EN[e.dataset.t]);
   $$("[data-alt]").forEach(e => e.alt = d[e.dataset.alt]);
-  $$("[data-label]").forEach(e => e.setAttribute("aria-label", d[e.dataset.label]));
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $$("[data-since]").forEach(e => { e.textContent = u.next; e.hidden = !!release && newer(release.version, e.dataset.since); if (e.hidden) e.style.display = "none"; });
   $("#seek").setAttribute("aria-label", u.seek); roll();
@@ -480,10 +472,9 @@ fetch("latest.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.
 }).catch(() => {}); // the buttons already lead to the page of releases
 
 /* ----------------------------------------------- scroll position = playhead */
-const chapters = $$("[data-chapter]"), steps = $$(".step"), seek = $("#seek"), screenImg = $(".screen img");
+const chapters = $$("[data-chapter]"), steps = $$(".step"), seek = $("#seek");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-document.documentElement.classList.add("pinned");
-let view = { engine: 0, hero: 0, get: 0, shown: 1, lift: 0 }, seeking = false;
+let atEnd = false, seen = true, seeking = false; // where the scene lies, and whether it is on the screen
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => (x = clamp(x), x * x * (3 - 2 * x));
 function scrolled() {
   const y = scrollY, h = innerHeight, max = document.documentElement.scrollHeight - h, p = max > 0 ? y / max : 0;
@@ -494,34 +485,28 @@ function scrolled() {
   const name = UI[lang].chapters[now.dataset.chapter];
   if ($("#chapter").textContent !== name) $("#chapter").textContent = name;
   seek.setAttribute("aria-valuetext", name);
-  const top = s => $(s).getBoundingClientRect().top;
-  const inside = $(".engine").getBoundingClientRect(), room = inside.height - h * 1.2;
-  view.engine = smooth(1 - inside.top / $(".engine").offsetTop);
-  const at = Math.floor(clamp(-inside.top / room, 0, .999) * steps.length);
-  steps.forEach((s, i) => { s.classList.toggle("on", i === at); s.classList.toggle("past", i < at); });
-  const near = inside.top < h * 1.5 && inside.bottom > 0;
+  // Of the filmed features, the one nearest to the middle plays.
+  const inside = $(".engine").getBoundingClientRect(), near = inside.top < h * 1.5 && inside.bottom > 0;
+  const off = films.all.map(v => { const r = v.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - h / 2); }), at = off.indexOf(Math.min(...off));
   if (near !== films.near || at !== films.at) { films.near = near; films.at = at; roll(); }
-  const solid = top(".solid"); view.get = smooth(1 - (top(".get") - h * .4) / (h * .55));
-  view.lift = Math.max(0, -top(".get")) / h; // at the end the scene scrolls away with its words
-  view.shown = Math.max(clamp((solid - h * .1) / (h * .6)), view.get);
-  const r = screenImg.getBoundingClientRect(), t = calm.matches ? 0 : clamp((r.top - h * .12) / (h * .8));
-  screenImg.style.setProperty("--tilt", (t * 34).toFixed(2) + "deg"); screenImg.style.setProperty("--grow", (1 - t * .08).toFixed(3));
+  const end = $(".get").getBoundingClientRect().top, stage = $("#stage");
+  atEnd = end < h; stage.classList.toggle("end", atEnd); stage.style.top = (atEnd ? Math.round(end + y) : 0) + "px";
+  seen = atEnd ? end > -h : y < h;
   wake();
 }
 addEventListener("scroll", scrolled, { passive: true }); addEventListener("resize", scrolled); addEventListener("load", scrolled);
 seek.addEventListener("input", () => { seeking = true; scrollTo({ top: seek.value / 1000 * (document.documentElement.scrollHeight - innerHeight), behavior: "instant" }); });
 addEventListener("pointerup", () => seeking = false); seek.addEventListener("change", () => seeking = false);
-// The filmed features: only the one that is seen plays, and the next one is loaded before it is needed.
-const films = { near: false, at: 0, all: $$(".step video") };
+// The filmed features: only the one that is seen moves, and the next one is loaded before it is needed. They are
+// moving pictures and not videos, so that tools which look for videos on a page leave them alone.
+const films = { near: false, at: 0, all: $$(".step img"), ahead: new Image() };
 function roll() {
+  const moving = films.near && running && !calm.matches, file = i => `images/demo-${films.all[i].dataset.demo}-${lang}`;
   films.all.forEach((v, i) => {
-    const file = `images/demo-${v.dataset.demo}-${lang}`, ahead = i - films.at;
-    if (v.file !== file) { v.file = file; v.poster = file + ".jpg"; v.removeAttribute("src"); v.load(); }
-    v.controls = calm.matches;
-    if (films.near && (ahead === 0 || ahead === 1) && !v.src) { v.preload = "auto"; v.src = file + ".mp4"; }
-    if (films.near && ahead === 0 && running && !calm.matches) v.play().catch(() => {}); // a phone that saves its battery shows the picture
-    else { v.pause(); if (ahead) v.currentTime = 0; }
+    const src = file(i) + (moving && i === films.at ? ".webp" : ".jpg");
+    if (v.getAttribute("src") !== src) v.src = src;
   });
+  if (moving && films.at + 1 < films.all.length) films.ahead.src = file(films.at + 1) + ".webp";
 }
 // A picture that moves: it rests with the page, and for people who asked for less motion.
 function demos() {
@@ -711,60 +696,56 @@ function scene() {
   });
 
   // --- state that follows its target softly
-  const s = { e: 0, shown: 1, get: 0, eng: 0, mx: 0, my: 0}; let mx = 0, my = 0, clock = 0, last = 0, first = true, resting = false, late = 0, sharp = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
+  const s = { mx: 0, my: 0 }; let mx = 0, my = 0, clock = 0, last = 0, first = true, resting = false, late = 0, sharp = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
   addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !calm.matches) { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; if (running) wake(); } }, { passive: true });
   const mix = (a, b, t) => a + (b - a) * t;
 
   draw = t => {
-    frame = 0; const gap = t - last, moving = running && !calm.matches && !document.hidden;
+    frame = 0; if (!seen) return; // nothing to draw until the next scroll
+    const gap = t - last, moving = running && !calm.matches && !document.hidden;
     if (lite && resting && moving && gap < 30) return wake();
     if (gap < 200) { late += ((gap > (lite && resting ? 48 : 26) ? 1 : 0) - late) * .03; if (late > .6 && sharp > 1) { sharp -= .25; late = 0; } }
     const dt = Math.min(gap / 1000, .05); last = t; if (moving) clock += dt;
     const k = first || calm.matches ? 1 : 1 - Math.exp(-dt * 7); first = false; let rest = 0;
     const follow = (key, to) => { const d = to - s[key]; rest = Math.max(rest, Math.abs(d)); s[key] += d * k; };
-    const apart = view.engine * (1 - view.get);
-    follow("eng", apart); follow("get", view.get); follow("shown", view.shown); follow("mx", mx); follow("my", my);
+    follow("mx", mx); follow("my", my);
     resting = rest < .01; const w = Math.round(canvas.clientWidth * sharp), h = Math.round(canvas.clientHeight * sharp);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (s.shown < .004 && view.shown < .004) return; // hidden behind the text: nothing to draw until the next scroll
-    const aspect = w / h, narrow = aspect < 1, eye = [0, 0, 8.6], fade = s.shown;
+    const aspect = w / h, narrow = aspect < 1, eye = [0, 0, 8.6];
     const VP = mul(lens(.72, aspect, .1, 60), move(-eye[0], -eye[1], -eye[2])), halfW = Math.tan(.36) * 8.6 * aspect;
 
     // place of the logo: right of the words, or above them on a phone; in the middle at the end
-    const e = s.eng, g = s.get, big = narrow ? Math.min(.62, halfW * .36) : clamp(halfW * .2, .72, 1.1);
-    let X = narrow ? 0 : halfW * .46, Y = narrow ? 1.5 : .05;
-    X = mix(X, narrow ? 0 : halfW * .42, e); X = mix(X, 0, g); Y = mix(Y, narrow ? 1.2 : .1, e); Y = mix(Y, 1.78, g) + view.lift * 6.47;
-    const scale = big * mix(mix(1, .7, e), narrow ? .85 : .68, g);
+    const g = atEnd ? 1 : 0, big = narrow ? Math.min(.62, halfW * .36) : clamp(halfW * .2, .72, 1.1);
+    const X = narrow || atEnd ? 0 : halfW * .46, Y = atEnd ? 1.78 : narrow ? 1.5 : .05;
+    const scale = big * (atEnd ? narrow ? .85 : .68 : 1);
     const turn = clock * Math.PI * 2 / 9, yaw = -.24 + .21 * Math.sin(turn) + s.mx * .16, pitch = .1 + .06 * (1 - Math.cos(turn)) + s.my * .1;
     const M = mul(move(X, Y + .05 * Math.sin(turn * .7), 0), mul(turnX(pitch), mul(turnY(yaw), size(scale))));
 
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.useProgram(matter.p); let u = matter.u; gl.uniformMatrix4fv(u.VP, false, VP); gl.uniform3fv(u.eye, eye); gl.uniform1i(u.film, 0); gl.uniform2f(u.cell, 0, 1);
     gl.uniform1f(u.sweep, -3 + 6 * ((clock / 5.5) % 1));
-    const logo = fade * (1 - smooth((e - .1) / .45)); // it leaves when the demos come
     const part = p => {
       const at = mul(M, move(p.x || 0, p.y || 0, p.z || 0)); gl.uniformMatrix4fv(u.M, false, at); gl.uniform3fv(u.A, p.A); gl.uniform3fv(u.B, p.B);
-      gl.uniform1f(u.glow, p.glow); gl.uniform1f(u.rim, p.rim); gl.uniform1f(u.light, 1); gl.uniform1f(u.alpha, logo * (p.glass ? .86 : 1));
+      gl.uniform1f(u.glow, p.glow); gl.uniform1f(u.rim, p.rim); gl.uniform1f(u.light, 1); gl.uniform1f(u.alpha, p.glass ? .86 : 1);
       gl.uniform1f(u.picture, p.vertical ? -1 : (p.pic || 0) * ready); gl.uniform2f(u.shift, p.px || 0, p.py || 0); gl.bindVertexArray(p.m.a); gl.drawElements(gl.TRIANGLES, p.m.n, gl.UNSIGNED_SHORT, 0);
     };
-    if (logo > .01) PARTS.forEach(part);
+    PARTS.forEach(part);
 
-    // the film runs around the logo at the start and at the end, and leaves with it
-    const near = fade * (1 - smooth(e * 1.5));
-    if (near > .01) {
+    // the film runs around the logo
+    {
       gl.useProgram(film.p); u = film.u; const r = mix(2.75, 3.3, g);
       gl.uniformMatrix4fv(u.VP, false, VP); gl.uniform3fv(u.eye, eye); gl.uniform1i(u.film, 0);
       const lean = mul(turnZ(mix(-.2, -.12, g)), mul(turnX(.12 + s.my * .05), turnY(s.mx * .12 + Math.PI)));
-      gl.uniformMatrix4fv(u.M, false, mul(move(X, Y - e * 3 + big * mix(.3, .1, g), 0), mul(lean, size(big * mix(1, .86, g) * (1 + e)))));
-      gl.uniform1f(u.radius, r); gl.uniform1f(u.pitch, narrow ? 3.4 : 3.05); gl.uniform1f(u.width, 1.12); gl.uniform1f(u.turns, 1.55); gl.uniform1f(u.run, clock * .32); gl.uniform1f(u.alpha, near); gl.uniform1f(u.ready, ready);
+      gl.uniformMatrix4fv(u.M, false, mul(move(X, Y + big * mix(.3, .1, g), 0), mul(lean, size(big * mix(1, .86, g)))));
+      gl.uniform1f(u.radius, r); gl.uniform1f(u.pitch, narrow ? 3.4 : 3.05); gl.uniform1f(u.width, 1.12); gl.uniform1f(u.turns, 1.55); gl.uniform1f(u.run, clock * .32); gl.uniform1f(u.alpha, 1); gl.uniform1f(u.ready, ready);
       gl.bindVertexArray(coil); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2);
     }
 
     // light
     let n = 0; const spot = (x, y, z, r, c, a) => sd.set([x, y, z, r, c[0], c[1], c[2], a], 8 * n++);
     const orange = [1, .42, .08], blue = [.2, .48, 1];
-    spot(-.4, 0, .3, 2.5, orange, .34 * logo); spot(.62, 0, .3, 1.7, blue, .3 * logo);
+    spot(-.4, 0, .3, 2.5, orange, .34); spot(.62, 0, .3, 1.7, blue, .3);
     gl.bindBuffer(gl.ARRAY_BUFFER, dotData); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sd, 0, n * 8);
     gl.useProgram(spots.p); u = spots.u; gl.uniformMatrix4fv(u.VP, false, VP); gl.uniformMatrix4fv(u.M, false, M); gl.uniform1f(u.px, h / (2 * Math.tan(.36)) * scale);
     gl.blendFunc(gl.ONE, gl.ONE); gl.bindVertexArray(dots); gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.POINTS, 0, n);
