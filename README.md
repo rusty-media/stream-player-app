@@ -47,6 +47,16 @@ xattr -dr com.apple.quarantine "/Applications/Stream Player.app"
 - **[Extension for Chrome and Edge](https://github.com/rusty-media/stream-player-extension):** finds the videos of a web page, with their subtitles, and opens them in the app.
 - **Interface in Vietnamese or English**, and Recent shared between your devices, encrypted in your own Google Drive.
 
+## Share Recent between your devices
+
+Optional, on macOS, Windows and Android with Google Play services. The list is encrypted before it goes to a hidden folder of your own Google Drive.
+
+1. **First device:** open **Settings → Account** and choose **Sign in with Google**. Allow the app to use its folder in Google Drive, go back to the app and choose **Turn on**.
+2. **Write down the sync code** that the app shows. Without it nobody can read the list, not even you.
+3. **Every other device:** sign in with the same Google account and enter the code. On Android, **Scan QR code** reads it from the first device, under **Show sync code**.
+
+What is shared, what to do without the code, and how to sign out or delete the data: [on the website](https://rusty-media.github.io/stream-player-app/#sync).
+
 ## From the browser into the app
 
 ![The extension finds the film on a web page and opens it in Stream Player](images/extension.gif)

@@ -131,7 +131,8 @@ figcaption b { display: block; color: var(--text); font-weight: 500; font-size: 
 .finder .row { margin-top: 10px; }
 .finder details { margin-top: 20px; font-size: 16px; color: var(--text-2); }
 .finder summary { cursor: pointer; color: var(--sky); padding: 6px 0; }
-.finder ol { padding-left: 22px; }
+.finder ol, .finder ul { padding-left: 22px; }
+.facts.even { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
 .finder code { font: 14.5px var(--mono); color: var(--text); }
 
 /* ---- download ---- */
@@ -188,7 +189,7 @@ footer nav a { padding: 6px 0; }
   .engine .step p { font-size: 16px; }
   section.wide { padding-top: 76px; }
   .maker { align-items: flex-start; }
-  .facts, .files { grid-template-columns: 1fr; gap: 28px; }
+  .facts, .facts.even, .files { grid-template-columns: 1fr; gap: 28px; }
   .files { gap: 14px; }
   .reel { gap: 40px 0; }
   .reel figure { width: 100%; }
@@ -322,6 +323,28 @@ footer nav a { padding: 6px 0; }
       </div>
     </section>
 
+    <section class="wide" data-chapter="sync" id="sync">
+      <div class="head"><h2 data-t="yh">Stop on one device, go on with the next</h2><p data-t="yp">Sign in with Google on each device, and Continue Watching is the same on all of them, with the place where each video stopped. The list is encrypted before it goes to your own Google Drive, so neither Google nor we can read it. The app works without an account, too.</p></div>
+      <div class="finder">
+        <div class="facts even">
+          <div><h3 data-t="y1h">1. On the first device</h3><p data-t="y1p">Open Settings → Account and choose Sign in with Google. Allow the app to use its folder in Google Drive, go back to the app and choose Turn on.</p></div>
+          <div><h3 data-t="y2h">2. Write down the sync code</h3><p data-t="y2p">The app shows a code of 28 letters and digits. Keep it in a safe place: without it nobody can read the list, not even you.</p></div>
+          <div><h3 data-t="y3h">3. On every other device</h3><p data-t="y3p">Sign in with the same Google account and enter the code. An Android phone can scan it: choose Show sync code on the first device, then Scan QR code on the phone.</p></div>
+        </div>
+        <details><summary data-t="yq">What is shared, and what is not</summary><ul>
+          <li data-t="yq1">Shared: the 50 newest videos from links and magnet links, where each one stopped, and the Watch List that the browser extension fills.</li>
+          <li data-t="yq2">Not shared: files on your device, downloads and settings.</li>
+          <li data-t="yq3">It works on macOS, Windows and Android with Google Play services, not on Linux.</li></ul></details>
+        <details><summary data-t="yl">Lost the sync code?</summary><ul>
+          <li data-t="yl1">A device that is still signed in shows it: Settings → Account → Show sync code.</li>
+          <li data-t="yl2">If no device is signed in any more, nobody can read the shared list. Sign in, and where the app asks for the code, choose Delete synced data, then Turn on: you get a new code. The list that is still on your device is kept.</li></ul></details>
+        <details><summary data-t="yo">Sign out, or delete the data</summary><ul>
+          <li data-t="yo1">Sign out removes the list from this device. It stays encrypted in Google Drive for 60 days; sign in again with the code to get it back.</li>
+          <li data-t="yo2">Sign out everywhere does the same on this device, and all other devices have to sign in again before they sync.</li>
+          <li data-t="yo3">Delete synced data deletes the list from Google Drive. Each device keeps its own.</li></ul></details>
+      </div>
+    </section>
+
     <section class="wide" data-chapter="plays" id="plays">
       <div class="head"><h2 data-t="ph">What it plays, and what it does not</h2></div>
       <table class="plays"><tbody>
@@ -428,6 +451,13 @@ const VI = {
   x3h: "Link tốt nhất ở trên cùng", x3p: "Link có đủ các mức chất lượng được xếp lên đầu. Video nào bị khoá, không phát được, tiện ích cũng báo cho bạn biết. Đóng tab là danh sách link bị xoá.",
   xoh: "Đang dùng điện thoại?", xop: "Không cần tiện ích. Dán link trang web vào là mở được video trong app.", xo: "Dán link",
   xg: "Tải tiện ích", xs: "Mã nguồn", xq: "Cách cài", xi1: "Tải file .zip về, giải nén ra và đừng xoá thư mục đó.", xi2: "Mở địa chỉ này rồi bật Chế độ dành cho nhà phát triển:", xi3: "Bấm Tải tiện ích đã giải nén rồi chọn thư mục vừa giải nén.",
+  yh: "Xem dở máy này, xem tiếp máy kia", yp: "Đăng nhập Google trên từng máy là mục Xem tiếp ở máy nào cũng giống nhau, mở phim ra đúng chỗ đang xem dở. Danh sách được mã hoá trước khi lên Google Drive của bạn, nên Google và chúng tôi đều không đọc được. Không đăng nhập thì app vẫn dùng bình thường.",
+  y1h: "1. Trên máy đầu tiên", y1p: "Mở Cài đặt → Tài khoản, bấm Đăng nhập bằng Google. Cho phép app dùng thư mục của app trong Google Drive, rồi quay lại app và bấm Bật.",
+  y2h: "2. Ghi lại mã đồng bộ", y2p: "App hiện một mã gồm 28 chữ và số. Hãy cất mã ở chỗ an toàn: mất mã thì không ai đọc được danh sách, kể cả bạn.",
+  y3h: "3. Trên các máy còn lại", y3p: "Đăng nhập cùng tài khoản Google rồi nhập mã. Điện thoại Android quét được mã: bấm Xem mã đồng bộ trên máy đầu tiên, rồi bấm Quét mã QR trên điện thoại.",
+  yq: "Những gì được đồng bộ", yq1: "Có đồng bộ: 50 video gần nhất mở từ link và link magnet, chỗ đang xem dở của từng video, và Danh sách chờ mà tiện ích trình duyệt lưu.", yq2: "Không đồng bộ: file trong máy, video đã tải về và cài đặt.", yq3: "Dùng được trên macOS, Windows và máy Android có Google Play services, chưa có trên Linux.",
+  yl: "Mất mã đồng bộ?", yl1: "Máy nào còn đăng nhập thì xem lại được: Cài đặt → Tài khoản → Xem mã đồng bộ.", yl2: "Nếu không còn máy nào đăng nhập thì không ai đọc được danh sách đã đồng bộ nữa. Bạn đăng nhập, tới chỗ app hỏi mã thì bấm Xoá dữ liệu đồng bộ, rồi bấm Bật để có mã mới. Danh sách còn trên máy vẫn được giữ.",
+  yo: "Đăng xuất hoặc xoá dữ liệu", yo1: "Đăng xuất: xoá danh sách khỏi máy này. Bản mã hoá vẫn nằm trong Google Drive 60 ngày, đăng nhập lại và nhập mã là lấy lại được.", yo2: "Đăng xuất mọi thiết bị: máy này như trên, còn các máy khác phải đăng nhập lại mới đồng bộ tiếp.", yo3: "Xoá dữ liệu đồng bộ: xoá danh sách khỏi Google Drive. Danh sách trên từng máy vẫn còn.",
   gh: "Tải Stream Player", gp: "Miễn phí, không quảng cáo, không cần đăng ký.",
   macp: "Dành cho Mac chip Apple. Mở file vừa tải rồi kéo app vào Applications.", macq: "macOS không cho mở app?", maca: "Vì app chưa được Apple chứng thực. Bạn chạy lệnh này một lần trong Terminal rồi mở lại:", dmac: "Tải cho macOS",
   andp: "Bản thử nghiệm, cho Android 7 trở lên. Lúc cài, máy sẽ hỏi bạn có cho phép cài app từ trình duyệt không.", andq: "Cần file nhẹ hơn?", a64: "Hầu hết điện thoại từ khoảng 2016: tải bản này trước", a32: "Nếu bản trên báo không cài được: máy cũ hơn hoặc máy rất rẻ, không xem được AV1", ax: "dành cho Chromebook và máy ảo", dand: "Tải cho Android",
@@ -440,8 +470,8 @@ const VI = {
   shot1: "Phim Sintel đang phát trong Stream Player, phụ đề tiếng Việt đi cùng câu gốc tiếng Anh", shot2: "Danh sách phim mở của Blender trên PeerTube", shot3: "Phim Sintel dừng ở 2:03, phụ đề có cả tiếng Anh và tiếng Việt", shot4: "Phim đang phát trên điện thoại Android xoay ngang", shot5: "Trang cài đặt, chỗ chọn model viết và dịch phụ đề",
 };
 const UI = {
-  en: { chapters: { open: "Start", engine: "Features", subs: "Subtitles", tour: "Tour", ext: "Extension", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", title: document.title },
-  vi: { chapters: { open: "Mở đầu", engine: "Làm được gì", subs: "Phụ đề", tour: "Có gì xem", ext: "Tiện ích", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hình động", play: "Chạy hình động", seek: "Vị trí trên trang", next: "Có ở bản sau", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Bản này chưa có", title: "Stream Player: trình phát video có phụ đề AI ngay trên máy" },
+  en: { chapters: { open: "Start", engine: "Features", subs: "Subtitles", tour: "Tour", ext: "Extension", sync: "Sync", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", title: document.title },
+  vi: { chapters: { open: "Mở đầu", engine: "Làm được gì", subs: "Phụ đề", tour: "Có gì xem", ext: "Tiện ích", sync: "Đồng bộ", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hình động", play: "Chạy hình động", seek: "Vị trí trên trang", next: "Có ở bản sau", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Bản này chưa có", title: "Stream Player: trình phát video có phụ đề AI ngay trên máy" },
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const EN = {};
