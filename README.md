@@ -39,8 +39,8 @@ xattr -dr com.apple.quarantine "/Applications/Stream Player.app"
 | ![Settings with the models for subtitles](images/ai-models.jpg) | ![Playing on an Android phone](images/android-player.jpg) |
 
 - **Plays what you paste:** links to videos, HLS streams, magnet links and `.torrent` files. Or drop a file on the window.
-- **AI subtitles from the sound:** writes them offline while the video plays, for English, Chinese, Japanese, Korean and Cantonese. On macOS and Android.
-- **AI translation of subtitles:** offline, alone or together with the original. For now into Vietnamese, from English, Chinese, Japanese, Thai and Korean. Models for other languages will follow.
+- **AI subtitles from the sound:** writes them offline while the video plays, for Vietnamese, English, Chinese, Japanese, Korean, Cantonese and Thai. On macOS and Android.
+- **AI translation of subtitles:** offline, alone or together with the original. For now from English, Chinese, Japanese and Korean into Vietnamese, and from Thai into English. Models for other languages will follow.
 - **Platforms:** PeerTube, the Internet Archive, media.ccc.de and Academic Torrents are built in. Add your own M3U list or JSON source.
 - **Torrents:** choose the file first, only that one is downloaded.
 - **Playback:** 0.5× to 2× at the same pitch, chapters, HDR tone mapping, picture-in-picture, audio and subtitle tracks.
@@ -70,11 +70,13 @@ Made by others. The website names [their authors and licenses](https://rusty-med
 | Model | What it does |
 | --- | --- |
 | [SenseVoiceSmall](https://huggingface.co/FunAudioLLM/SenseVoiceSmall) | Writes down what is said: English, Chinese, Japanese, Korean, Cantonese |
+| [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) | Writes down Vietnamese, and finds where the language changes |
+| [Typhoon ASR Edge](https://huggingface.co/typhoon-ai/typhoon-asr-edge) | Writes down Thai |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | Finds where somebody speaks |
 | [envit5-translation](https://huggingface.co/VietAI/envit5-translation) | English to Vietnamese |
 | [HachimiMT-60](https://huggingface.co/ngocdang83/HachimiMT-60-zh-vi) | Chinese to Vietnamese |
 | [OPUS-MT ja-en](https://huggingface.co/Helsinki-NLP/opus-mt-ja-en) | Japanese to English, on the way to Vietnamese |
-| [OPUS-MT th-en](https://huggingface.co/Helsinki-NLP/opus-mt-th-en) | Thai to English, on the way to Vietnamese |
+| [OPUS-MT th-en](https://huggingface.co/Helsinki-NLP/opus-mt-th-en) | Thai to English |
 | [OPUS-MT ko-en](https://huggingface.co/Helsinki-NLP/opus-mt-ko-en) | Korean to English, on the way to Vietnamese |
 
 ## What it plays

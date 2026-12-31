@@ -34,9 +34,9 @@
 <main>
 <article data-in="en" lang="en">
 <h1>AI models and their authors</h1>
-<p class="date">List of 26 December 2026</p>
+<p class="date">List of 31 December 2026</p>
 <p class="short">Stream Player writes and translates subtitles with models that other people made and share. We did not train any of them. This page says who did, where the original is, and under which license.</p>
-<p>The models are not part of the app. It downloads those you need, once, when you ask for them, from <a href="https://github.com/thanhngochoang/image-generator-model/releases">our copy on GitHub</a>. After that they run on your device.</p>
+<p>The models are not part of the app. It downloads those you need, once, when you ask for them, from <a href="https://github.com/thanhngochoang/image-generator-model/releases">our copy on GitHub</a>, or from their publisher where this page says so. After that they run on your device.</p>
 
 <h2>Writing subtitles from the sound</h2>
 <section class="model">
@@ -50,6 +50,26 @@
 </dl>
 </section>
 <section class="model">
+<h3>TinyASR</h3>
+<p>Writes down Vietnamese, and finds where the language changes · 41 MB</p>
+<dl>
+<dt>Author</dt><dd>dkaraush / Telegram Messenger</dd>
+<dt>Repository</dt><dd><a href="https://huggingface.co/TelegramMessenger/TinyASR">TelegramMessenger/TinyASR</a></dd>
+<dt>License</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. Trained on YODAS v3, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</dd>
+<dt>Changed</dt><dd>The models are not changed. The program that runs them is <a href="https://github.com/rusty-media/tinyasr">our copy</a> of <a href="https://github.com/dkaraush/tinyasr">the original</a>, with a small addition.</dd>
+</dl>
+</section>
+<section class="model">
+<h3>Typhoon ASR Edge</h3>
+<p>Writes down Thai, if you choose Thai · 44 MB</p>
+<dl>
+<dt>Author</dt><dd>Typhoon, SCB 10X</dd>
+<dt>Repository</dt><dd><a href="https://huggingface.co/typhoon-ai/typhoon-asr-edge">typhoon-ai/typhoon-asr-edge</a></dd>
+<dt>License</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></dd>
+<dt>Changed</dt><dd>Converted to ONNX with 8-bit numbers by <a href="https://huggingface.co/pythainlp/pythaiasr-typhoon-asr-edge-onnx">PyThaiNLP</a>. The app downloads it from there.</dd>
+</dl>
+</section>
+<section class="model">
 <h3>Silero VAD</h3>
 <p>Finds where somebody speaks · 0.6 MB</p>
 <dl>
@@ -60,7 +80,7 @@
 </section>
 
 <h2>Translating subtitles</h2>
-<p>So far we have chosen models that translate into Vietnamese. Models for other languages will be added here.</p>
+<p>These translate into Vietnamese. Models for other languages will be added here.</p>
 <section class="model">
 <h3>envit5-translation</h3>
 <p>English to Vietnamese · 317 MB</p>
@@ -82,8 +102,8 @@
 </dl>
 </section>
 
-<h2>Translating into English first</h2>
-<p>For Japanese, Thai and Korean, these write English, and envit5-translation makes Vietnamese of it.</p>
+<h2>Translating into English</h2>
+<p>For Japanese and Korean, envit5-translation then makes Vietnamese of the English. Thai is shown in English.</p>
 <section class="model">
 <h3>OPUS-MT ja-en</h3>
 <p>Japanese to English · 143 MB</p>
@@ -122,9 +142,9 @@
 </article>
 <article data-in="vi" lang="vi">
 <h1>Model AI và tác giả</h1>
-<p class="date">Cập nhật ngày 26 tháng 12 năm 2026</p>
+<p class="date">Cập nhật ngày 31 tháng 12 năm 2026</p>
 <p class="short">Stream Player viết và dịch phụ đề được là nhờ những model do người khác làm ra và chia sẻ. Chúng tôi không tự huấn luyện model nào. Trang này ghi lại ai là tác giả, bản gốc nằm ở đâu và dùng giấy phép gì.</p>
-<p>App không kèm sẵn model. Bạn cần model nào thì app tải model đó, chỉ một lần, từ <a href="https://github.com/thanhngochoang/image-generator-model/releases">bản sao của chúng tôi trên GitHub</a>. Tải xong là model chạy ngay trên máy bạn.</p>
+<p>App không kèm sẵn model. Bạn cần model nào thì app tải model đó, chỉ một lần, từ <a href="https://github.com/thanhngochoang/image-generator-model/releases">bản sao của chúng tôi trên GitHub</a>, hoặc từ nơi phát hành model nếu trang này có ghi. Tải xong là model chạy ngay trên máy bạn.</p>
 
 <h2>Viết phụ đề từ âm thanh</h2>
 <section class="model">
@@ -138,6 +158,26 @@
 </dl>
 </section>
 <section class="model">
+<h3>TinyASR</h3>
+<p>Nghe và chép lại tiếng Việt, nhận ra chỗ đổi ngôn ngữ · 41 MB</p>
+<dl>
+<dt>Tác giả</dt><dd>dkaraush / Telegram Messenger</dd>
+<dt>Repo gốc</dt><dd><a href="https://huggingface.co/TelegramMessenger/TinyASR">TelegramMessenger/TinyASR</a></dd>
+<dt>Giấy phép</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. Huấn luyện bằng YODAS v3, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</dd>
+<dt>Thay đổi</dt><dd>Model giữ nguyên. Chương trình chạy model là <a href="https://github.com/rusty-media/tinyasr">bản sao của chúng tôi</a> từ <a href="https://github.com/dkaraush/tinyasr">bản gốc</a>, có thêm một phần nhỏ.</dd>
+</dl>
+</section>
+<section class="model">
+<h3>Typhoon ASR Edge</h3>
+<p>Nghe và chép lại tiếng Thái, khi bạn chọn tiếng Thái · 44 MB</p>
+<dl>
+<dt>Tác giả</dt><dd>Typhoon, SCB 10X</dd>
+<dt>Repo gốc</dt><dd><a href="https://huggingface.co/typhoon-ai/typhoon-asr-edge">typhoon-ai/typhoon-asr-edge</a></dd>
+<dt>Giấy phép</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></dd>
+<dt>Thay đổi</dt><dd>Do <a href="https://huggingface.co/pythainlp/pythaiasr-typhoon-asr-edge-onnx">PyThaiNLP</a> chuyển sang ONNX, số 8 bit. App tải thẳng từ đó.</dd>
+</dl>
+</section>
+<section class="model">
 <h3>Silero VAD</h3>
 <p>Tìm những đoạn có người nói · 0,6 MB</p>
 <dl>
@@ -148,7 +188,7 @@
 </section>
 
 <h2>Dịch phụ đề</h2>
-<p>Hiện mới có model dịch sang tiếng Việt. Khi có thêm ngôn ngữ khác, chúng tôi sẽ ghi vào đây.</p>
+<p>Các model này dịch sang tiếng Việt. Khi có thêm ngôn ngữ khác, chúng tôi sẽ ghi vào đây.</p>
 <section class="model">
 <h3>envit5-translation</h3>
 <p>Tiếng Anh sang tiếng Việt · 317 MB</p>
@@ -170,8 +210,8 @@
 </dl>
 </section>
 
-<h2>Dịch qua tiếng Anh trước</h2>
-<p>Tiếng Nhật, Thái và Hàn được các model này dịch sang tiếng Anh trước, sau đó envit5-translation dịch tiếp sang tiếng Việt.</p>
+<h2>Dịch sang tiếng Anh</h2>
+<p>Với tiếng Nhật và tiếng Hàn, envit5-translation dịch tiếp bản tiếng Anh sang tiếng Việt. Tiếng Thái thì hiện bằng tiếng Anh.</p>
 <section class="model">
 <h3>OPUS-MT ja-en</h3>
 <p>Tiếng Nhật sang tiếng Anh · 143 MB</p>
