@@ -109,8 +109,7 @@ section.wide { padding: 100px var(--gutter) 10px; }
 
 /* Two pictures of a row get widths in the proportion of their shapes, so they are equally high. */
 .reel { display: flex; flex-wrap: wrap; gap: 48px 32px; }
-.reel figure { width: calc((100% - 32px) * var(--part, .5)); }
-.reel figure:nth-child(3) { --part: .5946; } .reel figure:nth-child(4) { --part: .4054; }
+.reel figure { width: 100%; }
 .reel img { width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
 figcaption { margin-top: 18px; color: var(--text-2); font-size: 16px; max-width: 54ch; }
 figcaption b { display: block; color: var(--text); font-weight: 500; font-size: 19px; margin-bottom: 2px; }
@@ -140,10 +139,13 @@ figcaption b { display: block; color: var(--text); font-weight: 500; font-size: 
 .get .head { background: radial-gradient(closest-side, #07080CE6, transparent); padding: 30px 0; margin-top: -30px; text-align: center; justify-items: center; margin-bottom: 40px; }
 .files { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 @media (max-width: 1500px) { .files { grid-template-columns: 1fr 1fr; } }
+.facts.two { grid-template-columns: 1fr 1fr; }
 .file { background: #161A26F2; border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px; }
 .file.yours { border-color: var(--accent); }
 .file p { font-size: 15.5px; }
-.file .btn { margin-top: auto; justify-content: center; padding-inline: 12px; }
+.file .count { order: 1; flex-basis: 100%; text-align: center; font-size: 14px; font-weight: 500; line-height: 1.3; opacity: .8; font-variant-numeric: tabular-nums; }
+.file .count:empty { display: none; }
+.file .btn { margin-top: auto; justify-content: center; align-content: center; flex-wrap: wrap; gap: 2px 10px; padding: 10px 12px; }
 @media (min-width: 861px) { .file .btn { white-space: nowrap; } }
 .file:not(.yours) .btn { background: var(--card-hover); color: var(--text); }
 .file:not(.yours) .btn:hover { background: var(--line-strong); }
@@ -189,12 +191,12 @@ footer nav a { padding: 6px 0; }
   .engine .step p { font-size: 16px; }
   section.wide { padding-top: 76px; }
   .maker { align-items: flex-start; }
-  .facts, .facts.even, .files { grid-template-columns: 1fr; gap: 28px; }
+  .facts, .facts.even, .facts.two, .files { grid-template-columns: 1fr; gap: 28px; }
   .files { gap: 14px; }
   .reel { gap: 40px 0; }
   .reel figure { width: 100%; }
   .plays, .plays tbody, .plays tr, .plays th, .plays td { display: block; width: 100%; }
-  .plays th { padding: 18px 0 2px; } .plays td { border: 0 !important; padding: 0 0 18px; }
+  .plays th { padding: 18px 0 2px; border-bottom: 0 !important; } .plays td { border: 0 !important; padding: 0 0 18px; }
   .hud { gap: 12px; padding-right: 16px; } .hud output { min-width: 0; font-size: 14px; }
   header .ext { display: none; }
 }
@@ -219,10 +221,10 @@ footer nav a { padding: 6px 0; }
   <section class="hero" data-chapter="open" id="open">
     <div>
       <h1 data-t="h1">Watch the whole world</h1>
-      <p data-t="lead">Paste a link and it plays: films, live channels, torrents or your own files. No subtitles? AI writes and translates them, right on your device.</p>
+      <p data-t="lead">Paste in the whole world and watch it. Torrents and the popular social networks work too. The AI model makes the subtitles by itself.</p>
       <div class="row">
         <a class="btn" id="main-get" href="#get" data-t="get">Download</a>
-        <a class="btn quiet" href="#engine" data-t="inside">What it can do</a>
+        <a class="btn quiet" href="#engine" data-t="inside">Guide</a>
       </div>
       <p class="small" id="latest"></p>
     </div>
@@ -233,8 +235,8 @@ footer nav a { padding: 6px 0; }
     <div class="step">
       <div class="say">
       <span class="layer" data-t="e1l">Open anything</span>
-      <h2 data-t="e1h">Paste a link, and it plays</h2>
-      <p data-t="e1p">The same goes for files, torrents and live channels. There is nothing else to install.</p>
+      <h2 data-t="e1h">Open every link</h2>
+      <p data-t="e1p">Watch online or offline. You can sit on a plane and still watch.</p>
       </div>
       <img data-demo="open" src="images/demo-open-en.jpg" loading="lazy" width="960" height="626" alt="The link of a film is pasted into the app, and the film plays" data-alt="f1">
     </div>
@@ -249,24 +251,23 @@ footer nav a { padding: 6px 0; }
     <div class="step">
       <div class="say">
       <span class="layer" data-t="e3l">Translation</span>
-      <h3 data-t="e3h">Foreign films, in your language</h3>
-      <p data-t="e3p">It translates the subtitles for you. Read only the translation, or keep the original beside it to learn the language. For now into Vietnamese.</p>
+      <h3 data-t="e3h">7 languages supported</h3>
+      <p data-t="e3p">It hears Vietnamese, English, Chinese, Japanese, Korean, Cantonese and Thai. It translates English, Chinese, Japanese and Korean into Vietnamese, and Thai into English.</p>
       </div>
       <img data-demo="translate" src="images/demo-translate-en.jpg" loading="lazy" width="960" height="626" alt="The translation is switched on, and Vietnamese lines appear with the English ones" data-alt="f3">
     </div>
     <div class="step">
       <div class="say">
       <span class="layer" data-t="e4l">Continue watching</span>
-      <h3 data-t="e4h">Carry on where you stopped</h3>
+      <h3 data-t="e4h">History, synced</h3>
       <p data-t="e4p">The app remembers where you stopped. Sign in with Google if you want your other devices to know it, too.</p>
       </div>
       <img data-demo="resume" src="images/demo-resume-en.jpg" loading="lazy" width="960" height="626" alt="A film is chosen under Continue watching and goes on where it was stopped" data-alt="f4">
     </div>
     <div class="step">
       <div class="say">
-      <span class="layer" data-t="e5l">Your way</span>
-      <h3 data-t="e5h">Watch while you do something else</h3>
-      <p data-t="e5p">Shrink the film into a small window in the corner. Slow it down or speed it up, and voices still sound natural.</p>
+      <h3 data-t="e5h">Made for multitasking</h3>
+      <p data-t="e5p">At its best on macOS. Shrink the film into a small window in the corner. Slow it down or speed it up, and voices still sound natural.</p>
       </div>
       <img data-demo="small" src="images/demo-small-en.jpg" loading="lazy" width="960" height="626" alt="The player shrinks into a small window over a web page" data-alt="f5">
     </div>
@@ -274,57 +275,8 @@ footer nav a { padding: 6px 0; }
   </section>
 
   <div class="solid">
-    <section class="wide" data-chapter="subs" id="subtitles">
-      <div class="head">
-        <h2 data-t="sh">AI subtitles, made on your own device</h2>
-        <p data-t="sp">The app writes subtitles from the sound and translates those that a video has, without a cloud service. Read the translation alone or together with the original. The lines at your position come first, so you do not wait for the whole film.</p>
-      </div>
-      <div class="screen"><img src="images/player.jpg" width="1600" height="1003" alt="Sintel playing in Stream Player, with a line in Vietnamese and the English original" data-alt="shot1"></div>
-      <div class="facts">
-        <div><h3 data-t="f1h">No subtitles at all?</h3><p data-t="f1p">The app listens to the video and writes them while it plays: Vietnamese, English, Chinese, Japanese, Korean, Cantonese and Thai. On macOS and Android.</p></div>
-        <div><h3 data-t="f2h">Offline</h3><p data-t="f2p">The models are downloaded once, 317 MB for English. After that nothing leaves your computer.</p></div>
-        <div><h3 data-t="f3h">More languages to come</h3><p data-t="f3p">For now it translates English, Chinese, Japanese and Korean into Vietnamese, and Thai into English. We are looking for good small models for other languages.</p></div>
-      </div>
-      <p class="small"><a href="models.html" data-t="fm">AI models and their authors</a></p>
-    </section>
-
-    <section class="wide" data-chapter="tour" id="tour">
-      <div class="head"><h2 data-t="th">What is on tonight?</h2><p data-t="tp">Start with a link, or browse. PeerTube, the Internet Archive and recordings of the CCC are built in, and you can add your own M3U list or JSON source.</p></div>
-      <div class="reel">
-        <figure><img loading="lazy" src="images/browse.jpg" width="1400" height="878" alt="Open films by Blender on PeerTube, in a grid" data-alt="shot2">
-          <figcaption><b data-t="r1h">Films that are free to watch</b><span data-t="r1p">Open movies on PeerTube, public-domain films of the Internet Archive, lectures and talks.</span></figcaption></figure>
-        <figure><img loading="lazy" src="images/bilingual.jpg" width="1400" height="878" alt="Sintel paused at 2:03, with a line in English and in Vietnamese" data-alt="shot3">
-          <figcaption><b data-t="r2h">Goes on where you stopped</b><span data-t="r2p">Paste, drop a file, or pick up an earlier video at the same second.</span></figcaption></figure>
-        <figure><img loading="lazy" src="images/android-player.jpg" width="1400" height="630" alt="A film playing on an Android phone held sideways" data-alt="shot4">
-          <figcaption><b data-t="r3h">The same player on Android</b><span data-t="r3p">Android 7 or newer, upright and sideways. With AI subtitles, too.</span></figcaption></figure>
-        <figure><img loading="lazy" src="images/ai-models.jpg" width="1200" height="792" alt="Settings with the models for subtitles and translation" data-alt="shot5">
-          <figcaption><b data-t="r4h">Automatic subtitles</b><span data-t="r4p">Download the models you need once. Then the app writes and translates subtitles without a cloud service.</span></figcaption></figure>
-      </div>
-    </section>
-
-    <section class="wide" data-chapter="ext" id="extension">
-      <div class="head"><h2 data-t="xh">Found a video on a website? Bring it over.</h2><p data-t="xp">Stream Player Link Finder is our extension for Chrome, Edge and other browsers based on Chromium. It notices which videos a page plays and hands them to the app.</p></div>
-      <img class="demo" loading="lazy" src="images/extension.png" data-moving="images/extension.webp" width="960" height="600" alt="Demo: a web page plays Sintel, the list of the extension opens, and Open in app starts the film in Stream Player with Vietnamese subtitles" data-alt="shot6">
-      <div class="finder">
-        <div class="facts">
-          <div><h3 data-t="x1h">A button on the video</h3><p data-t="x1p">Open in app starts it in Stream Player on a Mac. On other systems, copy the link and paste it into the app.</p></div>
-          <div><h3 data-t="x2h">With title and subtitles</h3><p data-t="x2p">The subtitles that the page loaded travel inside the link, so the app can translate them.</p></div>
-          <div><h3 data-t="x3h">The best link on top</h3><p data-t="x3p">The list puts the one with all qualities first and says which videos are protected and cannot be played. Links are forgotten when you close the tab.</p></div>
-        </div>
-        <div class="row">
-          <a class="btn" href="https://github.com/rusty-media/stream-player-extension/releases/latest" data-t="xg">Get the extension</a>
-          <a class="btn quiet" href="https://github.com/rusty-media/stream-player-extension" data-t="xs">Source code</a>
-        </div>
-        <p class="pocket"><b data-t="xoh">On a phone?</b> <span data-t="xop">No extension needed. Paste the link of the page, and the video opens in the app.</span> <a href="open.html" data-t="xo">Paste a link</a></p>
-        <details><summary data-t="xq">How to install it</summary><ol>
-          <li data-t="xi1">Download the .zip file, unpack it and keep the folder.</li>
-          <li><span data-t="xi2">Open this address and switch on Developer mode:</span> <code>chrome://extensions</code></li>
-          <li data-t="xi3">Choose Load unpacked and select the folder.</li></ol></details>
-      </div>
-    </section>
-
     <section class="wide" data-chapter="sync" id="sync">
-      <div class="head"><h2 data-t="yh">Stop on one device, go on with the next</h2><p data-t="yp">Sign in with Google on each device, and Continue Watching is the same on all of them, with the place where each video stopped. The list is encrypted before it goes to your own Google Drive, so neither Google nor we can read it. The app works without an account, too.</p></div>
+      <div class="head"><h2 data-t="yh">All your devices in sync with one account</h2><p data-t="yp">The list is encrypted before it goes to your own Google Drive, so neither Google nor we can read it. The app works without an account, too.</p></div>
       <div class="finder">
         <div class="facts even">
           <div><h3 data-t="y1h">1. On the first device</h3><p data-t="y1p">Open Settings → Account and choose Sign in with Google. Allow the app to use its folder in Google Drive, go back to the app and choose Turn on.</p></div>
@@ -345,13 +297,55 @@ footer nav a { padding: 6px 0; }
       </div>
     </section>
 
+    <section class="wide" data-chapter="subs" id="subtitles">
+      <div class="head">
+        <h2 data-t="sh">AI models, right on your own device</h2>
+        <p data-t="sp">From only 41 MB. The lines at your position come first, so you do not wait for the whole film.</p>
+      </div>
+      <div class="screen"><img src="images/player.jpg" width="1600" height="1003" alt="Sintel playing in Stream Player, with a line in Vietnamese and the English original" data-alt="shot1"></div>
+      <div class="facts two">
+        <div><h3 data-t="f2h">Offline</h3><p data-t="f2p">Watch in flight mode, and it still translates.</p></div>
+        <div><h3 data-t="f3h">More languages to come</h3><p data-t="f3p">We are looking for small models that translate other languages well.</p></div>
+      </div>
+      <p class="small"><a href="models.html" data-t="fm">AI models and their authors</a></p>
+    </section>
+
+    <section class="wide" data-chapter="tour" id="tour">
+      <div class="head"><h2 data-t="th">As many channels as you like</h2><p data-t="tp">Make it your own: add any number of M3U lists or JSON sources.</p></div>
+      <div class="reel">
+        <figure><img loading="lazy" src="images/browse.jpg" width="1400" height="878" alt="Open films by Blender on PeerTube, in a grid" data-alt="shot2">
+          <figcaption><b data-t="r1h">Films that are free to watch</b><span data-t="r1p">Open movies on PeerTube, public-domain films of the Internet Archive, lectures, and talks of the CCC.</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wide" data-chapter="ext" id="extension">
+      <div class="head"><h2 data-t="xh">An extension that finds videos</h2><p data-t="xp">Stream Player Link Finder is our extension for Chrome, Edge and other browsers based on Chromium. It notices which videos a page plays and hands them to the app.</p></div>
+      <img class="demo" loading="lazy" src="images/extension.png" data-moving="images/extension.webp" width="960" height="600" alt="Demo: a web page plays Sintel, the list of the extension opens, and Open in app starts the film in Stream Player with Vietnamese subtitles" data-alt="shot6">
+      <div class="finder">
+        <div class="facts">
+          <div><h3 data-t="x1h">A button on the video</h3><p data-t="x1p">Open in app starts it in Stream Player on a Mac. On other systems, copy the link and paste it into the app.</p></div>
+          <div><h3 data-t="x2h">With title and subtitles</h3><p data-t="x2p">The subtitles that the page loaded travel inside the link, so the app can translate them.</p></div>
+          <div><h3 data-t="x3h">The best link on top</h3><p data-t="x3p">The list puts the one with all qualities first and says which videos are protected and cannot be played. Links are forgotten when you close the tab.</p></div>
+        </div>
+        <div class="row">
+          <a class="btn" href="https://github.com/rusty-media/stream-player-extension/releases/latest" data-t="xg">Get the extension</a>
+          <a class="btn quiet" href="https://github.com/rusty-media/stream-player-extension" data-t="xs">Source code</a>
+        </div>
+        <p class="pocket"><b data-t="xoh">On a phone?</b> <span data-t="xop">No extension needed. Paste the link of the page, and the video opens in the app.</span> <a href="open.html" data-t="xo">Paste a link</a></p>
+        <details><summary data-t="xq">How to install it</summary><ol>
+          <li data-t="xi1">Download the .zip file, unpack it and keep the folder.</li>
+          <li><span data-t="xi2">Open this address and switch on Developer mode:</span> <code>chrome://extensions</code></li>
+          <li data-t="xi3">Choose Load unpacked and select the folder.</li></ol></details>
+      </div>
+    </section>
+
     <section class="wide" data-chapter="plays" id="plays">
-      <div class="head"><h2 data-t="ph">What it plays, and what it does not</h2></div>
+      <div class="head"><h2 data-t="ph">Supported formats</h2></div>
       <table class="plays"><tbody>
         <tr><th scope="row" data-t="p1">Sources</th><td data-t="p1v">HTTP(S) links, HLS live and on demand, magnet links, .torrent files, local files</td></tr>
         <tr><th scope="row" data-t="p2">Files</th><td>MP4, MOV, MKV, WebM, MPEG-TS, M2TS, MP3, AAC, FLAC, Ogg, WAV</td></tr>
         <tr><th scope="row" data-t="p5">Subtitles</th><td data-t="p5v">SRT, WebVTT, ASS (text only), MP4 text, Blu-ray PGS</td></tr>
-        <tr class="no"><th scope="row" data-t="p6">Not supported</th><td data-t="p6v">Anything with DRM, AVI, WMV, MPEG-2, DivX, RTSP</td></tr>
+        <tr class="no"><th scope="row" data-t="p6">Not supported yet</th><td data-t="p6v">Anything with DRM, AVI, WMV, MPEG-2, DivX, RTSP</td></tr>
       </tbody></table>
       <details class="codecs"><summary data-t="p3">All picture and sound formats</summary>
         <p data-t="p3v">Picture: H.264, H.265/HEVC, VP9, AV1, in 8 and 10 bit, HDR10 and HLG.</p>
@@ -365,7 +359,7 @@ footer nav a { padding: 6px 0; }
       <div class="file" data-os="mac">
         <h3>macOS</h3><p data-t="macp">For Macs with Apple silicon. Open the file and drag the app onto Applications.</p>
         <details><summary data-t="macq">macOS says it cannot check the app?</summary><span data-t="maca">It is not notarized by Apple. Run this once in Terminal, then open it:</span><code>xattr -dr com.apple.quarantine "/Applications/Stream Player.app"</code></details>
-        <a class="btn" data-file="stream-player-macos-arm64.dmg" href="https://github.com/rusty-media/stream-player-app/releases/latest"><span data-t="dmac">Download for macOS</span></a>
+        <a class="btn" data-file="stream-player-macos-arm64.dmg" href="https://github.com/rusty-media/stream-player-app/releases/latest"><span data-t="dmac">Download for macOS</span><span class="count"></span></a>
       </div>
       <div class="file" data-os="android">
         <h3>Android</h3><p data-t="andp">A test version for Android 7 or newer. Android asks you to allow installing from your browser.</p>
@@ -373,16 +367,16 @@ footer nav a { padding: 6px 0; }
           <li><a data-file="stream-player-android-arm64-v8a.apk" href="https://github.com/rusty-media/stream-player-app/releases/latest" data-t="a64">Nearly all phones since about 2016: try this first</a></li>
           <li><a data-file="stream-player-android-armeabi-v7a.apk" href="https://github.com/rusty-media/stream-player-app/releases/latest" data-t="a32">If the first one cannot be installed: older or very cheap phones, without AV1</a></li>
           <li><a data-file="stream-player-android-x86_64.apk" href="https://github.com/rusty-media/stream-player-app/releases/latest" data-t="ax">Chromebooks and emulators</a></li></ul></details>
-        <a class="btn" data-file="stream-player-android.apk" href="https://github.com/rusty-media/stream-player-app/releases/latest"><span data-t="dand">Download for Android</span></a>
+        <a class="btn" data-file="stream-player-android.apk" href="https://github.com/rusty-media/stream-player-app/releases/latest"><span data-t="dand">Download for Android</span><span class="count"></span></a>
       </div>
       <div class="file" data-os="win">
         <h3>Windows</h3><p data-t="winp">64-bit, and nobody has tested it yet. One program, nothing to install.</p>
-        <a class="btn" data-file="stream-player-windows-x64.exe" href="https://github.com/rusty-media/stream-player-app/releases/latest"><span data-t="dwin">Download for Windows</span></a>
+        <a class="btn" data-file="stream-player-windows-x64.exe" href="https://github.com/rusty-media/stream-player-app/releases/latest"><span data-t="dwin">Download for Windows</span><span class="count"></span></a>
       </div>
       <div class="file" data-os="linux">
         <h3>Linux</h3><p data-t="linp">For Ubuntu 24.04, Debian 13 and newer, 64-bit Intel or AMD. Nobody has used it on a real computer yet.</p>
         <details><summary data-t="linq">How to install</summary><span data-t="lina">Run this in the folder of the file:</span><code>sudo apt install ./stream-player-linux-amd64.deb</code></details>
-        <a class="btn" data-file="stream-player-linux-amd64.deb" href="https://github.com/rusty-media/stream-player-app/releases/latest"><span data-t="dlin">Download for Linux</span></a>
+        <a class="btn" data-file="stream-player-linux-amd64.deb" href="https://github.com/rusty-media/stream-player-app/releases/latest"><span data-t="dlin">Download for Linux</span><span class="count"></span></a>
       </div>
     </div>
     <p class="small"><a href="https://github.com/rusty-media/stream-player-app/releases" data-t="all">All versions and checksums</a></p>
@@ -391,7 +385,7 @@ footer nav a { padding: 6px 0; }
   <section class="maker" id="developer">
     <img loading="lazy" src="images/tonyh.jpg" width="192" height="192" alt="">
     <div>
-      <h2 data-t="mh">Made by Tony.H</h2>
+      <h2 data-t="mh">Author: Tony.H</h2>
       <p><span data-t="mp">Develops Stream Player, the extension and the AV1 decoder.</span> <a href="https://github.com/rusty-media" data-t="mg">rusty-media on GitHub</a> · <a href="https://github.com/rusty-media/stream-player-app/issues" data-t="mc">Contact</a></p>
     </div>
   </section>
@@ -423,35 +417,31 @@ footer nav a { padding: 6px 0; }
 const REPO = "rusty-media/stream-player-app";
 const VI = {
   skip: "Đi thẳng tới nội dung", h1: "Xem được cả thế giới",
-  lead: "Dán link vào là xem: phim, kênh trực tiếp, torrent hay file trong máy. Thiếu phụ đề thì AI viết và dịch cho bạn, ngay trên máy.",
-  get: "Tải về", inside: "App làm được gì",
+  lead: "Copy cả thế giới vào là xem được. Hỗ trợ torrent, các mạng xã hội phổ biến. Model AI sẽ tự động sub.",
+  get: "Tải về", inside: "Hướng dẫn",
   f1: "Dán link phim vào app là phim chạy",
-  e1l: "Mở phim", e1h: "Dán link là xem ngay", e1p: "Kéo file vào, mở torrent hay kênh trực tiếp cũng vậy. Không phải cài thêm gì.",
+  e1l: "Mở phim", e1h: "Mở tất cả link", e1p: "Xem online hoặc offline. Có thể ngồi máy bay mà vẫn xem được.",
   f2: "Bật phụ đề AI trong menu, lời thoại hiện ra dưới phim",
   e2l: "Phụ đề AI", e2h: "Phim không có phụ đề? App tự viết", e2p: "App nghe lời thoại rồi viết phụ đề ngay trong lúc bạn xem.",
   f3: "Bật bản dịch, câu tiếng Việt hiện cùng câu tiếng Anh",
-  e3l: "Dịch", e3h: "Phim nước ngoài, đọc tiếng Việt", e3p: "App dịch phụ đề sang tiếng Việt cho bạn. Muốn học ngoại ngữ thì để cả câu gốc lẫn câu dịch.",
+  e3l: "Dịch", e3h: "Hỗ trợ 7 ngôn ngữ", e3p: "Nghe được tiếng Việt, Anh, Trung, Nhật, Hàn, Quảng Đông và Thái. Dịch tiếng Anh, Trung, Nhật, Hàn sang tiếng Việt, tiếng Thái sang tiếng Anh.",
   f4: "Chọn phim trong mục Xem tiếp, phim chạy tiếp từ chỗ đã dừng",
-  e4l: "Xem tiếp", e4h: "Xem tới đâu, mở lại tới đó", e4p: "App nhớ chỗ bạn đang xem. Muốn các máy khác cũng nhớ thì đăng nhập Google, không thì thôi.",
+  e4l: "Xem tiếp", e4h: "Lịch sử được đồng bộ hoá", e4p: "App nhớ chỗ bạn đang xem. Muốn các máy khác cũng nhớ thì đăng nhập Google, không thì thôi.",
   f5: "Trình phát thu thành cửa sổ nhỏ nằm trên một trang web",
-  e5l: "Theo ý bạn", e5h: "Vừa xem vừa làm việc khác", e5p: "Thu phim thành cửa sổ nhỏ ở góc màn hình. Xem chậm lại hay xem nhanh hơn, giọng nói vẫn tự nhiên.",
-  sh: "Phụ đề AI, làm ngay trên máy bạn", sp: "App nghe phim rồi tự viết phụ đề, hoặc dịch phụ đề có sẵn, không cần gửi lên mạng. Bạn có thể chỉ xem bản dịch, hoặc để cả câu gốc bên trên. Đoạn đang xem được làm trước, nên không phải đợi xong cả phim.",
-  f1h: "Phim không có phụ đề?", f1p: "App vừa phát vừa nghe và viết phụ đề cho bạn. Nghe được tiếng Việt, Anh, Trung, Nhật, Hàn, Quảng Đông và Thái, trên macOS và Android.",
-  f2h: "Không cần mạng", f2p: "Chỉ cần tải model một lần, tiếng Anh nặng 317 MB. Từ đó app nghe và dịch ngay trên máy, lời thoại không gửi cho ai.",
-  f3h: "Sẽ có thêm ngôn ngữ", f3p: "Hiện app dịch từ tiếng Anh, Trung, Nhật và Hàn sang tiếng Việt, tiếng Thái thì sang tiếng Anh. Các ngôn ngữ khác sẽ có khi tìm được model đủ nhẹ và dịch đủ hay.",
-  th: "Tối nay xem gì?", tp: "Có link thì dán vào, chưa có thì lướt thử. App có sẵn PeerTube, Internet Archive và các buổi nói chuyện của CCC. Bạn cũng có thể thêm danh sách M3U hay nguồn JSON của mình.",
-  r1h: "Phim xem miễn phí", r1p: "Phim mở trên PeerTube, phim cũ đã hết bản quyền trên Internet Archive, cùng nhiều bài giảng và buổi nói chuyện.",
-  r2h: "Đang xem dở, mở lại xem tiếp", r2p: "Dán link hoặc kéo file vào là xem. Phim xem dở thì mở lại đúng giây đã dừng.",
-  r3h: "Trên điện thoại Android cũng vậy", r3p: "Chạy từ Android 7 trở lên, cầm dọc hay xoay ngang đều được, và cũng có phụ đề AI.",
-  r4h: "Phụ đề tự động", r4p: "Chọn model bạn cần và tải một lần. Sau đó app tự viết, tự dịch ngay trên máy.",
-  ph: "Phát được gì, chưa phát được gì", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp hoặc xem lại, link magnet, file .torrent, file trong máy", p2: "File", p3: "Xem đủ các định dạng hình và tiếng", p3v: "Hình: H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG.", p4: "Tiếng:", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ phần chữ), phụ đề chữ trong MP4, PGS của Blu-ray", p6: "Không phát được", p6v: "Video có khoá DRM, AVI, WMV, MPEG-2, DivX, RTSP",
-  xh: "Thấy video hay trên web? Mở luôn trong app.", xp: "Stream Player Link Finder là tiện ích cho Chrome, Edge và các trình duyệt cùng nhân Chromium. Trang đang phát video nào, tiện ích tìm ra link và chuyển sang app cho bạn.",
+  e5h: "Tối ưu đa nhiệm", e5p: "Hỗ trợ tối đa cho macOS. Thu phim thành cửa sổ nhỏ ở góc màn hình, xem nhanh hay chậm thì giọng nói vẫn tự nhiên.",
+  sh: "Sử dụng model AI ngay trên máy của bạn", sp: "Chỉ từ 41 MB. Đoạn đang xem được làm trước, nên không phải đợi xong cả phim.",
+  f2h: "Không cần mạng", f2p: "Xem phim cả trong chế độ bay, vẫn dịch được.",
+  f3h: "Sẽ có thêm ngôn ngữ", f3p: "Đang tìm model đủ nhẹ và dịch đủ hay cho các ngôn ngữ khác.",
+  th: "Số lượng kênh không giới hạn", tp: "Thoải mái tuỳ biến: thêm danh sách M3U hay nguồn JSON của bạn, bao nhiêu cũng được.",
+  r1h: "Phim xem miễn phí", r1p: "Phim mở trên PeerTube, phim cũ đã hết bản quyền trên Internet Archive, cùng nhiều bài giảng và các buổi nói chuyện của CCC.",
+  ph: "Các định dạng hỗ trợ", p1: "Nguồn", p1v: "Link HTTP(S), HLS trực tiếp hoặc xem lại, link magnet, file .torrent, file trong máy", p2: "File", p3: "Xem đủ các định dạng hình và tiếng", p3v: "Hình: H.264, H.265/HEVC, VP9, AV1, 8 và 10 bit, HDR10 và HLG.", p4: "Tiếng:", p5: "Phụ đề", p5v: "SRT, WebVTT, ASS (chỉ phần chữ), phụ đề chữ trong MP4, PGS của Blu-ray", p6: "Chưa hỗ trợ", p6v: "Video có khoá DRM, AVI, WMV, MPEG-2, DivX, RTSP",
+  xh: "Có extension hỗ trợ tìm video", xp: "Stream Player Link Finder là tiện ích cho Chrome, Edge và các trình duyệt cùng nhân Chromium. Trang đang phát video nào, tiện ích tìm ra link và chuyển sang app cho bạn.",
   x1h: "Có nút ngay trên video", x1p: "Dùng Mac thì bấm Mở trong app là xem được ngay. Máy khác thì chép link rồi dán vào app.",
   x2h: "Mang theo cả phụ đề", x2p: "Tên phim và phụ đề mà trang đã tải được gửi kèm trong link, sang app là dịch được luôn.",
   x3h: "Link tốt nhất ở trên cùng", x3p: "Link có đủ các mức chất lượng được xếp lên đầu. Video nào bị khoá, không phát được, tiện ích cũng báo cho bạn biết. Đóng tab là danh sách link bị xoá.",
   xoh: "Đang dùng điện thoại?", xop: "Không cần tiện ích. Dán link trang web vào là mở được video trong app.", xo: "Dán link",
   xg: "Tải tiện ích", xs: "Mã nguồn", xq: "Cách cài", xi1: "Tải file .zip về, giải nén ra và đừng xoá thư mục đó.", xi2: "Mở địa chỉ này rồi bật Chế độ dành cho nhà phát triển:", xi3: "Bấm Tải tiện ích đã giải nén rồi chọn thư mục vừa giải nén.",
-  yh: "Xem dở máy này, xem tiếp máy kia", yp: "Đăng nhập Google trên từng máy là mục Xem tiếp ở máy nào cũng giống nhau, mở phim ra đúng chỗ đang xem dở. Danh sách được mã hoá trước khi lên Google Drive của bạn, nên Google và chúng tôi đều không đọc được. Không đăng nhập thì app vẫn dùng bình thường.",
+  yh: "Đồng bộ các thiết bị bằng một tài khoản", yp: "Danh sách được mã hoá trước khi lên Google Drive của bạn, nên Google và chúng tôi đều không đọc được. Không đăng nhập thì app vẫn dùng bình thường.",
   y1h: "1. Trên máy đầu tiên", y1p: "Mở Cài đặt → Tài khoản, bấm Đăng nhập bằng Google. Cho phép app dùng thư mục của app trong Google Drive, rồi quay lại app và bấm Bật.",
   y2h: "2. Ghi lại mã đồng bộ", y2p: "App hiện một mã gồm 28 chữ và số. Hãy cất mã ở chỗ an toàn: mất mã thì không ai đọc được danh sách, kể cả bạn.",
   y3h: "3. Trên các máy còn lại", y3p: "Đăng nhập cùng tài khoản Google rồi nhập mã. Điện thoại Android quét được mã: bấm Xem mã đồng bộ trên máy đầu tiên, rồi bấm Quét mã QR trên điện thoại.",
@@ -463,15 +453,15 @@ const VI = {
   andp: "Bản thử nghiệm, cho Android 7 trở lên. Lúc cài, máy sẽ hỏi bạn có cho phép cài app từ trình duyệt không.", andq: "Cần file nhẹ hơn?", a64: "Hầu hết điện thoại từ khoảng 2016: tải bản này trước", a32: "Nếu bản trên báo không cài được: máy cũ hơn hoặc máy rất rẻ, không xem được AV1", ax: "dành cho Chromebook và máy ảo", dand: "Tải cho Android",
   winp: "Bản 64-bit, chưa được chạy thử trên máy thật. Chỉ có một file, mở lên là dùng, không cần cài.", dwin: "Tải cho Windows",
   linp: "Dành cho Ubuntu 24.04, Debian 13 trở lên, máy 64-bit chip Intel hoặc AMD. Chưa được chạy thử trên máy thật.", linq: "Cách cài", lina: "Chạy lệnh này trong thư mục chứa file:", dlin: "Tải cho Linux", all: "Tất cả phiên bản và mã kiểm tra",
-  mh: "Người làm: Tony.H", mp: "Làm Stream Player, tiện ích trình duyệt và bộ giải mã AV1.", mg: "rusty-media trên GitHub", mc: "Liên hệ",
+  mh: "Tác giả: Tony.H", mp: "Làm Stream Player, tiện ích trình duyệt và bộ giải mã AV1.", mg: "rusty-media trên GitHub", mc: "Liên hệ",
   fm: "Model AI và tác giả", fp: "Chính sách quyền riêng tư", ft: "Điều khoản sử dụng",
   fi: "Báo lỗi", fe: "Tiện ích tìm link video cho Chrome", fa: "Bộ giải mã AV1 mã nguồn mở", fl: "Hãy chỉ xem những gì bạn có quyền xem. Stream Player không phá khoá bản quyền và không liên quan tới YouTube.", fc: "Phim trong hình:", fd: "những phim mở khác của Blender",
   shot6: "Demo: một trang web đang phát phim Sintel, danh sách của tiện ích mở ra, bấm Open in app thì phim chạy trong Stream Player với phụ đề tiếng Việt",
-  shot1: "Phim Sintel đang phát trong Stream Player, phụ đề tiếng Việt đi cùng câu gốc tiếng Anh", shot2: "Danh sách phim mở của Blender trên PeerTube", shot3: "Phim Sintel dừng ở 2:03, phụ đề có cả tiếng Anh và tiếng Việt", shot4: "Phim đang phát trên điện thoại Android xoay ngang", shot5: "Trang cài đặt, chỗ chọn model viết và dịch phụ đề",
+  shot1: "Phim Sintel đang phát trong Stream Player, phụ đề tiếng Việt đi cùng câu gốc tiếng Anh", shot2: "Danh sách phim mở của Blender trên PeerTube",
 };
 const UI = {
-  en: { chapters: { open: "Start", engine: "Features", subs: "Subtitles", tour: "Tour", ext: "Extension", sync: "Sync", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", title: document.title },
-  vi: { chapters: { open: "Mở đầu", engine: "Làm được gì", subs: "Phụ đề", tour: "Có gì xem", ext: "Tiện ích", sync: "Đồng bộ", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hình động", play: "Chạy hình động", seek: "Vị trí trên trang", next: "Có ở bản sau", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Bản này chưa có", title: "Stream Player: trình phát video có phụ đề AI ngay trên máy" },
+  en: { chapters: { open: "Start", engine: "Features", subs: "Subtitles", tour: "Tour", ext: "Extension", sync: "Sync", plays: "Formats", get: "Download" }, pause: "Pause the animation", play: "Play the animation", seek: "Position on the page", next: "Next version", latest: v => `Version ${v}, for macOS and Android`, none: "Not in this version", loads: (n, text) => text + (n === 1 ? " download" : " downloads"), title: document.title },
+  vi: { chapters: { open: "Mở đầu", engine: "Làm được gì", subs: "Phụ đề", tour: "Có gì xem", ext: "Tiện ích", sync: "Đồng bộ", plays: "Định dạng", get: "Tải về" }, pause: "Dừng hình động", play: "Chạy hình động", seek: "Vị trí trên trang", next: "Có ở bản sau", latest: v => `Phiên bản ${v}, cho macOS và Android`, none: "Bản này chưa có", loads: (n, text) => text + " lượt tải", title: "Stream Player: trình phát video có phụ đề AI ngay trên máy" },
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const EN = {};
@@ -480,7 +470,7 @@ $$("[data-alt]").forEach(e => EN[e.dataset.alt] = e.alt);
 const saved = k => { try { return localStorage.getItem(k); } catch { return null; } };
 let lang = new URLSearchParams(location.search).get("lang") || saved("lang") || (/^vi/i.test(navigator.language) ? "vi" : "en");
 if (!UI[lang]) lang = "en";
-let release = null, running = true;
+let release = null, loads = null, running = true;
 
 function newer(a, b) { // is version a at least b?
   const x = a.split(".").map(Number), y = b.split(".").map(Number);
@@ -506,6 +496,14 @@ function words() {
       else if (a.matches(".btn")) { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); $("span", a).textContent = u.none; }
     });
   }
+  if (loads) {
+    const say = n => UI[lang].loads(n, n.toLocaleString(lang));
+    $$(".file").forEach(f => $(".count", f).textContent = say($$("[data-file]", f).reduce((n, a) => n + (loads[a.dataset.file] || 0), 0)));
+    $$(".file li [data-file]").forEach(a => {
+      let e = $(".loads", a); if (!e) { e = document.createElement("span"); e.className = "loads"; a.append(e); }
+      e.textContent = " · " + say(loads[a.dataset.file] || 0);
+    });
+  }
   scrolled();
 }
 $$("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch {} words(); });
@@ -515,6 +513,22 @@ $$(".file").forEach(f => f.classList.toggle("yours", f.dataset.os === (os || "ma
 fetch("latest.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(r => {
   release = r; words();
 }).catch(() => {}); // the buttons already lead to the page of releases
+
+// How often each file was downloaded, in all versions together. GitHub answers only 60 times an hour for everybody
+// behind one address, so the answer is kept for an hour. Without an answer the page shows no numbers.
+(async () => {
+  await null; // the rest of this script comes first
+  let old = null; try { old = JSON.parse(saved("loads")); } catch {}
+  if (old && Date.now() - old.at < 3600e3) { loads = old.files; return words(); }
+  try {
+    const answer = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`);
+    if (!answer.ok) throw answer.status;
+    const files = {};
+    for (const v of await answer.json()) for (const a of v.assets) files[a.name] = (files[a.name] || 0) + a.download_count;
+    loads = files; try { localStorage.setItem("loads", JSON.stringify({ at: Date.now(), files })); } catch {}
+  } catch { loads = old ? old.files : null; }
+  words();
+})();
 
 /* ----------------------------------------------- scroll position = playhead */
 const chapters = $$("[data-chapter]"), steps = $$(".step"), seek = $("#seek");
