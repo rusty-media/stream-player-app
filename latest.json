@@ -1,12 +1,12 @@
 {
- "version": "0.5.3",
+ "version": "0.6.0",
  "files": {
-  "stream-player-android-arm64-v8a.apk": 27393287,
-  "stream-player-android-armeabi-v7a.apk": 24153319,
-  "stream-player-android-x86_64.apk": 29615581,
-  "stream-player-android.apk": 73708681,
-  "stream-player-linux-amd64.deb": 13967600,
-  "stream-player-macos-arm64.dmg": 15546290,
-  "stream-player-windows-x64.exe": 33152000
+  "stream-player-android-arm64-v8a.apk": 28011651,
+  "stream-player-android-armeabi-v7a.apk": 24412027,
+  "stream-player-android-x86_64.apk": 30364201,
+  "stream-player-android.apk": 75321709,
+  "stream-player-linux-amd64.deb": 14490850,
+  "stream-player-macos-arm64.dmg": 16128899,
+  "stream-player-windows-x64.exe": 34576896
  }
 }
