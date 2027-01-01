@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream Player and VLC compared</title>
+<meta name="description" content="Stream Player and VLC side by side: size, AI subtitles, YouTube, torrents, old files, discs and casting.">
+<meta name="theme-color" content="#07080C">
+<link rel="canonical" href="https://rusty-media.github.io/stream-player-app/compare.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stream Player">
+<meta property="og:title" content="Stream Player and VLC compared">
+<meta property="og:description" content="Stream Player and VLC side by side: size, AI subtitles, YouTube, torrents, old files, discs and casting.">
+<meta property="og:url" content="https://rusty-media.github.io/stream-player-app/compare.html">
+<meta property="og:image" content="https://rusty-media.github.io/stream-player-app/images/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The logo of Stream Player, beside a film with subtitles in two languages">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@300..800&display=swap">
+<link rel="stylesheet" href="legal.css">
+<style>
+main { max-width: 900px; }
+h1 b, .sp { color: var(--accent); }
+h1 b { font-weight: 500; }
+.lead { font-size: 20px; max-width: 46ch; }
+h2 { margin-bottom: 18px; }
+.size { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 22px 16px; align-items: center; }
+.os { color: var(--text); font-weight: 500; }
+.bar { display: flex; align-items: center; gap: 12px; padding-right: 175px; }
+.bar + .bar { margin-top: 8px; }
+.bar i { flex: none; height: 28px; border-radius: 0 6px 6px 0; background: #64708A; }
+.bar.sp i { background: var(--accent); }
+.bar span { color: var(--muted); white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { text-align: left; vertical-align: top; padding: 15px 18px 15px 0; border-bottom: 1px solid var(--line); }
+thead > tr > * { border-top: 1px solid var(--line); }
+th { color: var(--text); font-weight: 500; }
+th.sp { color: var(--accent); }
+.c { display: grid; grid-template-columns: 26px 1fr; gap: 11px; }
+.c svg { width: 26px; height: 26px; margin-top: 1px; }
+.no { color: var(--muted); }
+@media (max-width: 640px) {
+  .size { grid-template-columns: minmax(0, 1fr); gap: 8px; } .size .os:not(:first-child) { margin-top: 12px; }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  table, tbody, tr, tbody th, tbody td { display: block; }
+  tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  tbody th, tbody td { border: 0; padding: 0; } tbody td { margin-top: 10px; }
+  tbody td::before { content: attr(data-app); display: block; font-size: 14px; color: var(--muted); }
+  tbody td[data-app^=S]::before { color: var(--accent); }
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="./"><img src="images/icon.png" alt="" width="40" height="40">Stream Player</a>
+  <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button>
+  </div>
+</header>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<symbol id="y" viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#F97316"/><path d="M11 19.5l5.5 5.5L27.5 14" fill="none" stroke="#07080C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="v" viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#CBD5E1"/><path d="M11 19.5l5.5 5.5L27.5 14" fill="none" stroke="#07080C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="p" viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" fill="none" stroke="#8B95A8" stroke-width="2.4"/><path d="M12 19h14" stroke="#CBD5E1" stroke-width="3.4" stroke-linecap="round"/></symbol>
+<symbol id="x" viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" fill="none" stroke="#4A556E" stroke-width="2.4"/><path d="M13 13l12 12M25 13L13 25" stroke="#8B95A8" stroke-width="3" stroke-linecap="round"/></symbol>
+</defs></svg>
+<main>
+<article data-in="en" lang="en">
+<h1><b>Stream Player</b> and VLC</h1>
+<p class="lead">One is good at the internet and AI subtitles. The other opens nearly every kind of file.</p>
+<h2>Size of the download</h2>
+<div class="size">
+<div class="os">macOS</div><div><div class="bar sp"><i style="width: 28.3%"></i><span><b>16 MB</b> Stream Player</span></div><div class="bar"><i style="width: 99.9%"></i><span><b>57 MB</b> VLC</span></div></div>
+<div class="os">Windows</div><div><div class="bar sp"><i style="width: 60.7%"></i><span><b>35 MB</b> Stream Player</span></div><div class="bar"><i style="width: 81.2%"></i><span><b>46 MB</b> VLC</span></div></div>
+<div class="os">Android</div><div><div class="bar sp"><i style="width: 49.1%"></i><span><b>28 MB</b> Stream Player</span></div><div class="bar"><i style="width: 84.2%"></i><span><b>48 MB</b> VLC</span></div></div>
+</div>
+<p class="date">The AI models of Stream Player are separate and only load when you need them: English to Vietnamese is 317 MB. VLC for Android is version 3.7.1.</p>
+<h2>Features compared</h2>
+<table>
+<thead><tr><td></td><th scope="col" class="sp">Stream Player 0.6.0</th><th scope="col">VLC 3.0.24</th></tr></thead>
+<tbody>
+<tr><th scope="row">AI writes subtitles</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Yes"><use href="#y"/></svg><span>7 languages, with Vietnamese</span></span></td><td class="no" data-app="VLC"><span class="c"><svg role="img" aria-label="No"><use href="#x"/></svg><span>Shown in 2025, not in a release yet</span></span></td></tr>
+<tr><th scope="row">AI translates subtitles</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Yes"><use href="#y"/></svg><span>Into Vietnamese, on your device</span></span></td><td class="no" data-app="VLC"><span class="c"><svg role="img" aria-label="No"><use href="#x"/></svg><span>Not in a release yet</span></span></td></tr>
+<tr><th scope="row">YouTube on a computer</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Yes"><use href="#y"/></svg><span>Paste a link and watch</span></span></td><td class="no" data-app="VLC"><span class="c"><svg role="img" aria-label="No"><use href="#x"/></svg><span>Removed in 3.0.24</span></span></td></tr>
+<tr><th scope="row">Torrents, magnet links</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Yes"><use href="#y"/></svg><span>Watch while it loads</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Partly"><use href="#p"/></svg><span>Needs a plugin</span></span></td></tr>
+<tr><th scope="row">MP4, MKV, WebM files</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Yes"><use href="#y"/></svg><span>Yes</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Yes"><use href="#v"/></svg><span>Yes</span></span></td></tr>
+<tr><th scope="row">H.264, H.265, VP9, AV1</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Yes"><use href="#y"/></svg><span>Yes</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Yes"><use href="#v"/></svg><span>Yes</span></span></td></tr>
+<tr><th scope="row">HDR</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Yes"><use href="#y"/></svg><span>Yes</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Yes"><use href="#v"/></svg><span>Yes</span></span></td></tr>
+<tr><th scope="row">HLS links</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Yes"><use href="#y"/></svg><span>Yes</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Yes"><use href="#v"/></svg><span>Yes</span></span></td></tr>
+<tr><th scope="row">SRT subtitles</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Yes"><use href="#y"/></svg><span>Yes</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Yes"><use href="#v"/></svg><span>Yes</span></span></td></tr>
+<tr><th scope="row">Old files</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Yes"><use href="#y"/></svg><span>AVI, WMV, FLV, DivX</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Yes"><use href="#v"/></svg><span>Nearly all of them</span></span></td></tr>
+<tr><th scope="row">DVD, Blu-ray discs</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Yes"><use href="#y"/></svg><span>ISO files and folders, also from a link; no protected discs</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Yes"><use href="#v"/></svg><span>Straight from the disc; no protected Blu-ray</span></span></td></tr>
+<tr><th scope="row">Cast to a TV</th><td class="no" data-app="Stream Player"><span class="c"><svg role="img" aria-label="No"><use href="#x"/></svg><span>No Chromecast yet</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Yes"><use href="#v"/></svg><span>Chromecast</span></span></td></tr>
+</tbody>
+</table>
+</article>
+<article data-in="vi" lang="vi">
+<h1><b>Stream Player</b> và VLC</h1>
+<p class="lead">Một bên mạnh về xem qua mạng và phụ đề AI. Một bên mở được gần như mọi loại file.</p>
+<h2>Dung lượng tải về</h2>
+<div class="size">
+<div class="os">macOS</div><div><div class="bar sp"><i style="width: 28.3%"></i><span><b>16 MB</b> Stream Player</span></div><div class="bar"><i style="width: 99.9%"></i><span><b>57 MB</b> VLC</span></div></div>
+<div class="os">Windows</div><div><div class="bar sp"><i style="width: 60.7%"></i><span><b>35 MB</b> Stream Player</span></div><div class="bar"><i style="width: 81.2%"></i><span><b>46 MB</b> VLC</span></div></div>
+<div class="os">Android</div><div><div class="bar sp"><i style="width: 49.1%"></i><span><b>28 MB</b> Stream Player</span></div><div class="bar"><i style="width: 84.2%"></i><span><b>48 MB</b> VLC</span></div></div>
+</div>
+<p class="date">Model AI của Stream Player tải riêng khi cần, ví dụ dịch Anh sang Việt là 317 MB. VLC cho Android là bản 3.7.1.</p>
+<h2>So sánh tính năng</h2>
+<table>
+<thead><tr><td></td><th scope="col" class="sp">Stream Player 0.6.0</th><th scope="col">VLC 3.0.24</th></tr></thead>
+<tbody>
+<tr><th scope="row">AI viết phụ đề</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Có"><use href="#y"/></svg><span>7 thứ tiếng, có tiếng Việt</span></span></td><td class="no" data-app="VLC"><span class="c"><svg role="img" aria-label="Không"><use href="#x"/></svg><span>Mới trình diễn năm 2025, chưa có trong bản chính thức</span></span></td></tr>
+<tr><th scope="row">AI dịch phụ đề</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Có"><use href="#y"/></svg><span>Sang tiếng Việt, ngay trên máy</span></span></td><td class="no" data-app="VLC"><span class="c"><svg role="img" aria-label="Không"><use href="#x"/></svg><span>Chưa có trong bản chính thức</span></span></td></tr>
+<tr><th scope="row">YouTube trên máy tính</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Có"><use href="#y"/></svg><span>Dán link là xem được</span></span></td><td class="no" data-app="VLC"><span class="c"><svg role="img" aria-label="Không"><use href="#x"/></svg><span>Đã gỡ từ bản 3.0.24</span></span></td></tr>
+<tr><th scope="row">Torrent, magnet</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Có"><use href="#y"/></svg><span>Vừa tải vừa xem</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Một phần"><use href="#p"/></svg><span>Phải cài thêm plugin</span></span></td></tr>
+<tr><th scope="row">File MP4, MKV, WebM</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Có"><use href="#y"/></svg><span>Có</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Có"><use href="#v"/></svg><span>Có</span></span></td></tr>
+<tr><th scope="row">H.264, H.265, VP9, AV1</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Có"><use href="#y"/></svg><span>Có</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Có"><use href="#v"/></svg><span>Có</span></span></td></tr>
+<tr><th scope="row">HDR</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Có"><use href="#y"/></svg><span>Có</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Có"><use href="#v"/></svg><span>Có</span></span></td></tr>
+<tr><th scope="row">Link HLS</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Có"><use href="#y"/></svg><span>Có</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Có"><use href="#v"/></svg><span>Có</span></span></td></tr>
+<tr><th scope="row">Phụ đề SRT</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Có"><use href="#y"/></svg><span>Có</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Có"><use href="#v"/></svg><span>Có</span></span></td></tr>
+<tr><th scope="row">File đời cũ</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Có"><use href="#y"/></svg><span>Có AVI, WMV, FLV, DivX</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Có"><use href="#v"/></svg><span>Gần như mọi loại</span></span></td></tr>
+<tr><th scope="row">Đĩa DVD, Blu-ray</th><td data-app="Stream Player"><span class="c"><svg role="img" aria-label="Có"><use href="#y"/></svg><span>File ISO và thư mục, cả qua link; trừ đĩa có khoá</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Có"><use href="#v"/></svg><span>Đọc thẳng từ đĩa; trừ Blu-ray có khoá</span></span></td></tr>
+<tr><th scope="row">Chiếu lên TV</th><td class="no" data-app="Stream Player"><span class="c"><svg role="img" aria-label="Không"><use href="#x"/></svg><span>Chưa có Chromecast</span></span></td><td data-app="VLC"><span class="c"><svg role="img" aria-label="Có"><use href="#v"/></svg><span>Có Chromecast</span></span></td></tr>
+</tbody>
+</table>
+</article>
+</main>
+<footer>
+  <a href="./"><span data-in="en" lang="en">Start page</span> <span data-in="vi" lang="vi">Trang chủ</span></a>
+  <a href="privacy.html"><span data-in="en" lang="en">Privacy policy</span> <span data-in="vi" lang="vi">Chính sách quyền riêng tư</span></a>
+  <a href="terms.html"><span data-in="en" lang="en">Terms of service</span> <span data-in="vi" lang="vi">Điều khoản sử dụng</span></a>
+  <a href="models.html"><span data-in="en" lang="en">AI models</span> <span data-in="vi" lang="vi">Mô hình AI</span></a>
+  <span>© 2026 TonyH</span>
+</footer>
+<script src="legal.js"></script>
+</body>
+</html>
